@@ -22,6 +22,8 @@ references/**/*.webm
 references/**/*.mkv
 references/**/*.m4a
 references/**/*.wav
+references/**/*.mp3
+references/**/meta.json
 references/**/*.jsonl
 references/**/*.info.json
 references/**/*.jpg

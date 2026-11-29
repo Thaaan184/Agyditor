@@ -370,13 +370,79 @@ class SoundEngine5Stem:
         self.active_music_key: str = "C"
         self.events_log: list[dict[str, Any]] = []
 
+    @staticmethod
+    def _asset_path(meta: dict[str, Any]) -> pathlib.Path:
+        for key in ("abs_path", "library_path"):
+            raw = meta.get(key)
+            if raw:
+                p = pathlib.Path(raw)
+                if p.exists():
+                    return p
+        rel = meta.get("rel_path", "")
+        p = pathlib.Path(rel)
+        return p if p.is_absolute() else (ROOT / p)
+
+    def search_assets(
+        self,
+        query: str = "",
+        *,
+        profile: str | None = None,
+        category: str | None = None,
+        pack: str | None = None,
+        spectrum_role: str | None = None,
+        limit: int = 12,
+    ) -> list[dict[str, Any]]:
+        """Query the unified local sound library by context, mood, tag, or JP/EN meaning."""
+        q = query.strip().lower()
+        toks = [t for t in re.split(r"[\s/_-]+", q) if t]
+        active_prof = profile or self.profile
+        scored: list[tuple[float, dict[str, Any]]] = []
+        for a in self.index.get("assets", []):
+            if category and a.get("category") != category:
+                continue
+            if pack and a.get("pack") != pack:
+                continue
+            if spectrum_role and a.get("spectrum_role") != spectrum_role:
+                continue
+            score = 0.0
+            hay = " ".join(
+                str(x)
+                for x in (
+                    a.get("id", ""),
+                    a.get("category", ""),
+                    a.get("pack", ""),
+                    a.get("en_meaning", ""),
+                    a.get("jp_text", ""),
+                    a.get("description", ""),
+                    a.get("library_path", ""),
+                    " ".join(a.get("tags", [])),
+                )
+            ).lower()
+            if not q:
+                score += 1.0
+            elif q in hay:
+                score += 6.0
+            else:
+                hits = sum(1 for tok in toks if tok in hay)
+                if hits == 0:
+                    continue
+                score += 3.0 * (hits / max(len(toks), 1))
+            if active_prof and active_prof in a.get("profiles", []):
+                score += 2.5
+            elif "universal-room" in a.get("profiles", []):
+                score += 1.0
+            scored.append((score, a))
+        scored.sort(key=lambda x: (x[0], -x[1].get("duration_s", 0.0)), reverse=True)
+        return [item for _, item in scored[:limit]]
+
     def _resolve_asset(self, asset_id_or_query: str, *, spectrum_role: str | None = None) -> tuple[pathlib.Path, dict[str, Any]]:
         if asset_id_or_query in self._by_id:
             meta = self._by_id[asset_id_or_query]
-            return ROOT / meta["rel_path"], meta
+            return self._asset_path(meta), meta
 
-        # Direct path fallback
-        cand_path = ROOT / asset_id_or_query
+        # Direct absolute or workspace-relative path fallback
+        direct_p = pathlib.Path(asset_id_or_query)
+        cand_path = direct_p if direct_p.is_absolute() else (ROOT / direct_p)
         if cand_path.exists():
             return cand_path, {"id": asset_id_or_query, "spectrum_role": spectrum_role or "full_spectrum"}
 
@@ -385,7 +451,17 @@ class SoundEngine5Stem:
         scored = []
         for a in self.index.get("assets", []):
             score = 0.0
-            hay = f"{a['id']} {a['category']} {' '.join(a.get('tags', []))}".lower()
+            hay = " ".join(
+                str(x)
+                for x in (
+                    a.get("id", ""),
+                    a.get("category", ""),
+                    a.get("en_meaning", ""),
+                    a.get("jp_text", ""),
+                    a.get("library_path", ""),
+                    " ".join(a.get("tags", [])),
+                )
+            ).lower()
             if q in hay:
                 score += 6.0
             elif any(tok in hay for tok in q.replace("-", " ").split()):
@@ -402,7 +478,7 @@ class SoundEngine5Stem:
             raise KeyError(f"No asset matching '{asset_id_or_query}' (role={spectrum_role})")
         scored.sort(key=lambda x: x[0], reverse=True)
         best = scored[0][1]
-        return ROOT / best["rel_path"], best
+        return self._asset_path(best), best
 
     def _get_audio(self, path: pathlib.Path) -> np.ndarray:
         k = str(path.resolve())

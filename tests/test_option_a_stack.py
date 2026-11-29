@@ -149,6 +149,7 @@ def test_weftcut_and_custom_skills_present():
     dir_txt = (directing / "SKILL.md").read_text(encoding="utf-8")
     assert dir_txt.startswith("---") and "name: directing-agy-video" in dir_txt
     assert "Mode A" in dir_txt and "Mode B" in dir_txt
+    assert "Creative Brief Q&A" in dir_txt
 
 
 def test_python_audio_and_vision_dependencies():
@@ -183,13 +184,16 @@ def test_authored_studio_files_antislop_clean():
         "references/sound_cinematography_study/SOUND_CINEMA_ARCHITECTURE.md",
         "references/editorial_classup_study/EDITORIAL_CLASSUP_GUIDE.md",
         "references/narrative_typography_study/NARRATIVE_TYPOGRAPHY_SAFEZONE_GUIDE.md",
+        "references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md",
         "studio_kit/build_sound_index.py",
+        "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
         "studio_kit/acoustic_audit.py",
         "studio_kit/sound_engine.py",
         "studio_kit/context_router.py",
         "studio_kit/color_grade.py",
         "studio_kit/safe_zones.py",
+        "studio_kit/slide_ramp_engine.py",
         "studio_kit/tactile_scene_kit.html",
         "studio_kit/narrative_composer.py",
         "studio_kit/narrative_showcase_beat_sheet.json",
@@ -242,6 +246,7 @@ def test_studio_kit_primitives_and_sfx():
                 "const c2d = m.camera2DTypographyState(0.95, [{t:0,x:0,y:0,zoom:1},{t:1.0,x:200,y:80,zoom:1.3}], {preBeatLeadS:0.083, transitionS:0.28}); if (c2d.stopIndex !== 1 || c2d.camX <= 0) throw new Error('cam2d');"
                 "const ncw = m.narrativeClusterWord(1.15, 1.0); if (!ncw.visible || ncw.opacity <= 0.5) throw new Error('clusterWord');"
                 "const gts = m.goldenTypeScale(16); if (gts.bodyPx !== 16 || gts.headlinePx < 40 || gts.gridUnitPx !== 8) throw new Error('goldenScale');"
+                "const sr = m.slideSpeedRampState(1.98, 2.0, {rampDurationS:0.20, peakSpeed:12.0}); if (!sr.active || sr.speedMult <= 8.0 || Math.abs(sr.fgShiftPx) <= Math.abs(sr.bgShiftPx)) throw new Error('slideRamp');"
             ),
         ],
         cwd=str(ROOT),
@@ -680,13 +685,20 @@ def test_v4_editorial_classup_router_luts_tonal_sfx_and_flow(tmp_path):
     assert (ROOT / "studio_kit" / "renders" / "color_grade_proof_sheet.jpg").exists()
     assert (ROOT / "studio_kit" / "renders" / "editorial_styles_proof_sheet.jpg").exists()
 
-    # 3. 24 Free Multiply Sound Tonal SFX + 122 Creator Meme SFX indexed + automatic librosa musical key matching + EQ filter sweep
+    # 3. 24 Free Multiply Sound Tonal SFX + 120 Creator Meme SFX + unified D:\Clip\Edit\Sound library
     idx = json.loads((ROOT / "studio_kit" / "sound_palette_index.json").read_text(encoding="utf-8"))
     assert idx["total_assets"] >= 290
     assert idx["by_pack"]["multiply-sound-tonal"] == 24
     assert idx["by_pack"]["creator-meme-pack"] >= 115
+    if Path(r"D:\Clip\Edit\Sound\07_Anime_Voice_SFX\Rie_Kugimiya_VoiceFan\manifest.json").exists():
+        assert idx["by_pack"].get("anime-voicefan-kugimiya", 0) == 61
+        assert idx["total_assets"] >= 350
 
     eng = sound_engine.SoundEngine5Stem(dur_s=4.5, profile="organic-cinema")
+    if Path(r"D:\Clip\Edit\Sound\07_Anime_Voice_SFX\Rie_Kugimiya_VoiceFan\manifest.json").exists():
+        anime_hits = eng.search_assets("chachaan", pack="anime-voicefan-kugimiya", limit=5)
+        assert anime_hits and anime_hits[0]["id"] == "anime/01_chachaan_reveal_chime"
+        eng.add_asset_cue("anime/01_chachaan_reveal_chime", t_s=0.4, bus="foley", gain_db=-12.0, max_dur_s=1.0)
     eng.add_music_bed(None, gain_db=-18.0, root_hz=146.83, bpm=100.0)
     assert eng.active_music_key in ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
     picked = eng.add_tonal_sfx("tonal_hit", t_s=1.8, auto_match_music=True, gain_db=-8.0, max_dur_s=1.8)
@@ -870,5 +882,87 @@ def test_v5_safe_zones_and_narrative_typography_engines():
         )
     )
     assert "platform_safe_zones" in tokens and "universal_vertical" in tokens["platform_safe_zones"]
+
+
+def test_v7_gsap_emil_skills_and_antislop_pixel():
+    # 1. Curated workspace GSAP & Emil Kowalski motion skills
+    gsap_skills = ("gsap-core", "gsap-timeline", "gsap-plugins", "gsap-utils", "gsap-performance")
+    emil_skills = ("choreograph", "animation-vocabulary", "improve-animations", "review-animations")
+    for skill in (*gsap_skills, *emil_skills):
+        p = ROOT / ".agents" / "skills" / skill / "SKILL.md"
+        assert p.exists(), f"Missing curated motion skill: {skill}"
+        assert p.read_text(encoding="utf-8").startswith("---"), f"Missing YAML frontmatter in {skill}"
+
+    # 2. Offline local gsap package + free Webflow plugins
+    res = subprocess.run(
+        [
+            "node",
+            "-e",
+            (
+                "const fs = require('fs');"
+                "const { gsap } = require('gsap');"
+                "if (!gsap || !gsap.version) throw new Error('gsap missing');"
+                "const files = new Set(fs.readdirSync('./node_modules/gsap'));"
+                "for (const req of ['SplitText.js','DrawSVGPlugin.js','MorphSVGPlugin.js','CustomEase.js','Flip.js','MotionPathPlugin.js']) {"
+                "  if (!files.has(req)) throw new Error('missing plugin ' + req);"
+                "}"
+            ),
+        ],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, f"Offline gsap verification failed: {res.stderr}"
+
+    # 3. Global antislop v4+ with antislop-pixel (when present on host)
+    global_antislop = Path.home() / ".gemini" / "config" / "skills" / "antislop"
+    if global_antislop.exists():
+        ver = (global_antislop / "VERSION").read_text(encoding="utf-8").strip()
+        major = int(ver.split(".")[0])
+        assert major >= 4, f"Expected antislop v4+, got {ver}"
+        assert (global_antislop.parent / "antislop-pixel" / "SKILL.md").exists(), "Missing global antislop-pixel skill"
+
+
+def test_v6_slide_ramp_and_footage_manipulation_engine():
+    import sys
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import slide_ramp_engine as sre
+
+    # 1. S-curve 5-6 frame speed profile peaks cleanly at 1000-1500% (12.0x)
+    prof = sre.build_scurve_speed_profile(24, ramp_frames=6, peak_speed=12.0, ramp_side="both")
+    assert len(prof) == 24
+    assert prof[0]["speed_mult"] == 12.0 and prof[-1]["speed_mult"] == 12.0
+    assert prof[12]["speed_mult"] == 1.0
+
+    mapped = sre.map_scurve_source_indices(45, 24, ramp_frames=6, peak_speed=12.0, ramp_side="out")
+    assert mapped[0]["src_frame"] == 0.0 and mapped[-1]["src_frame"] <= 44.0
+
+    # 2. Optical-flow motion detector + free RSMB + synthetic mirror-edge whip + occlusion wipe
+    h, w = 180, 320
+    base = np.zeros((h, w, 3), dtype=np.uint8)
+    base[:, :, 0] = 50
+    base[40:140, 110:210] = (40, 180, 240)
+    shifted = np.roll(base, -14, axis=1)
+
+    det_static = sre.estimate_dominant_motion_vector([base, base, base])
+    assert det_static["motion_class"] == "static"
+
+    rsmb_out = sre.apply_optical_flow_rsmb(base, shifted, strength=1.5, num_samples=7, work_width=160)
+    assert rsmb_out.shape == shifted.shape and not np.array_equal(rsmb_out, shifted)
+
+    whip_out = sre.apply_synthetic_whip_slide(base, slide_px=-64.0, norm_vel=0.85)
+    assert whip_out.shape == base.shape and float(whip_out.mean()) > 10.0  # zero black edge collapse
+
+    clip_b = np.full((h, w, 3), (200, 120, 60), dtype=np.uint8)
+    wipe_out = sre.render_occlusion_matte_wipe(base, clip_b, progress_u=0.5, direction="right")
+    assert wipe_out.shape == base.shape
+
+    # 3. Visual proof sheet from real footage exists
+    proof = ROOT / "studio_kit" / "renders" / "slide_ramp_proof_sheet.jpg"
+    assert proof.exists() and proof.stat().st_size > 20_000, f"Missing {proof}"
+
 
 

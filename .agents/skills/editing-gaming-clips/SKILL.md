@@ -12,13 +12,13 @@ description: >-
 - When brainstorming (`/grill-me`) or editing raw gameplay, stream VODs, or narrative talking-head footage with tight cut-and-play pacing.
 - When syncing montage cuts to music beats (Faide style) or placing comedic SFX, freeze whip-zooms, and music cut-outs (Windah / MILYHYA / Shorts montage style) via WeftCut MCP or the local FFmpeg + Playwright transparent overlay pipeline.
 
-## Brainstorm & `/grill-me` Alignment (Step 0)
-Before cutting or building overlays for a gaming clip, align on these 5 points (skip any point already answered by the user):
-1. **Story / Arc:** Comedic or lucky moment, beat-synced montage, or clutch/ace showcase? Route editorial pacing/loudness via `studio_kit/context_router.py`.
-2. **Vertical Framing:** Wide-FOV over live blurred top/bottom fill with dynamic beat scaling (default), or tight vertical crop?
-3. **Overlay & Subtitle Policy:** Zero HTML cards; box-less subtitles strictly inside the `universal_vertical` safe zone (`studio_kit/safe_zones.py`: `top >= 13.5%`, `bottom <= 70.2%`, `left >= 5.5%`, `right <= 83.0%`), language matching comms, plus optional raw in-game HUD crops (e.g. killfeed).
-4. **Reference Study:** Download user-provided Shorts/Reels with `bin/yt-dlp.exe` and inspect frames/audio to extract concrete camera/transition mechanics (horizontal smear-blur, freeze whip-zoom, brush-slash finisher).
-5. **Output & Versioning:** Confirm exact output folder (e.g. `D:\Clip\Edit\<Game>\`) and versioned filenames (`draft_edit_1`, `v2`).
+## Mandatory Creative Brief Q&A & `/grill-me` Alignment (Step 0)
+Before cutting or building overlays for any gaming clip, ALWAYS start with a brief Q&A (skip any point already answered by the user, and wait for their reply unless they explicitly tell you to skip):
+1. **Who & Where (Audience & Platform):** Which channel/audience is this for, and where will it be posted (`universal_vertical`, `yt_shorts`, `tiktok`, `ig_reels`, or `youtube_16x9`)?
+2. **What (Story / Arc & Style):** Comedic blunder, beat-synced montage, or clutch showcase, plus any reference Shorts/Reels (`bin/yt-dlp.exe`) or pacing taste? Route editorial profile via `studio_kit/context_router.py`.
+3. **Audio & Music Taste:** Native game + Discord audio only, specific user-supplied song, or restrained CC0 music + `meme/*` accents (zero NumPy synth BGM or buzzing drones)?
+4. **Recurring Brand Assets, Framing & Subtitles:** Any channel logo/watermark, intro/outro, or recurring content style? Confirm wide-FOV over live blurred fill (default) vs tight crop, subtitle language matching comms, box-less spatial typography inside `studio_kit/safe_zones.py`, and optional raw in-game HUD crops (e.g. HP, killfeed, chat log).
+5. **Deliverable & Versioning:** Direct MP4, editable WeftCut timeline, or both, plus exact output folder (e.g. `D:\Clip\Edit\<Game>\`) and versioned filename (`draft_edit_1`, `v2`).
 
 ## Workflow Checklist
 - [ ] **Step 1: Connect & Inspect Timeline / Source** - For WeftCut NLE editing, verify WeftCut MCP via `weftcut_status` (or launch via `launch_weftcut`) and inspect active media/layers with `read_project`. For scripted vertical edits, probe source specs (`bin/ffprobe.exe`) and extract recon contact sheets (`bin/ffmpeg.exe`) to verify HUD/target coordinates.

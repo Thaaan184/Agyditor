@@ -604,6 +604,38 @@
     };
   }
 
+  /**
+   * Gaku Lange (kmnYxvGxLVE): 5-6 Frame S-Curve Slide Speed Ramp & 2.5D Parallax State.
+   * Accelerates cleanly from 1.0x to 10x-15x over ~0.18-0.20s across tCut with paired
+   * foreground (1.55x) vs background (1.0x) parallax travel and directional motion blur.
+   */
+  function slideSpeedRampState(t, tCut, opts) {
+    var o = opts || {};
+    var rampS = Math.max(0.08, o.rampDurationS !== undefined ? o.rampDurationS : 0.20);
+    var peakSpeed = Math.max(1.0, o.peakSpeed !== undefined ? o.peakSpeed : 12.0);
+    var dir = o.direction === 'left' ? 1 : -1;
+    var maxShift = o.maxShiftPx !== undefined ? o.maxShiftPx : 260;
+    var fgMult = o.fgMultiplier !== undefined ? o.fgMultiplier : 1.55;
+
+    var dt = t - tCut;
+    var absDt = Math.abs(dt);
+    var u = clamp01(1.0 - absDt / rampS);
+    // Quintic S-curve velocity envelope peaking exactly at tCut
+    var normVel = u * u * u * (u * (u * 6.0 - 15.0) + 10.0);
+    var speedMult = 1.0 + (peakSpeed - 1.0) * normVel;
+    var sideSign = dt < 0 ? dir : -dir;
+    var bgShiftPx = sideSign * normVel * maxShift;
+    return {
+      active: absDt < rampS,
+      normVel: normVel,
+      speedMult: speedMult,
+      bgShiftPx: bgShiftPx,
+      fgShiftPx: bgShiftPx * fgMult,
+      blurPx: normVel * (o.maxBlurPx !== undefined ? o.maxBlurPx : 28.0),
+      chromaPx: normVel > 0.45 ? ((normVel - 0.45) / 0.55) * 2.6 : 0.0
+    };
+  }
+
   return {
     clamp01: clamp01,
     lerp: lerp,
@@ -631,6 +663,7 @@
     matchCutSplitWipe: matchCutSplitWipe,
     camera2DTypographyState: camera2DTypographyState,
     narrativeClusterWord: narrativeClusterWord,
-    goldenTypeScale: goldenTypeScale
+    goldenTypeScale: goldenTypeScale,
+    slideSpeedRampState: slideSpeedRampState
   };
 }));

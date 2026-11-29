@@ -13,7 +13,12 @@ description: >-
 - **Mode A (Video Production / Editing):** Whenever the user asks to edit raw footage, build a short/reel, produce a long-form explainer or cinematic essay, add captions/motion graphics, or mix sound/color.
 - **Mode B (Reference Study / Insight Ingestion):** Whenever the user shares reference links (YouTube, Shorts, Reels, breakdowns) and asks to learn their pacing, transitions, typography, grading, or sound design for future edits.
 
-For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LUTs, 293 indexed SFX assets (CC0, Pixabay, 24 Multiply Sound tonal WAVs, and 120 creator gaming/meme SFX), and v1-v5 study guides, read [references/studio-catalog.md](./references/studio-catalog.md).
+For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LUTs, 354+ indexed SFX assets (unified at `D:\Clip\Edit\Sound` + workspace packs), offline `gsap` (`3.15.1` + free plugins), curated GSAP/Emil motion skills, and v1-v6 study guides, read [references/studio-catalog.md](./references/studio-catalog.md).
+
+## Anti-Conflict Skill Hierarchy (UI, Motion & Video)
+- **Design & UI Extraction (`antislop` + `antislop-pixel` v4.0.1, global):** Use ONLY when reconstructing real app/SaaS UI from screenshots, screen recordings, or live URLs, or extracting `design.md` brand tokens before animation. Never run `antislop-ui` simultaneously as a competing art director over a locked client reference.
+- **Deterministic Video Animation (`gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance` + local offline `gsap`):** Use inside HyperFrames & WeftCut Motifs via `gsap.timeline({ paused: true })` scrubbed purely by `tl.time(t)` (zero free-running timers), unlocking offline `SplitText`, `DrawSVGPlugin`, `MorphSVGPlugin`, `CustomEase`, `Flip`, and `MotionPathPlugin`.
+- **Microinteraction & Timing Audit (`choreograph`, `animation-vocabulary`, `improve-animations`, `review-animations`):** Use to tighten multi-element entrance overlap, choose intentional easing/spring curves, and audit sluggish animations without overriding `DESIGN.md` visual identity.
 
 ---
 
@@ -21,11 +26,19 @@ For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LU
 
 Execute steps strictly in order. Do not skip directly to pixel rendering.
 
-1. **Align Brief (`/grill-me` Light Check):**
-   - Clarify missing decisions before cutting: target platform (`universal_vertical`, `yt_shorts`, `tiktok`, `ig_reels`, `youtube_16x9`), narrative arc/mood, footage/music source, and whether the user wants a live WeftCut timeline or direct rendered MP4.
-2. **Route Editorial Context (`studio_kit/context_router.py`):**
+1. **Mandatory Creative Brief Q&A Gate (STOP & Align Before Editing):**
+   - Before cutting footage, drafting a beat sheet, or rendering any new video, ALWAYS run a concise interactive Q&A (use `ask_question` or a crisp numbered checklist; skip any point the user already answered, and only bypass if the user explicitly says to skip/go straight ahead):
+     1. **Who (Audience / Owner):** Who is this video for (personal channel, gaming community, brand/client, internal team) and what viewer expectation should it match?
+     2. **What (Core Story / Goal):** What is the main arc, message, or payoff (comedic clip, clutch montage, explainer, cinematic essay, promo)?
+     3. **Where (Platform & Aspect):** Where will it be posted (`universal_vertical` Shorts/TikTok/Reels, `yt_shorts`, `tiktok`, `ig_reels`, `youtube_16x9`, or dual aspect) so `safe_zones.py` locks the exact UI danger zones?
+     4. **Style, Pacing & Audio Taste:** What editing style, reference creator/vibe, tempo (tight cut-and-play vs breathing cinema), and music/SFX source does the user want (specific song/link, native game audio, or CC0 instrumental)?
+     5. **Recurring Assets & Brand Elements:** Are there logos, watermarks, brand colors/fonts, recurring intro/outro stings, extra B-roll/HUD elements, or a preferred subtitle language (Indonesian, English, mixed)?
+     6. **Deliverable & Destination:** Direct rendered MP4, editable WeftCut timeline, or both, plus target output folder/filename?
+   - Wait for the user's answers before moving to Step 2.
+2. **Route Editorial Context (`studio_kit/context_router.py`) & Optional UI Extraction (`antislop-pixel`):**
    - Match the brief to one primary profile (`cinematic-essay`, `podcast-collage-short`, `creator-editorial`, `kinetic-reel-typography`, `narrative-film`, `mograph-pro`, `gaming-montage`, `gaming-comedic`, `talking-head-reel`).
    - Load `.agents/skills/managing-video-brand/SKILL.md` and `DESIGN.md` to lock `ENERGY / RHYTHM / MOTION` dials and font/palette tokens.
+   - If the video recreates a real app/website UI from screenshots, screen recordings, or a live URL (SaaS demo / OneTake / HyperFrames explainer), run global `antislop-pixel` (`v4.0.1`) first to extract accurate `design.md` tokens or UI markup before animating.
 3. **Author & Validate Beat Sheet (`studio_kit/beat_sheet.py`):**
    - Draft declarative `beat_sheet.json` with concrete `visual_subject`, `narrative_purpose`, `broll_justification`, `motion_vector`, `transition_in`, `target_platform`, `emphasis_words`/`typography_mode`, `silence_pockets`, and `sound_cues` with explicit `visual_cause` or `contrast_rule`.
    - Validate via `validate_beat_sheet(...)`. Resolve all hard errors and inspect context warnings (Flow-of-Motion clash, Transition Restraint `>55%`, flat text streak on explanatory profiles, or `>60%` highlight overuse).

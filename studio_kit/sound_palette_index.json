@@ -1,17 +1,19 @@
 {
-  "version": 1,
-  "total_assets": 293,
+  "version": 2,
+  "sound_library_dir": "D:/Clip/Edit/Sound",
+  "total_assets": 354,
   "by_pack": {
     "sound-effects-cc0": 103,
     "media-use-pixabay": 19,
     "ghost-editor-cc0": 27,
     "multiply-sound-tonal": 24,
-    "creator-meme-pack": 120
+    "creator-meme-pack": 120,
+    "anime-voicefan-kugimiya": 61
   },
   "by_spectrum_role": {
     "sub_low": 67,
-    "full_spectrum": 34,
-    "mid_body": 138,
+    "full_spectrum": 35,
+    "mid_body": 198,
     "high_air": 50,
     "room_bed": 4
   },
@@ -20,7 +22,8 @@
     "kinetic-street": "Glitch textures, punchy low-mid impacts paired with high mechanical whips.",
     "organic-cinema": "Foley materials (paper, wood, glass, metal, deep boom) & Emotional Realism contrast.",
     "comedic-dry": "Dry un-reverbed stingers & rapid silence drop-outs before punchlines.",
-    "gaming-montage": "Sharp transient cutters lock-synced to beat onsets & swept pre-drops."
+    "gaming-montage": "Sharp transient cutters lock-synced to beat onsets & swept pre-drops.",
+    "anime-edit": "Expressive anime vocal cues, comedic alerts, and sharp impact/whoosh accents."
   },
   "assets": [
     {
@@ -48,7 +51,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs_264777_swoosh.ogg"
     },
     {
       "id": "se/whoosh__fs-169867-swoosh",
@@ -75,7 +79,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs_169867_swoosh.ogg"
     },
     {
       "id": "se/whoosh__fs-127197-fast-simple-chop-5-aif",
@@ -102,7 +107,8 @@
         "detail_2500_8000": 0.05,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs_127197_fast_simple_chop_5_aif.ogg"
     },
     {
       "id": "se/whoosh__fs-683101-quick-woosh",
@@ -129,7 +135,8 @@
         "detail_2500_8000": 1.78,
         "air_8000_18000": 0.1
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs_683101_quick_woosh.ogg"
     },
     {
       "id": "se/pop__fs-447910-plop",
@@ -155,7 +162,8 @@
         "detail_2500_8000": 2.59,
         "air_8000_18000": 0.24
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs_447910_plop.ogg"
     },
     {
       "id": "se/pop__fs-467951-ui-button-click",
@@ -182,7 +190,8 @@
         "detail_2500_8000": 0.03,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs_467951_ui_button_click.ogg"
     },
     {
       "id": "se/pop__fs-258269-mouth-pop",
@@ -208,7 +217,8 @@
         "detail_2500_8000": 0.11,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs_258269_mouth_pop.ogg"
     },
     {
       "id": "se/pop__fs-514833-user-interface-menu-sounds-wav",
@@ -235,7 +245,8 @@
         "detail_2500_8000": 21.21,
         "air_8000_18000": 20.74
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs_514833_user_interface_menu_sounds_wav.ogg"
     },
     {
       "id": "se/pop__fs-824189-pop-in-sfx",
@@ -261,7 +272,8 @@
         "detail_2500_8000": 0.32,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs_824189_pop_in_sfx.ogg"
     },
     {
       "id": "se/typing__fs-323432-typing",
@@ -287,7 +299,8 @@
         "detail_2500_8000": 1.0,
         "air_8000_18000": 0.15
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/cc0_typing_fs_323432_typing.ogg"
     },
     {
       "id": "se/typing__fs-79388-keyboard-typing-wav",
@@ -314,7 +327,8 @@
         "detail_2500_8000": 32.97,
         "air_8000_18000": 6.8
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/cc0_typing_fs_79388_keyboard_typing_wav.ogg"
     },
     {
       "id": "se/typing__fs-416777-digital-typing-wav",
@@ -340,7 +354,8 @@
         "detail_2500_8000": 59.98,
         "air_8000_18000": 24.4
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/cc0_typing_fs_416777_digital_typing_wav.ogg"
     },
     {
       "id": "se/typing__fs-511418-data-reveal-sound",
@@ -367,7 +382,8 @@
         "detail_2500_8000": 14.66,
         "air_8000_18000": 85.33
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/cc0_typing_fs_511418_data_reveal_sound.ogg"
     },
     {
       "id": "se/typing__fs-447909-keyboard-typing",
@@ -394,7 +410,8 @@
         "detail_2500_8000": 45.3,
         "air_8000_18000": 3.63
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/cc0_typing_fs_447909_keyboard_typing.ogg"
     },
     {
       "id": "se/riser__fs-685256-riser-sound-effect-short-wav",
@@ -421,7 +438,8 @@
         "detail_2500_8000": 13.67,
         "air_8000_18000": 0.15
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs_685256_riser_sound_effect_short_wav.ogg"
     },
     {
       "id": "se/riser__fs-396161-scary-hits-risers-001",
@@ -448,7 +466,8 @@
         "detail_2500_8000": 1.08,
         "air_8000_18000": 0.73
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs_396161_scary_hits_risers_001.ogg"
     },
     {
       "id": "se/riser__fs-396160-scary-hits-risers-002",
@@ -475,7 +494,8 @@
         "detail_2500_8000": 3.16,
         "air_8000_18000": 0.9
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs_396160_scary_hits_risers_002.ogg"
     },
     {
       "id": "se/riser__fs-174363-rewind",
@@ -502,7 +522,8 @@
         "detail_2500_8000": 7.53,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs_174363_rewind.ogg"
     },
     {
       "id": "se/riser__fs-464250-echo-chromatic-riser-wav",
@@ -529,7 +550,8 @@
         "detail_2500_8000": 0.83,
         "air_8000_18000": 0.05
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs_464250_echo_chromatic_riser_wav.ogg"
     },
     {
       "id": "se/impact__fs-177242-cinematic-impact",
@@ -556,7 +578,8 @@
         "detail_2500_8000": 2.07,
         "air_8000_18000": 0.14
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_fs_177242_cinematic_impact.ogg"
     },
     {
       "id": "se/impact__fs-222517-dramatic-hit",
@@ -583,7 +606,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_fs_222517_dramatic_hit.ogg"
     },
     {
       "id": "se/impact__fs-347561-micheal-bay-hit",
@@ -610,7 +634,8 @@
         "detail_2500_8000": 0.06,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_fs_347561_micheal_bay_hit.ogg"
     },
     {
       "id": "se/ding__fs-349504-triangle-open-04",
@@ -635,7 +660,8 @@
         "detail_2500_8000": 84.93,
         "air_8000_18000": 13.76
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_fs_349504_triangle_open_04.ogg"
     },
     {
       "id": "se/ding__fs-634690-lil-pip",
@@ -660,7 +686,8 @@
         "detail_2500_8000": 0.28,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_fs_634690_lil_pip.ogg"
     },
     {
       "id": "se/ding__fs-571513-soft-notifications-bell-ding-d",
@@ -685,7 +712,8 @@
         "detail_2500_8000": 43.26,
         "air_8000_18000": 0.14
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_fs_571513_soft_notifications_bell_ding_d.ogg"
     },
     {
       "id": "se/transition__fs-702773-swipe-wav",
@@ -712,7 +740,8 @@
         "detail_2500_8000": 57.95,
         "air_8000_18000": 10.61
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_fs_702773_swipe_wav.ogg"
     },
     {
       "id": "se/transition__fs-786514-swoosh-v2",
@@ -739,7 +768,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_fs_786514_swoosh_v2.ogg"
     },
     {
       "id": "se/transition__fs-856168-cyberpunk-glitch-hologram-tran",
@@ -765,7 +795,8 @@
         "detail_2500_8000": 38.99,
         "air_8000_18000": 44.97
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_transition_fs_856168_cyberpunk_glitch_hologram_tran.ogg"
     },
     {
       "id": "se/transition__fs-816262-broomstick-whoosh-3-quiet-okm1",
@@ -792,7 +823,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_fs_816262_broomstick_whoosh_3_quiet_okm1.ogg"
     },
     {
       "id": "se/transition__fs-850347-swipe-various",
@@ -819,7 +851,8 @@
         "detail_2500_8000": 0.09,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_fs_850347_swipe_various.ogg"
     },
     {
       "id": "se/transition__fs-683096-woosh",
@@ -846,7 +879,8 @@
         "detail_2500_8000": 0.29,
         "air_8000_18000": 0.04
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_fs_683096_woosh.ogg"
     },
     {
       "id": "se/glitch__fs-402451-fast-forward",
@@ -872,7 +906,8 @@
         "detail_2500_8000": 3.92,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_fs_402451_fast_forward.ogg"
     },
     {
       "id": "se/glitch__fs-339521-vhs-rewind-forward-and-eject",
@@ -898,7 +933,8 @@
         "detail_2500_8000": 13.9,
         "air_8000_18000": 0.04
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_fs_339521_vhs_rewind_forward_and_eject.ogg"
     },
     {
       "id": "se/glitch__fs-144546-touchs-wav",
@@ -924,7 +960,8 @@
         "detail_2500_8000": 2.46,
         "air_8000_18000": 1.55
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_fs_144546_touchs_wav.ogg"
     },
     {
       "id": "se/ambience__fs-329533-room-tone-in-an-apartment-livi",
@@ -951,7 +988,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "room_bed"
+      "spectrum_role": "room_bed",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/cc0_ambience_fs_329533_room_tone_in_an_apartment_livi.ogg"
     },
     {
       "id": "se/ambience__fs-426767-apartment-room-tone-wav",
@@ -978,7 +1016,8 @@
         "detail_2500_8000": 0.1,
         "air_8000_18000": 0.07
       },
-      "spectrum_role": "room_bed"
+      "spectrum_role": "room_bed",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/cc0_ambience_fs_426767_apartment_room_tone_wav.ogg"
     },
     {
       "id": "se/ambience__fs-329569-roomtone-bedroom-yew",
@@ -1005,7 +1044,8 @@
         "detail_2500_8000": 2.51,
         "air_8000_18000": 1.72
       },
-      "spectrum_role": "room_bed"
+      "spectrum_role": "room_bed",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/cc0_ambience_fs_329569_roomtone_bedroom_yew.ogg"
     },
     {
       "id": "se/click__kenney-interface-click-001",
@@ -1032,7 +1072,8 @@
         "detail_2500_8000": 16.25,
         "air_8000_18000": 2.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_click_001.ogg"
     },
     {
       "id": "se/click__kenney-interface-select-001",
@@ -1059,7 +1100,8 @@
         "detail_2500_8000": 29.32,
         "air_8000_18000": 0.07
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_select_001.ogg"
     },
     {
       "id": "se/click__kenney-interface-select-002",
@@ -1086,7 +1128,8 @@
         "detail_2500_8000": 16.51,
         "air_8000_18000": 0.07
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_select_002.ogg"
     },
     {
       "id": "se/click__kenney-interface-select-003",
@@ -1113,7 +1156,8 @@
         "detail_2500_8000": 84.1,
         "air_8000_18000": 0.89
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_select_003.ogg"
     },
     {
       "id": "se/click__kenney-interface-tick-001",
@@ -1140,7 +1184,8 @@
         "detail_2500_8000": 30.07,
         "air_8000_18000": 39.22
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_tick_001.ogg"
     },
     {
       "id": "se/click__kenney-interface-toggle-001",
@@ -1167,7 +1212,8 @@
         "detail_2500_8000": 28.98,
         "air_8000_18000": 0.63
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_toggle_001.ogg"
     },
     {
       "id": "se/click__kenney-interface-toggle-002",
@@ -1194,7 +1240,8 @@
         "detail_2500_8000": 16.06,
         "air_8000_18000": 1.07
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_kenney_interface_toggle_002.ogg"
     },
     {
       "id": "se/ui-blip__kenney-ui-rollover1",
@@ -1221,7 +1268,8 @@
         "detail_2500_8000": 64.32,
         "air_8000_18000": 4.18
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_ui_rollover1.ogg"
     },
     {
       "id": "se/ui-blip__kenney-ui-rollover2",
@@ -1247,7 +1295,8 @@
         "detail_2500_8000": 7.9,
         "air_8000_18000": 1.55
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_ui_rollover2.ogg"
     },
     {
       "id": "se/ui-blip__kenney-ui-rollover3",
@@ -1274,7 +1323,8 @@
         "detail_2500_8000": 54.16,
         "air_8000_18000": 22.48
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_ui_rollover3.ogg"
     },
     {
       "id": "se/ui-blip__kenney-ui-rollover4",
@@ -1300,7 +1350,8 @@
         "detail_2500_8000": 9.13,
         "air_8000_18000": 0.26
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_ui_rollover4.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-twotone1",
@@ -1326,7 +1377,8 @@
         "detail_2500_8000": 1.25,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_twotone1.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-twotone2",
@@ -1352,7 +1404,8 @@
         "detail_2500_8000": 2.93,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_twotone2.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-threetone1",
@@ -1378,7 +1431,8 @@
         "detail_2500_8000": 0.06,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_threetone1.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-threetone2",
@@ -1404,7 +1458,8 @@
         "detail_2500_8000": 3.37,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_threetone2.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-pepsound1",
@@ -1430,7 +1485,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_pepsound1.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-pepsound2",
@@ -1456,7 +1512,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_pepsound2.ogg"
     },
     {
       "id": "se/ui-blip__kenney-digital-pepsound3",
@@ -1482,7 +1539,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ui-blip_kenney_digital_pepsound3.ogg"
     },
     {
       "id": "se/glitch__kenney-interface-glitch-002",
@@ -1508,7 +1566,8 @@
         "detail_2500_8000": 15.89,
         "air_8000_18000": 3.97
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_kenney_interface_glitch_002.ogg"
     },
     {
       "id": "se/glitch__kenney-sci-computernoise-000",
@@ -1534,7 +1593,8 @@
         "detail_2500_8000": 0.13,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_kenney_sci_computernoise_000.ogg"
     },
     {
       "id": "se/glitch__kenney-sci-computernoise-001",
@@ -1560,7 +1620,8 @@
         "detail_2500_8000": 0.14,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_kenney_sci_computernoise_001.ogg"
     },
     {
       "id": "se/glitch__kenney-sci-computernoise-002",
@@ -1586,7 +1647,8 @@
         "detail_2500_8000": 0.43,
         "air_8000_18000": 0.04
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/cc0_glitch_kenney_sci_computernoise_002.ogg"
     },
     {
       "id": "se/impact__kenney-impact-impactpunch-heavy-000",
@@ -1613,7 +1675,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_impact_impactpunch_heavy_000.ogg"
     },
     {
       "id": "se/impact__kenney-impact-impactpunch-heavy-001",
@@ -1640,7 +1703,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_impact_impactpunch_heavy_001.ogg"
     },
     {
       "id": "se/impact__kenney-impact-impactsoft-heavy-000",
@@ -1667,7 +1731,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_impact_impactsoft_heavy_000.ogg"
     },
     {
       "id": "se/impact__kenney-impact-impactsoft-heavy-001",
@@ -1694,7 +1759,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_impact_impactsoft_heavy_001.ogg"
     },
     {
       "id": "se/impact__kenney-sci-lowfrequency-explosion-000",
@@ -1720,7 +1786,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_sci_lowfrequency_explosion_000.ogg"
     },
     {
       "id": "se/impact__kenney-sci-lowfrequency-explosion-001",
@@ -1746,7 +1813,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_kenney_sci_lowfrequency_explosion_001.ogg"
     },
     {
       "id": "se/ding__kenney-interface-confirmation-001",
@@ -1771,7 +1839,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_confirmation_001.ogg"
     },
     {
       "id": "se/ding__kenney-interface-confirmation-002",
@@ -1796,7 +1865,8 @@
         "detail_2500_8000": 15.81,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_confirmation_002.ogg"
     },
     {
       "id": "se/ding__kenney-interface-confirmation-003",
@@ -1821,7 +1891,8 @@
         "detail_2500_8000": 13.83,
         "air_8000_18000": 0.15
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_confirmation_003.ogg"
     },
     {
       "id": "se/ding__kenney-interface-bong-001",
@@ -1846,7 +1917,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_bong_001.ogg"
     },
     {
       "id": "se/ding__kenney-interface-glass-001",
@@ -1873,7 +1945,8 @@
         "detail_2500_8000": 0.21,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_glass_001.ogg"
     },
     {
       "id": "se/ding__kenney-interface-glass-002",
@@ -1900,7 +1973,8 @@
         "detail_2500_8000": 0.43,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/cc0_ding_kenney_interface_glass_002.ogg"
     },
     {
       "id": "se/pop__kenney-interface-drop-001",
@@ -1926,7 +2000,8 @@
         "detail_2500_8000": 7.41,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_drop_001.ogg"
     },
     {
       "id": "se/pop__kenney-interface-drop-002",
@@ -1952,7 +2027,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_drop_002.ogg"
     },
     {
       "id": "se/pop__kenney-interface-drop-003",
@@ -1978,7 +2054,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_drop_003.ogg"
     },
     {
       "id": "se/pop__kenney-interface-pluck-001",
@@ -2005,7 +2082,8 @@
         "detail_2500_8000": 23.47,
         "air_8000_18000": 20.27
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_pluck_001.ogg"
     },
     {
       "id": "se/pop__kenney-interface-pluck-002",
@@ -2032,7 +2110,8 @@
         "detail_2500_8000": 24.42,
         "air_8000_18000": 17.26
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_pluck_002.ogg"
     },
     {
       "id": "se/pop__kenney-interface-maximize-001",
@@ -2059,7 +2138,8 @@
         "detail_2500_8000": 98.18,
         "air_8000_18000": 0.97
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_maximize_001.ogg"
     },
     {
       "id": "se/pop__kenney-interface-maximize-002",
@@ -2086,7 +2166,8 @@
         "detail_2500_8000": 83.53,
         "air_8000_18000": 12.31
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_kenney_interface_maximize_002.ogg"
     },
     {
       "id": "se/transition__kenney-interface-maximize-005",
@@ -2113,7 +2194,8 @@
         "detail_2500_8000": 63.71,
         "air_8000_18000": 28.67
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_maximize_005.ogg"
     },
     {
       "id": "se/transition__kenney-interface-maximize-006",
@@ -2140,7 +2222,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_maximize_006.ogg"
     },
     {
       "id": "se/transition__kenney-interface-minimize-001",
@@ -2167,7 +2250,8 @@
         "detail_2500_8000": 98.17,
         "air_8000_18000": 0.97
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_minimize_001.ogg"
     },
     {
       "id": "se/transition__kenney-interface-minimize-002",
@@ -2194,7 +2278,8 @@
         "detail_2500_8000": 83.43,
         "air_8000_18000": 11.78
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_minimize_002.ogg"
     },
     {
       "id": "se/transition__kenney-interface-scroll-001",
@@ -2221,7 +2306,8 @@
         "detail_2500_8000": 39.26,
         "air_8000_18000": 40.58
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_scroll_001.ogg"
     },
     {
       "id": "se/transition__kenney-interface-scroll-002",
@@ -2248,7 +2334,8 @@
         "detail_2500_8000": 0.39,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_transition_kenney_interface_scroll_002.ogg"
     },
     {
       "id": "se/riser__kenney-digital-phaserup1",
@@ -2274,7 +2361,8 @@
         "detail_2500_8000": 0.08,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_phaserup1.ogg"
     },
     {
       "id": "se/riser__kenney-digital-phaserup2",
@@ -2300,7 +2388,8 @@
         "detail_2500_8000": 0.47,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_phaserup2.ogg"
     },
     {
       "id": "se/riser__kenney-digital-phaserup3",
@@ -2326,7 +2415,8 @@
         "detail_2500_8000": 0.42,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_phaserup3.ogg"
     },
     {
       "id": "se/riser__kenney-digital-powerup1",
@@ -2352,7 +2442,8 @@
         "detail_2500_8000": 39.46,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_powerup1.ogg"
     },
     {
       "id": "se/riser__kenney-digital-powerup2",
@@ -2378,7 +2469,8 @@
         "detail_2500_8000": 36.68,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_powerup2.ogg"
     },
     {
       "id": "se/riser__kenney-digital-powerup3",
@@ -2404,7 +2496,8 @@
         "detail_2500_8000": 27.19,
         "air_8000_18000": 8.07
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_kenney_digital_powerup3.ogg"
     },
     {
       "id": "se/whoosh__fs830856",
@@ -2431,7 +2524,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs830856.ogg"
     },
     {
       "id": "se/whoosh__fs810485",
@@ -2458,7 +2552,8 @@
         "detail_2500_8000": 44.64,
         "air_8000_18000": 0.73
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs810485.ogg"
     },
     {
       "id": "se/whoosh__fs393811",
@@ -2485,7 +2580,8 @@
         "detail_2500_8000": 9.42,
         "air_8000_18000": 0.6
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/cc0_whoosh_fs393811.ogg"
     },
     {
       "id": "se/click__fs788933",
@@ -2512,7 +2608,8 @@
         "detail_2500_8000": 13.54,
         "air_8000_18000": 37.91
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_click_fs788933.ogg"
     },
     {
       "id": "se/pop__fs527522",
@@ -2538,7 +2635,8 @@
         "detail_2500_8000": 0.08,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs527522.ogg"
     },
     {
       "id": "se/pop__fs323738",
@@ -2564,7 +2662,8 @@
         "detail_2500_8000": 0.46,
         "air_8000_18000": 0.1
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs323738.ogg"
     },
     {
       "id": "se/pop__fs202230",
@@ -2590,7 +2689,8 @@
         "detail_2500_8000": 1.45,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_pop_fs202230.ogg"
     },
     {
       "id": "se/riser__fs867126",
@@ -2617,7 +2717,8 @@
         "detail_2500_8000": 5.46,
         "air_8000_18000": 1.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/cc0_riser_fs867126.ogg"
     },
     {
       "id": "se/impact__fs524817",
@@ -2644,7 +2745,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_fs524817.ogg"
     },
     {
       "id": "se/impact__fs745291",
@@ -2671,7 +2773,8 @@
         "detail_2500_8000": 5.32,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/cc0_impact_fs745291.ogg"
     },
     {
       "id": "se/tick__fs528561",
@@ -2698,7 +2801,8 @@
         "detail_2500_8000": 54.73,
         "air_8000_18000": 2.01
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_tick_fs528561.ogg"
     },
     {
       "id": "se/tick__fs384187",
@@ -2724,7 +2828,8 @@
         "detail_2500_8000": 11.06,
         "air_8000_18000": 9.1
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_tick_fs384187.ogg"
     },
     {
       "id": "se/tick__fs721514",
@@ -2750,7 +2855,8 @@
         "detail_2500_8000": 7.42,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/cc0_tick_fs721514.ogg"
     },
     {
       "id": "mu/chime",
@@ -2777,7 +2883,8 @@
         "detail_2500_8000": 98.62,
         "air_8000_18000": 0.53
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_chime.mp3"
     },
     {
       "id": "mu/click-soft",
@@ -2804,7 +2911,8 @@
         "detail_2500_8000": 37.58,
         "air_8000_18000": 16.56
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/px_click_soft.mp3"
     },
     {
       "id": "mu/click",
@@ -2831,7 +2939,8 @@
         "detail_2500_8000": 37.58,
         "air_8000_18000": 16.56
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/px_click.mp3"
     },
     {
       "id": "mu/error",
@@ -2857,7 +2966,8 @@
         "detail_2500_8000": 2.46,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_error.mp3"
     },
     {
       "id": "mu/glitch-1",
@@ -2883,7 +2993,8 @@
         "detail_2500_8000": 18.45,
         "air_8000_18000": 12.51
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/px_glitch_1.mp3"
     },
     {
       "id": "mu/glitch-2",
@@ -2909,7 +3020,8 @@
         "detail_2500_8000": 31.38,
         "air_8000_18000": 21.9
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/px_glitch_2.mp3"
     },
     {
       "id": "mu/glitch-3",
@@ -2935,7 +3047,8 @@
         "detail_2500_8000": 41.11,
         "air_8000_18000": 49.26
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/px_glitch_3.mp3"
     },
     {
       "id": "mu/impact-bass-1",
@@ -2961,7 +3074,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/px_impact_bass_1.mp3"
     },
     {
       "id": "mu/impact-bass-2",
@@ -2987,7 +3101,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/px_impact_bass_2.mp3"
     },
     {
       "id": "mu/key-press",
@@ -3014,7 +3129,8 @@
         "detail_2500_8000": 67.45,
         "air_8000_18000": 16.82
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_key_press.mp3"
     },
     {
       "id": "mu/notification",
@@ -3039,7 +3155,8 @@
         "detail_2500_8000": 55.8,
         "air_8000_18000": 0.64
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_notification.mp3"
     },
     {
       "id": "mu/ping",
@@ -3064,7 +3181,8 @@
         "detail_2500_8000": 13.23,
         "air_8000_18000": 14.43
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_ping.mp3"
     },
     {
       "id": "mu/pop",
@@ -3090,7 +3208,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/px_pop.mp3"
     },
     {
       "id": "mu/riser",
@@ -3117,7 +3236,8 @@
         "detail_2500_8000": 6.66,
         "air_8000_18000": 1.15
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/px_riser.mp3"
     },
     {
       "id": "mu/sparkle",
@@ -3142,7 +3262,8 @@
         "detail_2500_8000": 81.38,
         "air_8000_18000": 5.23
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/px_sparkle.mp3"
     },
     {
       "id": "mu/typing",
@@ -3169,7 +3290,8 @@
         "detail_2500_8000": 63.77,
         "air_8000_18000": 5.58
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/px_typing.mp3"
     },
     {
       "id": "mu/whoosh-cinematic",
@@ -3196,7 +3318,8 @@
         "detail_2500_8000": 0.6,
         "air_8000_18000": 0.21
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/px_whoosh_cinematic.mp3"
     },
     {
       "id": "mu/whoosh-short",
@@ -3223,7 +3346,8 @@
         "detail_2500_8000": 0.2,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/px_whoosh_short.mp3"
     },
     {
       "id": "mu/whoosh",
@@ -3250,7 +3374,8 @@
         "detail_2500_8000": 0.2,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/px_whoosh.mp3"
     },
     {
       "id": "ge/paper-flip",
@@ -3282,7 +3407,8 @@
         "detail_2500_8000": 56.47,
         "air_8000_18000": 25.77
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_paper_flip.wav"
     },
     {
       "id": "ge/paper-riffle",
@@ -3314,7 +3440,8 @@
         "detail_2500_8000": 27.06,
         "air_8000_18000": 5.24
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_paper_riffle.wav"
     },
     {
       "id": "ge/whoosh-reverse",
@@ -3346,7 +3473,8 @@
         "detail_2500_8000": 0.53,
         "air_8000_18000": 0.11
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/foley_whoosh_reverse.wav"
     },
     {
       "id": "ge/swell-short",
@@ -3378,7 +3506,8 @@
         "detail_2500_8000": 0.25,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/foley_swell_short.wav"
     },
     {
       "id": "ge/wood-plane",
@@ -3411,7 +3540,8 @@
         "detail_2500_8000": 40.6,
         "air_8000_18000": 1.74
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_wood_plane.wav"
     },
     {
       "id": "ge/deep-boom",
@@ -3443,7 +3573,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/foley_deep_boom.wav"
     },
     {
       "id": "ge/vinyl-scratch",
@@ -3474,7 +3605,8 @@
         "detail_2500_8000": 3.8,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_vinyl_scratch.wav"
     },
     {
       "id": "ge/error-beep",
@@ -3504,7 +3636,8 @@
         "detail_2500_8000": 61.83,
         "air_8000_18000": 29.03
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/foley_error_beep.wav"
     },
     {
       "id": "ge/metal-clang",
@@ -3535,7 +3668,8 @@
         "detail_2500_8000": 32.22,
         "air_8000_18000": 0.54
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_metal_clang.wav"
     },
     {
       "id": "ge/dark-sting",
@@ -3564,7 +3698,8 @@
         "detail_2500_8000": 0.87,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/foley_dark_sting.wav"
     },
     {
       "id": "ge/piano-sting",
@@ -3593,7 +3728,8 @@
         "detail_2500_8000": 2.11,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/foley_piano_sting.wav"
     },
     {
       "id": "ge/group-ooh",
@@ -3622,7 +3758,8 @@
         "detail_2500_8000": 0.05,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_group_ooh.wav"
     },
     {
       "id": "ge/gong-hit",
@@ -3653,7 +3790,8 @@
         "detail_2500_8000": 2.89,
         "air_8000_18000": 0.42
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/cinematic_boom_hit/foley_gong_hit.wav"
     },
     {
       "id": "ge/cricket-chirp",
@@ -3683,7 +3821,8 @@
         "detail_2500_8000": 44.01,
         "air_8000_18000": 55.95
       },
-      "spectrum_role": "room_bed"
+      "spectrum_role": "room_bed",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/foley_cricket_chirp.wav"
     },
     {
       "id": "ge/air-horn",
@@ -3711,7 +3850,8 @@
         "detail_2500_8000": 18.61,
         "air_8000_18000": 0.27
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_air_horn.wav"
     },
     {
       "id": "ge/huh-voice",
@@ -3739,7 +3879,8 @@
         "detail_2500_8000": 0.14,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_huh_voice.wav"
     },
     {
       "id": "ge/wow-voice",
@@ -3767,7 +3908,8 @@
         "detail_2500_8000": 0.36,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_wow_voice.wav"
     },
     {
       "id": "ge/bike-honk",
@@ -3796,7 +3938,8 @@
         "detail_2500_8000": 8.48,
         "air_8000_18000": 1.27
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_bike_honk.wav"
     },
     {
       "id": "ge/whip-crack",
@@ -3827,7 +3970,8 @@
         "detail_2500_8000": 21.23,
         "air_8000_18000": 4.25
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/foley_whip_crack.wav"
     },
     {
       "id": "ge/tada",
@@ -3856,7 +4000,8 @@
         "detail_2500_8000": 12.26,
         "air_8000_18000": 0.79
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_tada.wav"
     },
     {
       "id": "ge/glass-break",
@@ -3887,7 +4032,8 @@
         "detail_2500_8000": 68.02,
         "air_8000_18000": 11.99
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/foley_glass_break.wav"
     },
     {
       "id": "ge/cartoon-zip",
@@ -3916,7 +4062,8 @@
         "detail_2500_8000": 24.71,
         "air_8000_18000": 1.39
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/foley_cartoon_zip.wav"
     },
     {
       "id": "ge/riser-short",
@@ -3946,7 +4093,8 @@
         "detail_2500_8000": 14.31,
         "air_8000_18000": 0.15
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/riser_swell/foley_riser_short.wav"
     },
     {
       "id": "ge/oof-voice",
@@ -3975,7 +4123,8 @@
         "detail_2500_8000": 1.39,
         "air_8000_18000": 0.31
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_oof_voice.wav"
     },
     {
       "id": "ge/oh-no-voice",
@@ -4003,7 +4152,8 @@
         "detail_2500_8000": 0.1,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/foley_oh_no_voice.wav"
     },
     {
       "id": "ge/glitch-hit",
@@ -4033,7 +4183,8 @@
         "detail_2500_8000": 50.7,
         "air_8000_18000": 5.5
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/foley_glitch_hit.wav"
     },
     {
       "id": "ge/violin-sad",
@@ -4063,7 +4214,8 @@
         "detail_2500_8000": 10.93,
         "air_8000_18000": 0.18
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/foley_violin_sad.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-a-bb",
@@ -4099,7 +4251,8 @@
         "detail_2500_8000": 0.11,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor A#_Bb.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-a",
@@ -4135,7 +4288,8 @@
         "detail_2500_8000": 0.04,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor A.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-b",
@@ -4171,7 +4325,8 @@
         "detail_2500_8000": 0.21,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor B.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-c-db",
@@ -4207,7 +4362,8 @@
         "detail_2500_8000": 0.16,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor C#_Db.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-c",
@@ -4243,7 +4399,8 @@
         "detail_2500_8000": 0.2,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor C.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-d-eb",
@@ -4279,7 +4436,8 @@
         "detail_2500_8000": 0.32,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor D#_Eb.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-d",
@@ -4315,7 +4473,8 @@
         "detail_2500_8000": 0.21,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor D.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-e",
@@ -4351,7 +4510,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor E.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-f-gb",
@@ -4387,7 +4547,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor F#_Gb.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-f",
@@ -4423,7 +4584,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor F.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-g-ab",
@@ -4459,7 +4621,8 @@
         "detail_2500_8000": 0.03,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor G#_Ab.wav"
     },
     {
       "id": "tonal/atlantic-major-minor-g",
@@ -4495,7 +4658,8 @@
         "detail_2500_8000": 0.02,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/drones_atlantic/Atlantic Major_Minor G.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-a-bb",
@@ -4531,7 +4695,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor A#_Bb.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-a",
@@ -4567,7 +4732,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor A.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-b",
@@ -4603,7 +4769,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor B.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-c-db",
@@ -4639,7 +4806,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor C#_Db.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-c",
@@ -4675,7 +4843,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor C.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-d-eb",
@@ -4711,7 +4880,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor D#_Eb.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-d",
@@ -4747,7 +4917,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor D.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-e",
@@ -4783,7 +4954,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor E.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-f-gb",
@@ -4819,7 +4991,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor F#_Gb.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-f",
@@ -4855,7 +5028,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor F.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-g-ab",
@@ -4891,7 +5065,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor G#_Ab.wav"
     },
     {
       "id": "tonal/ping-boom-major-minor-g",
@@ -4927,7 +5102,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/tonal_key_matched/hits_ping_boom/Ping Boom Major_Minor G.wav"
     },
     {
       "id": "meme/000000000000000000-ooo-maga",
@@ -4956,7 +5132,8 @@
         "detail_2500_8000": 14.67,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/000000000000000000_ooo_maga.mp3"
     },
     {
       "id": "meme/1-108",
@@ -4985,7 +5162,8 @@
         "detail_2500_8000": 3.84,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/1_108.mp3"
     },
     {
       "id": "meme/all-my-fellaz",
@@ -5014,7 +5192,8 @@
         "detail_2500_8000": 0.6,
         "air_8000_18000": 0.24
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/all_my_fellaz.mp3"
     },
     {
       "id": "meme/among-us-trap-remix-bass-boosted-leonz-8455886905626474145-mp3cut",
@@ -5043,7 +5222,8 @@
         "detail_2500_8000": 0.07,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/among_us_trap_remix_bass_boosted_leonz_8455886905626474145_mp3cut.mp3"
     },
     {
       "id": "meme/angels-singing",
@@ -5072,7 +5252,8 @@
         "detail_2500_8000": 0.06,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/angels_singing.mp3"
     },
     {
       "id": "meme/anime-wow-sound-effect-hd-getmp3-pro",
@@ -5102,7 +5283,8 @@
         "detail_2500_8000": 3.63,
         "air_8000_18000": 0.19
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/anime_wow_sound_effect_hd.mp3"
     },
     {
       "id": "meme/ara-ara-sound-effect-cq0slxi",
@@ -5131,7 +5313,8 @@
         "detail_2500_8000": 3.76,
         "air_8000_18000": 0.12
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/ara_ara_sound_effect_cq0slxi.mp3"
     },
     {
       "id": "meme/aw-hell-nah-man",
@@ -5160,7 +5343,8 @@
         "detail_2500_8000": 4.49,
         "air_8000_18000": 0.55
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/aw_hell_nah_man.mp3"
     },
     {
       "id": "meme/awkward-moment",
@@ -5190,7 +5374,8 @@
         "detail_2500_8000": 11.76,
         "air_8000_18000": 0.2
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/awkward_moment.mp3"
     },
     {
       "id": "meme/bad-to-the-bone-meme",
@@ -5219,7 +5404,8 @@
         "detail_2500_8000": 13.46,
         "air_8000_18000": 0.05
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/bad_to_the_bone_meme.mp3"
     },
     {
       "id": "meme/basicbeam-fire",
@@ -5248,7 +5434,8 @@
         "detail_2500_8000": 11.21,
         "air_8000_18000": 0.11
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/basicbeam_fire.mp3"
     },
     {
       "id": "meme/bernyanyi-bernyayi-original",
@@ -5277,7 +5464,8 @@
         "detail_2500_8000": 2.62,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/bernyanyi_bernyayi_original.mp3"
     },
     {
       "id": "meme/bo-womp",
@@ -5307,7 +5495,8 @@
         "detail_2500_8000": 0.05,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/bo_womp.mp3"
     },
     {
       "id": "meme/bonk",
@@ -5338,7 +5527,8 @@
         "detail_2500_8000": 0.48,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/bonk.mp3"
     },
     {
       "id": "meme/brain-aneurysm",
@@ -5367,7 +5557,8 @@
         "detail_2500_8000": 1.42,
         "air_8000_18000": 0.08
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/brain_aneurysm.mp3"
     },
     {
       "id": "meme/bruh",
@@ -5397,7 +5588,8 @@
         "detail_2500_8000": 1.43,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/bruh.mp3"
     },
     {
       "id": "meme/buy-1",
@@ -5426,7 +5618,8 @@
         "detail_2500_8000": 73.19,
         "air_8000_18000": 4.16
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/buy_1.mp3"
     },
     {
       "id": "meme/camera-shutter",
@@ -5457,7 +5650,8 @@
         "detail_2500_8000": 66.64,
         "air_8000_18000": 22.34
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/camera_shutter.mp3"
     },
     {
       "id": "meme/candyland-cat-meme",
@@ -5486,7 +5680,8 @@
         "detail_2500_8000": 1.26,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/candyland_cat_meme.mp3"
     },
     {
       "id": "meme/cave1-gqb8cwt",
@@ -5515,7 +5710,8 @@
         "detail_2500_8000": 3.12,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/cave1_gqb8cwt.mp3"
     },
     {
       "id": "meme/ceeday-huh-sound-effect",
@@ -5545,7 +5741,8 @@
         "detail_2500_8000": 0.91,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/ceeday_huh_sound_effect.mp3"
     },
     {
       "id": "meme/chinese-rap-song",
@@ -5574,7 +5771,8 @@
         "detail_2500_8000": 3.96,
         "air_8000_18000": 0.62
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/chinese_rap_song.mp3"
     },
     {
       "id": "meme/chuaks",
@@ -5604,7 +5802,8 @@
         "detail_2500_8000": 11.34,
         "air_8000_18000": 1.59
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/chuaks.mp3"
     },
     {
       "id": "meme/crack-the-whip",
@@ -5635,7 +5834,8 @@
         "detail_2500_8000": 59.16,
         "air_8000_18000": 3.34
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/crack_the_whip.mp3"
     },
     {
       "id": "meme/deja-vu",
@@ -5664,7 +5864,8 @@
         "detail_2500_8000": 7.42,
         "air_8000_18000": 3.61
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/deja_vu.mp3"
     },
     {
       "id": "meme/discord-join",
@@ -5694,7 +5895,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/discord_join.mp3"
     },
     {
       "id": "meme/discord-notification",
@@ -5724,7 +5926,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/discord_notification.mp3"
     },
     {
       "id": "meme/distortion",
@@ -5753,7 +5956,8 @@
         "detail_2500_8000": 1.87,
         "air_8000_18000": 0.22
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/glitch_digital/distortion.mp3"
     },
     {
       "id": "meme/don-onepiece",
@@ -5783,7 +5987,8 @@
         "detail_2500_8000": 0.36,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/don_onepiece.mp3"
     },
     {
       "id": "meme/dragon-ball-z-tele",
@@ -5815,7 +6020,8 @@
         "detail_2500_8000": 33.89,
         "air_8000_18000": 0.19
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/dragon_ball_z_tele.mp3"
     },
     {
       "id": "meme/dream-sound",
@@ -5844,7 +6050,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/02_Ambience_RoomTone/dream_sound.mp3"
     },
     {
       "id": "meme/eagle-rahhh",
@@ -5873,7 +6080,8 @@
         "detail_2500_8000": 43.69,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/eagle_rahhh.mp3"
     },
     {
       "id": "meme/emotional-damage-meme",
@@ -5903,7 +6111,8 @@
         "detail_2500_8000": 7.3,
         "air_8000_18000": 0.43
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/emotional_damage_meme.mp3"
     },
     {
       "id": "meme/enemy-introduction-one-piece",
@@ -5933,7 +6142,8 @@
         "detail_2500_8000": 14.88,
         "air_8000_18000": 0.06
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/enemy_introduction_one_piece.mp3"
     },
     {
       "id": "meme/espada-som",
@@ -5962,7 +6172,8 @@
         "detail_2500_8000": 80.31,
         "air_8000_18000": 7.09
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/espada_som.mp3"
     },
     {
       "id": "meme/exploding-toilet-meme-funny",
@@ -5991,7 +6202,8 @@
         "detail_2500_8000": 8.59,
         "air_8000_18000": 0.65
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/exploding_toilet_meme_funny.mp3"
     },
     {
       "id": "meme/fart-with-reverb",
@@ -6020,7 +6232,8 @@
         "detail_2500_8000": 0.45,
         "air_8000_18000": 0.05
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/fart_with_reverb.mp3"
     },
     {
       "id": "meme/flashback-one-piece",
@@ -6051,7 +6264,8 @@
         "detail_2500_8000": 0.21,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/flashback_one_piece.mp3"
     },
     {
       "id": "meme/gta-san-andreas-abertura-oficial",
@@ -6080,7 +6294,8 @@
         "detail_2500_8000": 2.38,
         "air_8000_18000": 0.73
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/gta_san_andreas_abertura_oficial.mp3"
     },
     {
       "id": "meme/hd-epic-sax-gandalf-10-sec-f1uqkhm",
@@ -6109,7 +6324,8 @@
         "detail_2500_8000": 2.98,
         "air_8000_18000": 0.16
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/hd_epic_sax_gandalf_10_sec_f1uqkhm.mp3"
     },
     {
       "id": "meme/helicopter-meme",
@@ -6138,7 +6354,8 @@
         "detail_2500_8000": 8.45,
         "air_8000_18000": 0.18
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/helicopter_meme.mp3"
     },
     {
       "id": "meme/hitmarker-2",
@@ -6169,7 +6386,8 @@
         "detail_2500_8000": 21.46,
         "air_8000_18000": 19.38
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/hitmarker_2.mp3"
     },
     {
       "id": "meme/hiyakkk",
@@ -6198,7 +6416,8 @@
         "detail_2500_8000": 7.14,
         "air_8000_18000": 0.22
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/hiyakkk.mp3"
     },
     {
       "id": "meme/honkai-herta-hudurin-kuru-kuru",
@@ -6227,7 +6446,8 @@
         "detail_2500_8000": 12.92,
         "air_8000_18000": 0.06
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/honkai_herta_hudurin_kuru_kuru.mp3"
     },
     {
       "id": "meme/hyper-distorted-illuminati-confirmed-mlg",
@@ -6256,7 +6476,8 @@
         "detail_2500_8000": 4.41,
         "air_8000_18000": 0.31
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/hyper_distorted_illuminati_confirmed_mlg.mp3"
     },
     {
       "id": "meme/japan-oppai-sound",
@@ -6285,7 +6506,8 @@
         "detail_2500_8000": 36.18,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/japan_oppai_sound.mp3"
     },
     {
       "id": "meme/katon",
@@ -6314,7 +6536,8 @@
         "detail_2500_8000": 13.4,
         "air_8000_18000": 0.51
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/katon.mp3"
     },
     {
       "id": "meme/kentut-fart",
@@ -6343,7 +6566,8 @@
         "detail_2500_8000": 1.28,
         "air_8000_18000": 0.11
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/kentut_fart.mp3"
     },
     {
       "id": "meme/kerja-bagus-ff",
@@ -6373,7 +6597,8 @@
         "detail_2500_8000": 6.56,
         "air_8000_18000": 0.99
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/kerja_bagus_ff.mp3"
     },
     {
       "id": "meme/kids-cheering-gaming",
@@ -6402,7 +6627,8 @@
         "detail_2500_8000": 17.54,
         "air_8000_18000": 0.05
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/kids_cheering_gaming.mp3"
     },
     {
       "id": "meme/kobo-chamber-kontol",
@@ -6432,7 +6658,8 @@
         "detail_2500_8000": 8.89,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/kobo_chamber_kontol.mp3"
     },
     {
       "id": "meme/laughter-short",
@@ -6462,7 +6689,8 @@
         "detail_2500_8000": 8.67,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/laughter_short.mp3"
     },
     {
       "id": "meme/mail-naik-sepeda",
@@ -6492,7 +6720,8 @@
         "detail_2500_8000": 7.09,
         "air_8000_18000": 2.24
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/mail_naik_sepeda.mp3"
     },
     {
       "id": "meme/maju3",
@@ -6521,7 +6750,8 @@
         "detail_2500_8000": 34.96,
         "air_8000_18000": 0.05
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/maju3.mp3"
     },
     {
       "id": "meme/minecraft-eating",
@@ -6551,7 +6781,8 @@
         "detail_2500_8000": 23.06,
         "air_8000_18000": 1.56
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/minecraft_eating.mp3"
     },
     {
       "id": "meme/minecraft-fall-damage-crack",
@@ -6582,7 +6813,8 @@
         "detail_2500_8000": 49.44,
         "air_8000_18000": 3.73
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/minecraft_fall_damage_crack.mp3"
     },
     {
       "id": "meme/minecraft-click",
@@ -6612,7 +6844,8 @@
         "detail_2500_8000": 17.33,
         "air_8000_18000": 3.62
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/minecraft_click.mp3"
     },
     {
       "id": "meme/mongraal-shing-shing-sound-for-twitch",
@@ -6641,7 +6874,8 @@
         "detail_2500_8000": 22.69,
         "air_8000_18000": 4.82
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/mongraal_shing_shing_sound_for_twitch.mp3"
     },
     {
       "id": "meme/munch-sound-effect",
@@ -6670,7 +6904,8 @@
         "detail_2500_8000": 22.59,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/munch_sound_effect.mp3"
     },
     {
       "id": "meme/music2",
@@ -6699,7 +6934,8 @@
         "detail_2500_8000": 9.3,
         "air_8000_18000": 2.74
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/music2.mp3"
     },
     {
       "id": "meme/naruto-sad-music-instant",
@@ -6729,7 +6965,8 @@
         "detail_2500_8000": 0.58,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/naruto_sad_music_instant.mp3"
     },
     {
       "id": "meme/nope-construction-worker-tf2-gaming",
@@ -6759,7 +6996,8 @@
         "detail_2500_8000": 8.14,
         "air_8000_18000": 0.1
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/nope_construction_worker_tf2_gaming.mp3"
     },
     {
       "id": "meme/notifikasi-iphone",
@@ -6789,7 +7027,8 @@
         "detail_2500_8000": 0.7,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/notifikasi_iphone.mp3"
     },
     {
       "id": "meme/nuke-bomb",
@@ -6820,7 +7059,8 @@
         "detail_2500_8000": 0.12,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/nuke_bomb.mp3"
     },
     {
       "id": "meme/o-bom-o-mal-e-o-feio-velho-oeste-desafio-dont-talk-duelo-desafio-armas",
@@ -6849,7 +7089,8 @@
         "detail_2500_8000": 2.97,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/o_bom_o_mal_e_o_feio_velho_oeste_desafio_dont_talk_duelo_desafio_armas.mp3"
     },
     {
       "id": "meme/oh-shit-4",
@@ -6878,7 +7119,8 @@
         "detail_2500_8000": 6.18,
         "air_8000_18000": 0.88
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/oh_shit_4.mp3"
     },
     {
       "id": "meme/one-piece-angry",
@@ -6908,7 +7150,8 @@
         "detail_2500_8000": 5.96,
         "air_8000_18000": 0.41
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/one_piece_angry.mp3"
     },
     {
       "id": "meme/one-piece-brooks-laugh-15-minutes",
@@ -6939,7 +7182,8 @@
         "detail_2500_8000": 23.05,
         "air_8000_18000": 0.13
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/one_piece_brooks_laugh_15_minutes.mp3"
     },
     {
       "id": "meme/one-piece-gulp",
@@ -6969,7 +7213,8 @@
         "detail_2500_8000": 12.32,
         "air_8000_18000": 0.32
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/one_piece_gulp.mp3"
     },
     {
       "id": "meme/one-piece-ost-cornered-raid-host",
@@ -6999,7 +7244,8 @@
         "detail_2500_8000": 3.98,
         "air_8000_18000": 0.23
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/one_piece_ost_cornered_raid_host.mp3"
     },
     {
       "id": "meme/one-piece-ringtone-free-ringtones-for-cell-phones",
@@ -7029,7 +7275,8 @@
         "detail_2500_8000": 7.91,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/one_piece_ringtone_free_ringtones_for_cell_phones.mp3"
     },
     {
       "id": "meme/optimum-prides",
@@ -7058,7 +7305,8 @@
         "detail_2500_8000": 9.55,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/optimum_prides.mp3"
     },
     {
       "id": "meme/outro-pumpme-kick",
@@ -7087,7 +7335,8 @@
         "detail_2500_8000": 2.26,
         "air_8000_18000": 0.22
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/outro_pumpme_kick.mp3"
     },
     {
       "id": "meme/poco-x3-phone",
@@ -7116,7 +7365,8 @@
         "detail_2500_8000": 0.55,
         "air_8000_18000": 0.1
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/poco_x3_phone.mp3"
     },
     {
       "id": "meme/punch-gaming",
@@ -7147,7 +7397,8 @@
         "detail_2500_8000": 14.47,
         "air_8000_18000": 0.49
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/punch_gaming.mp3"
     },
     {
       "id": "meme/raul-drtkdmv",
@@ -7176,7 +7427,8 @@
         "detail_2500_8000": 2.12,
         "air_8000_18000": 0.04
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/raul_drtkdmv.mp3"
     },
     {
       "id": "meme/ringtone-warkop-dki",
@@ -7206,7 +7458,8 @@
         "detail_2500_8000": 0.31,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/ringtone_warkop_dki.mp3"
     },
     {
       "id": "meme/rizz-sounds",
@@ -7236,7 +7489,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/rizz_sounds.mp3"
     },
     {
       "id": "meme/samsung-estourado",
@@ -7266,7 +7520,8 @@
         "detail_2500_8000": 57.42,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/samsung_estourado.mp3"
     },
     {
       "id": "meme/samsung-spaceline-notification",
@@ -7296,7 +7551,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/samsung_spaceline_notification.mp3"
     },
     {
       "id": "meme/sheesh",
@@ -7325,7 +7581,8 @@
         "detail_2500_8000": 0.23,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/sheesh.mp3"
     },
     {
       "id": "meme/shocked-sound-effect",
@@ -7354,7 +7611,8 @@
         "detail_2500_8000": 0.13,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/shocked_sound_effect.mp3"
     },
     {
       "id": "meme/sigma",
@@ -7383,7 +7641,8 @@
         "detail_2500_8000": 2.33,
         "air_8000_18000": 0.29
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/sigma.mp3"
     },
     {
       "id": "meme/slot-machine-jackpot-sound-effect",
@@ -7412,7 +7671,8 @@
         "detail_2500_8000": 5.77,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/slot_machine_jackpot_sound_effect.mp3"
     },
     {
       "id": "meme/snore-mimimimimimi",
@@ -7441,7 +7701,8 @@
         "detail_2500_8000": 46.22,
         "air_8000_18000": 0.9
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/snore_mimimimimimi.mp3"
     },
     {
       "id": "meme/sonic-spring",
@@ -7470,7 +7731,8 @@
         "detail_2500_8000": 7.91,
         "air_8000_18000": 0.38
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/sonic_spring.mp3"
     },
     {
       "id": "meme/spiderman-meme-song",
@@ -7499,7 +7761,8 @@
         "detail_2500_8000": 2.06,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/spiderman_meme_song.mp3"
     },
     {
       "id": "meme/spongebob-disappointed-sound-effect",
@@ -7529,7 +7792,8 @@
         "detail_2500_8000": 0.51,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/spongebob_disappointed_sound_effect.mp3"
     },
     {
       "id": "meme/spongebob-sad-song",
@@ -7560,7 +7824,8 @@
         "detail_2500_8000": 0.59,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/spongebob_sad_song.mp3"
     },
     {
       "id": "meme/sukunas-ryoiki-tenkai",
@@ -7590,7 +7855,8 @@
         "detail_2500_8000": 19.89,
         "air_8000_18000": 4.32
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/sukunas_ryoiki_tenkai.mp3"
     },
     {
       "id": "meme/talking-bennnn-noo",
@@ -7619,7 +7885,8 @@
         "detail_2500_8000": 0.07,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/talking_bennnn_noo.mp3"
     },
     {
       "id": "meme/tf2-bonk",
@@ -7650,7 +7917,8 @@
         "detail_2500_8000": 5.16,
         "air_8000_18000": 1.22
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/tf2_bonk.mp3"
     },
     {
       "id": "meme/throwing-sound-effect-davemadson",
@@ -7679,7 +7947,8 @@
         "detail_2500_8000": 25.12,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/throwing_sound_effect_davemadson.mp3"
     },
     {
       "id": "meme/tmpq7mpzzl9",
@@ -7708,7 +7977,8 @@
         "detail_2500_8000": 0.72,
         "air_8000_18000": 0.1
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/tmpq7mpzzl9.mp3"
     },
     {
       "id": "meme/transponder-snail",
@@ -7737,7 +8007,8 @@
         "detail_2500_8000": 9.11,
         "air_8000_18000": 0.03
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/notifications_chimes_error/transponder_snail.mp3"
     },
     {
       "id": "meme/uh",
@@ -7766,7 +8037,8 @@
         "detail_2500_8000": 0.26,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/uh.mp3"
     },
     {
       "id": "meme/untitled-bmejzi2",
@@ -7795,7 +8067,8 @@
         "detail_2500_8000": 8.5,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/untitled_bmejzi2.mp3"
     },
     {
       "id": "meme/valorant-loading-screen",
@@ -7826,7 +8099,8 @@
         "detail_2500_8000": 0.0,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/valorant_loading_screen.mp3"
     },
     {
       "id": "meme/valorant-theme-extended-mp3cut-te5pflz",
@@ -7857,7 +8131,8 @@
         "detail_2500_8000": 0.46,
         "air_8000_18000": 0.07
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/meme_short_stings/valorant_theme_extended_mp3cut_te5pflz.mp3"
     },
     {
       "id": "meme/videoplayback-y6ezg5z",
@@ -7886,7 +8161,8 @@
         "detail_2500_8000": 0.91,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/videoplayback_y6ezg5z.mp3"
     },
     {
       "id": "meme/voando-em-velocidade-one-piece",
@@ -7916,7 +8192,8 @@
         "detail_2500_8000": 68.19,
         "air_8000_18000": 1.9
       },
-      "spectrum_role": "high_air"
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/voando_em_velocidade_one_piece.mp3"
     },
     {
       "id": "meme/wait-wait-wait-what-the-hell-legend-sound",
@@ -7946,7 +8223,8 @@
         "detail_2500_8000": 3.41,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/wait_wait_wait_what_the_hell_legend_sound.mp3"
     },
     {
       "id": "meme/warning-siren-meme",
@@ -7975,7 +8253,8 @@
         "detail_2500_8000": 7.86,
         "air_8000_18000": 0.09
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/warning_siren_meme.mp3"
     },
     {
       "id": "meme/water-droplet-drip",
@@ -8004,7 +8283,8 @@
         "detail_2500_8000": 0.01,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/water_droplet_drip.mp3"
     },
     {
       "id": "meme/wet-fart-meme-sound-effect-hd-getmp3-pro",
@@ -8033,7 +8313,8 @@
         "detail_2500_8000": 3.85,
         "air_8000_18000": 0.74
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/wet_fart_meme_sound_effect_hd.mp3"
     },
     {
       "id": "meme/what-bottom-text-meme-sanctuary-guardian-sound-effect-hd-tddiutg",
@@ -8063,7 +8344,8 @@
         "detail_2500_8000": 0.32,
         "air_8000_18000": 0.36
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/what_bottom_text_meme_sanctuary_guardian_sound_effect_hd_tddiutg.mp3"
     },
     {
       "id": "meme/what-the-hellllllllllll",
@@ -8093,7 +8375,8 @@
         "detail_2500_8000": 12.07,
         "air_8000_18000": 0.32
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/what_the_hellllllllllll.mp3"
     },
     {
       "id": "meme/white-tees-rizz",
@@ -8123,7 +8406,8 @@
         "detail_2500_8000": 0.34,
         "air_8000_18000": 0.01
       },
-      "spectrum_role": "sub_low"
+      "spectrum_role": "sub_low",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/white_tees_rizz.mp3"
     },
     {
       "id": "meme/whoosh",
@@ -8154,7 +8438,8 @@
         "detail_2500_8000": 0.13,
         "air_8000_18000": 0.02
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/03_Transitions_Whoosh_Riser/whoosh_whip/whoosh.mp3"
     },
     {
       "id": "meme/wtf-sound-auxidnl",
@@ -8184,7 +8469,8 @@
         "detail_2500_8000": 15.75,
         "air_8000_18000": 1.71
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/wtf_sound_auxidnl.mp3"
     },
     {
       "id": "meme/acumalaka",
@@ -8214,7 +8500,8 @@
         "detail_2500_8000": 28.57,
         "air_8000_18000": 1.38
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/acumalaka.mp3"
     },
     {
       "id": "meme/boy-what-the-hell-boy-talking-tom-meme",
@@ -8244,7 +8531,8 @@
         "detail_2500_8000": 4.9,
         "air_8000_18000": 0.56
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/boy_what_the_hell_boy_talking_tom_meme.mp3"
     },
     {
       "id": "meme/gah-dayum-extended-sound",
@@ -8273,7 +8561,8 @@
         "detail_2500_8000": 1.43,
         "air_8000_18000": 0.08
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/gah_dayum_extended_sound.mp3"
     },
     {
       "id": "meme/he-walk",
@@ -8302,7 +8591,8 @@
         "detail_2500_8000": 0.45,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/he_walk.mp3"
     },
     {
       "id": "meme/spongebob-sad-face",
@@ -8333,7 +8623,8 @@
         "detail_2500_8000": 0.04,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "full_spectrum"
+      "spectrum_role": "full_spectrum",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/spongebob_sad_face.mp3"
     },
     {
       "id": "meme/taco-bell",
@@ -8364,7 +8655,8 @@
         "detail_2500_8000": 0.03,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/04_Impacts_Hits_Sub/punch_combat_gaming/taco_bell.mp3"
     },
     {
       "id": "meme/what-a-dog-doing-original-meme",
@@ -8394,7 +8686,8 @@
         "detail_2500_8000": 1.4,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/what_a_dog_doing_original_meme.mp3"
     },
     {
       "id": "meme/yessir",
@@ -8423,7 +8716,8 @@
         "detail_2500_8000": 1.72,
         "air_8000_18000": 0.47
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/yessir.mp3"
     },
     {
       "id": "meme/yoshi-mlem-sound-effect-hd-getmp3-pro",
@@ -8452,7 +8746,8 @@
         "detail_2500_8000": 2.54,
         "air_8000_18000": 0.0
       },
-      "spectrum_role": "mid_body"
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/yoshi_mlem_sound_effect_hd.mp3"
     },
     {
       "id": "meme/yowai-mo",
@@ -8480,6 +8775,2312 @@
         "voice_350_2500": 75.15,
         "detail_2500_8000": 5.47,
         "air_8000_18000": 0.02
+      },
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/game_popculture_stingers/yowai_mo.mp3"
+    },
+    {
+      "id": "anime/00_voicefan_intro_greeting_23s",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/00_voicefan_intro_greeting_23s.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/00_voicefan_intro_greeting_23s.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/00_voicefan_intro_greeting_23s.wav",
+      "category": "anime_dialogue",
+      "length_tag": "long",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30dc\u30a4\u30b9\u30d5\u30a1\u30f3\u7d39\u4ecb",
+      "en_meaning": "VoiceFan 23s intro greeting",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "intro",
+        "long",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 23.589,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -22.7,
+      "spectral_centroid_hz": 1351.5,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 8.57,
+        "voice_350_2500": 86.16,
+        "detail_2500_8000": 4.97,
+        "air_8000_18000": 0.29
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/01_chachaan_reveal_chime",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/01_chachaan_reveal_chime.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/01_chachaan_reveal_chime.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/01_chachaan_reveal_chime.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30c1\u30e3\u30c1\u30e3\u30fc\u30f3",
+      "en_meaning": "Ta-da / reveal vocal SFX",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "reveal",
+        "chime",
+        "tada",
+        "sfx"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.489,
+      "peak_dbfs": -0.02,
+      "rms_dbfs": -14.66,
+      "spectral_centroid_hz": 1569.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.0,
+        "voice_350_2500": 92.57,
+        "detail_2500_8000": 7.03,
+        "air_8000_18000": 0.4
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/02_poon_pop_chime",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/02_poon_pop_chime.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/02_poon_pop_chime.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/02_poon_pop_chime.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30dd\u30fc\u30f3",
+      "en_meaning": "Pop / ding vocal SFX",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pop",
+        "ding",
+        "chime",
+        "sfx"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.358,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -14.94,
+      "spectral_centroid_hz": 1399.5,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.0,
+        "voice_350_2500": 97.63,
+        "detail_2500_8000": 2.08,
+        "air_8000_18000": 0.29
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/03_pirorirorin_sparkle_notif",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/03_pirorirorin_sparkle_notif.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/03_pirorirorin_sparkle_notif.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/03_pirorirorin_sparkle_notif.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30d4\u30ed\u30ea\u30ed\u30ea\u30f3",
+      "en_meaning": "Sparkle notification vocal SFX",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "notif",
+        "sparkle",
+        "chime",
+        "sfx"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.541,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -16.8,
+      "spectral_centroid_hz": 1472.4,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 2.13,
+        "voice_350_2500": 82.25,
+        "detail_2500_8000": 15.39,
+        "air_8000_18000": 0.23
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/04_windows_startup",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/04_windows_startup.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/04_windows_startup.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/04_windows_startup.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a6\u30a3\u30f3\u30c9\u30a6\u30ba\u3092\u8d77\u52d5\u3057\u307e\u3057\u305f",
+      "en_meaning": "Windows has started",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "system",
+        "startup"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.22,
+      "peak_dbfs": -0.29,
+      "rms_dbfs": -18.66,
+      "spectral_centroid_hz": 1048.2,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 13.29,
+        "voice_350_2500": 78.07,
+        "detail_2500_8000": 8.17,
+        "air_8000_18000": 0.47
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/05_windows_shutdown",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/05_windows_shutdown.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/05_windows_shutdown.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/05_windows_shutdown.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a6\u30a3\u30f3\u30c9\u30a6\u30ba\u3092\u7d42\u4e86\u3057\u307e\u3059",
+      "en_meaning": "Shutting down Windows",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "system",
+        "shutdown"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.168,
+      "peak_dbfs": -3.3,
+      "rms_dbfs": -19.92,
+      "spectral_centroid_hz": 1281.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 21.88,
+        "voice_350_2500": 62.46,
+        "detail_2500_8000": 14.55,
+        "air_8000_18000": 1.11
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/06_keikoku_warning",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/06_keikoku_warning.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/06_keikoku_warning.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/06_keikoku_warning.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u8b66\u544a\u3057\u307e\u3059",
+      "en_meaning": "Warning!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "warning",
+        "alert",
+        "danger"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.724,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -19.53,
+      "spectral_centroid_hz": 1583.6,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 4.83,
+        "voice_350_2500": 71.6,
+        "detail_2500_8000": 22.64,
+        "air_8000_18000": 0.92
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/07_application_error",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/07_application_error.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/07_application_error.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/07_application_error.wav",
+      "category": "anime_sfx",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a2\u30d7\u30ea\u30b1\u30fc\u30b7\u30e7\u30f3\u30a8\u30e9\u30fc\u3067\u3059",
+      "en_meaning": "Application error",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "error",
+        "fail",
+        "alert"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 2.011,
+      "peak_dbfs": -0.09,
+      "rms_dbfs": -17.5,
+      "spectral_centroid_hz": 1196.7,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.39,
+        "voice_350_2500": 93.01,
+        "detail_2500_8000": 5.05,
+        "air_8000_18000": 0.55
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/08_system_error",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/08_system_error.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/08_system_error.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/08_system_error.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30b7\u30b9\u30c6\u30e0\u30a8\u30e9\u30fc\u3067\u3059",
+      "en_meaning": "System error",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "error",
+        "fail",
+        "alert"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.75,
+      "peak_dbfs": -1.21,
+      "rms_dbfs": -17.38,
+      "spectral_centroid_hz": 1271.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 3.27,
+        "voice_350_2500": 87.2,
+        "detail_2500_8000": 8.64,
+        "air_8000_18000": 0.89
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/09_select_menu",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/09_select_menu.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/09_select_menu.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/09_select_menu.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30e1\u30cb\u30e5\u30fc\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044",
+      "en_meaning": "Please select a menu",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "menu"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.907,
+      "peak_dbfs": -2.95,
+      "rms_dbfs": -20.7,
+      "spectral_centroid_hz": 1127.9,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 9.94,
+        "voice_350_2500": 78.68,
+        "detail_2500_8000": 10.72,
+        "air_8000_18000": 0.66
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/10_executed_confirm",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/10_executed_confirm.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/10_executed_confirm.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/10_executed_confirm.wav",
+      "category": "anime_system_voice",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u5b9f\u884c\u3057\u307e\u3057\u305f",
+      "en_meaning": "Executed",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "confirm"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.646,
+      "peak_dbfs": -1.2,
+      "rms_dbfs": -19.2,
+      "spectral_centroid_hz": 1226.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 2.53,
+        "voice_350_2500": 91.02,
+        "detail_2500_8000": 5.87,
+        "air_8000_18000": 0.57
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/11_mediaplayer_open",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/11_mediaplayer_open.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/11_mediaplayer_open.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/11_mediaplayer_open.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30e1\u30c7\u30a3\u30a2\u30d7\u30ec\u30fc\u30e4\u30fc\u3092\u8d77\u52d5\u3057\u307e\u3057\u305f",
+      "en_meaning": "Started Media Player",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "app"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.534,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -17.07,
+      "spectral_centroid_hz": 1063.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 3.45,
+        "voice_350_2500": 90.35,
+        "detail_2500_8000": 6.03,
+        "air_8000_18000": 0.18
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/12_mediaplayer_close",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/12_mediaplayer_close.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/12_mediaplayer_close.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/12_mediaplayer_close.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30e1\u30c7\u30a3\u30a2\u30d7\u30ec\u30fc\u30e4\u30fc\u3092\u7d42\u4e86\u3057\u307e\u3059",
+      "en_meaning": "Closing Media Player",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "app"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.56,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -17.25,
+      "spectral_centroid_hz": 1032.7,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 5.34,
+        "voice_350_2500": 89.08,
+        "detail_2500_8000": 5.29,
+        "air_8000_18000": 0.29
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/13_soundrecorder_open",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/13_soundrecorder_open.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/13_soundrecorder_open.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/13_soundrecorder_open.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30b5\u30a6\u30f3\u30c9\u30ec\u30b3\u30fc\u30c0\u30fc\u3092\u8d77\u52d5\u3057\u307e\u3057\u305f",
+      "en_meaning": "Started Sound Recorder",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "app"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.638,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -16.54,
+      "spectral_centroid_hz": 1075.5,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 2.48,
+        "voice_350_2500": 94.57,
+        "detail_2500_8000": 2.69,
+        "air_8000_18000": 0.26
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/14_soundrecorder_close",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/14_soundrecorder_close.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/14_soundrecorder_close.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/14_soundrecorder_close.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30b5\u30a6\u30f3\u30c9\u30ec\u30b3\u30fc\u30c0\u30fc\u3092\u7d42\u4e86\u3057\u307e\u3059",
+      "en_meaning": "Closing Sound Recorder",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "app"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.795,
+      "peak_dbfs": -1.86,
+      "rms_dbfs": -16.75,
+      "spectral_centroid_hz": 1008.1,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 4.46,
+        "voice_350_2500": 92.66,
+        "detail_2500_8000": 2.53,
+        "air_8000_18000": 0.35
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/15_run_application",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/15_run_application.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/15_run_application.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/15_run_application.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a2\u30d7\u30ea\u30b1\u30fc\u30b7\u30e7\u30f3\u3092\u5b9f\u884c\u3057\u307e\u3059",
+      "en_meaning": "Running application",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "app"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.351,
+      "peak_dbfs": -2.14,
+      "rms_dbfs": -19.38,
+      "spectral_centroid_hz": 1293.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 9.69,
+        "voice_350_2500": 81.76,
+        "detail_2500_8000": 7.29,
+        "air_8000_18000": 1.25
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/16_mail_arrived",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/16_mail_arrived.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/16_mail_arrived.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/16_mail_arrived.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30e1\u30fc\u30eb\u304c\u5c4a\u3044\u3066\u3044\u307e\u3059",
+      "en_meaning": "You have mail",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "mail",
+        "notif"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.855,
+      "peak_dbfs": -1.04,
+      "rms_dbfs": -18.35,
+      "spectral_centroid_hz": 1174.9,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 6.33,
+        "voice_350_2500": 84.79,
+        "detail_2500_8000": 8.74,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/17_empty_recycle_bin",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/17_empty_recycle_bin.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/17_empty_recycle_bin.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/17_empty_recycle_bin.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30b4\u30df\u7bb1\u3092\u30ab\u30e9\u306b\u3057\u307e\u3057\u305f",
+      "en_meaning": "Emptied Recycle Bin",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "trash",
+        "delete"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.116,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -19.04,
+      "spectral_centroid_hz": 1317.4,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 7.89,
+        "voice_350_2500": 85.08,
+        "detail_2500_8000": 6.7,
+        "air_8000_18000": 0.33
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/18_maximize_window",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/18_maximize_window.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/18_maximize_window.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/18_maximize_window.wav",
+      "category": "anime_system_voice",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u6700\u5927\u5316\u3057\u307e\u3059",
+      "en_meaning": "Maximizing",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "zoom"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.698,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -19.88,
+      "spectral_centroid_hz": 1430.1,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 4.89,
+        "voice_350_2500": 87.65,
+        "detail_2500_8000": 6.47,
+        "air_8000_18000": 0.99
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/19_minimize_window",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/19_minimize_window.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/19_minimize_window.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/19_minimize_window.wav",
+      "category": "anime_system_voice",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u6700\u5c0f\u5316\u3057\u307e\u3059",
+      "en_meaning": "Minimizing",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "zoom"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.646,
+      "peak_dbfs": -1.92,
+      "rms_dbfs": -20.46,
+      "spectral_centroid_hz": 1527.5,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 5.61,
+        "voice_350_2500": 84.39,
+        "detail_2500_8000": 8.02,
+        "air_8000_18000": 1.98
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/20_zoom_in",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/20_zoom_in.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/20_zoom_in.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/20_zoom_in.wav",
+      "category": "anime_system_voice",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u62e1\u5927\u3057\u307e\u3059",
+      "en_meaning": "Zooming in",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "zoom"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.489,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -19.32,
+      "spectral_centroid_hz": 1313.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.19,
+        "voice_350_2500": 87.09,
+        "detail_2500_8000": 11.09,
+        "air_8000_18000": 0.63
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/21_zoom_out",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/21_zoom_out.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/21_zoom_out.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/21_zoom_out.wav",
+      "category": "anime_system_voice",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u7e2e\u5c0f\u3057\u307e\u3059",
+      "en_meaning": "Zooming out",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "ui",
+        "zoom"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.62,
+      "peak_dbfs": -1.11,
+      "rms_dbfs": -20.64,
+      "spectral_centroid_hz": 1625.2,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.58,
+        "voice_350_2500": 85.3,
+        "detail_2500_8000": 10.62,
+        "air_8000_18000": 2.51
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/22_okay_question",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/22_okay_question.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/22_okay_question.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/22_okay_question.wav",
+      "category": "anime_sfx",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30aa\u30fc\u30b1\u30fc\uff1f",
+      "en_meaning": "Okay?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "ok",
+        "confirm",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 1.437,
+      "peak_dbfs": -2.42,
+      "rms_dbfs": -20.09,
+      "spectral_centroid_hz": 1097.5,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.59,
+        "voice_350_2500": 96.42,
+        "detail_2500_8000": 1.96,
+        "air_8000_18000": 0.02
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/23_selection_confirm",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/23_selection_confirm.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/23_selection_confirm.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/23_selection_confirm.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u9078\u629e\u9805\u76ee\u306f\u4ee5\u4e0a\u3067\u3088\u308d\u3057\u3044\u3067\u3057\u3087\u3046\u304b\uff1f",
+      "en_meaning": "Are these selections okay?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "confirm"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.161,
+      "peak_dbfs": -0.21,
+      "rms_dbfs": -20.15,
+      "spectral_centroid_hz": 1236.2,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 5.23,
+        "voice_350_2500": 84.66,
+        "detail_2500_8000": 9.57,
+        "air_8000_18000": 0.54
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/24_windows_warning_notice",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/24_windows_warning_notice.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/24_windows_warning_notice.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/24_windows_warning_notice.wav",
+      "category": "anime_sfx",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a6\u30a3\u30f3\u30c9\u30a6\u30ba\u304b\u3089\u306e\u8b66\u544a\u4e8b\u9805\u3092\u304a\u4f1d\u3048\u3057\u307e\u3059",
+      "en_meaning": "Windows warning notice",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "warning",
+        "alert",
+        "pc"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 3.239,
+      "peak_dbfs": -3.52,
+      "rms_dbfs": -21.8,
+      "spectral_centroid_hz": 1349.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 16.14,
+        "voice_350_2500": 67.21,
+        "detail_2500_8000": 15.94,
+        "air_8000_18000": 0.7
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/25_scandisk_recommend",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/25_scandisk_recommend.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/25_scandisk_recommend.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/25_scandisk_recommend.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30b9\u30ad\u30e3\u30f3\u30c7\u30a3\u30b9\u30af\u306e\u5b9f\u884c\u3092\u30aa\u30b9\u30b9\u30e1\u3057\u307e\u3059",
+      "en_meaning": "Recommend running ScanDisk",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "retro"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.978,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -20.42,
+      "spectral_centroid_hz": 1432.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 9.28,
+        "voice_350_2500": 80.65,
+        "detail_2500_8000": 7.36,
+        "air_8000_18000": 2.71
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/26_internet_connect",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/26_internet_connect.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/26_internet_connect.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/26_internet_connect.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a4\u30f3\u30bf\u30fc\u30cd\u30c3\u30c8\u306b\u63a5\u7d9a\u3057\u307e\u3059",
+      "en_meaning": "Connecting to internet",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "online"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.299,
+      "peak_dbfs": -2.68,
+      "rms_dbfs": -20.58,
+      "spectral_centroid_hz": 1385.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 11.63,
+        "voice_350_2500": 74.88,
+        "detail_2500_8000": 12.55,
+        "air_8000_18000": 0.94
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/27_internet_disconnect",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/27_internet_disconnect.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/27_internet_disconnect.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/27_internet_disconnect.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a4\u30f3\u30bf\u30fc\u30cd\u30c3\u30c8\u306e\u63a5\u7d9a\u3092\u89e3\u9664\u3057\u307e\u3059",
+      "en_meaning": "Disconnecting from internet",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pc",
+        "offline"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.847,
+      "peak_dbfs": -2.99,
+      "rms_dbfs": -20.5,
+      "spectral_centroid_hz": 1197.0,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 11.24,
+        "voice_350_2500": 79.93,
+        "detail_2500_8000": 8.36,
+        "air_8000_18000": 0.47
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/28_hayaku_okinasai_wake_up",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/28_hayaku_okinasai_wake_up.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/28_hayaku_okinasai_wake_up.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/28_hayaku_okinasai_wake_up.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u65e9\u304f\u8d77\u304d\u306a\u3055\uff5e\u3044\uff01",
+      "en_meaning": "Wake up already!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "wake",
+        "tsundere",
+        "yell"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.038,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -16.17,
+      "spectral_centroid_hz": 1760.9,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.22,
+        "voice_350_2500": 85.07,
+        "detail_2500_8000": 13.45,
+        "air_8000_18000": 0.27
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/29_mou_nemui_sleepy",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/29_mou_nemui_sleepy.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/29_mou_nemui_sleepy.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/29_mou_nemui_sleepy.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3082\u3046\u2026\u2026\u7720\u3044\u308c\u3059\u2026\u2026",
+      "en_meaning": "I am so sleepy...",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "sleepy",
+        "tired",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.37,
+      "peak_dbfs": -8.54,
+      "rms_dbfs": -23.76,
+      "spectral_centroid_hz": 824.3,
+      "band_pct": {
+        "sub_20_90": 0.02,
+        "mud_100_350": 0.17,
+        "voice_350_2500": 98.68,
+        "detail_2500_8000": 0.98,
+        "air_8000_18000": 0.15
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/30_aseru_na_dont_panic",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/30_aseru_na_dont_panic.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/30_aseru_na_dont_panic.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/30_aseru_na_dont_panic.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u7126\u3063\u3061\u3083\u30c0\u30e1\u3067\u3059\u3088\u3045",
+      "en_meaning": "Do not panic!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "panic",
+        "calm",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.299,
+      "peak_dbfs": -5.81,
+      "rms_dbfs": -22.72,
+      "spectral_centroid_hz": 994.7,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 19.77,
+        "voice_350_2500": 74.37,
+        "detail_2500_8000": 5.15,
+        "air_8000_18000": 0.7
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/31_mou_chotto_dake",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/31_mou_chotto_dake.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/31_mou_chotto_dake.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/31_mou_chotto_dake.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3082\u3046\uff01\u3061\u3087\u3063\u3068\u3060\u3051\u30c0\u30be",
+      "en_meaning": "Jeez, just a little bit!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "tsundere",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.9,
+      "peak_dbfs": -3.38,
+      "rms_dbfs": -20.34,
+      "spectral_centroid_hz": 1059.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 3.59,
+        "voice_350_2500": 94.39,
+        "detail_2500_8000": 1.66,
+        "air_8000_18000": 0.36
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/32_senpai_walk_home",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/32_senpai_walk_home.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/32_senpai_walk_home.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/32_senpai_walk_home.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u5148\u8f29\uff01\u3044\u3063\u3057\u3087\u306b\u5e30\u308a\u307e\u305b\u3093\u304b\uff1f",
+      "en_meaning": "Senpai, walk home together?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "senpai",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.187,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -15.9,
+      "spectral_centroid_hz": 1481.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.34,
+        "voice_350_2500": 86.94,
+        "detail_2500_8000": 12.49,
+        "air_8000_18000": 0.22
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/33_danna_sama",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/33_danna_sama.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/33_danna_sama.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/33_danna_sama.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30c0\u30f3\u30ca\u3055\u307e\uff5e\uff01",
+      "en_meaning": "Master / Husband!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "dialogue",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.09,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -13.25,
+      "spectral_centroid_hz": 1721.7,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.0,
+        "voice_350_2500": 89.81,
+        "detail_2500_8000": 10.04,
+        "air_8000_18000": 0.15
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/34_oniichan_daisuki",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/34_oniichan_daisuki.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/34_oniichan_daisuki.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/34_oniichan_daisuki.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u304a\u5144\u3061\u3083\u3093\u3001\u3060\u30fc\u3044\u597d\u304d\uff01",
+      "en_meaning": "Onii-chan, love you!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "oniichan",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.213,
+      "peak_dbfs": -2.52,
+      "rms_dbfs": -19.4,
+      "spectral_centroid_hz": 1221.2,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 2.68,
+        "voice_350_2500": 93.2,
+        "detail_2500_8000": 3.88,
+        "air_8000_18000": 0.23
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/35_oniisama_alone_together",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/35_oniisama_alone_together.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/35_oniisama_alone_together.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/35_oniisama_alone_together.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u304a\u5144\u3055\u307e\u3068\u3001\u3075\u305f\u308a\u3063\u304d\u308a\u3067\u3059\u306d",
+      "en_meaning": "Just the two of us",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "oniichan",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.109,
+      "peak_dbfs": -5.21,
+      "rms_dbfs": -24.91,
+      "spectral_centroid_hz": 934.5,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 24.75,
+        "voice_350_2500": 68.86,
+        "detail_2500_8000": 4.36,
+        "air_8000_18000": 2.01
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/36_oniichama_hold_arm",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/36_oniichama_hold_arm.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/36_oniichama_hold_arm.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/36_oniichama_hold_arm.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u304a\u5144\u3061\u3083\u307e\u3001\u30a6\u30c7\u7d44\u3093\u3067\u3082\u3044\u3044\uff1f",
+      "en_meaning": "Can I link arms?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "oniichan",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.213,
+      "peak_dbfs": -0.96,
+      "rms_dbfs": -20.4,
+      "spectral_centroid_hz": 1751.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 3.86,
+        "voice_350_2500": 78.16,
+        "detail_2500_8000": 17.78,
+        "air_8000_18000": 0.19
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/37_kataomoi_crush",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/37_kataomoi_crush.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/37_kataomoi_crush.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/37_kataomoi_crush.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3042\u306a\u305f\u306b\u3001\u305a\u3063\u3068\u7247\u601d\u3044\u4e2d",
+      "en_meaning": "Unrequited crush on you",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "romance",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.5,
+      "peak_dbfs": -2.84,
+      "rms_dbfs": -22.52,
+      "spectral_centroid_hz": 1127.0,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 6.17,
+        "voice_350_2500": 88.98,
+        "detail_2500_8000": 4.08,
+        "air_8000_18000": 0.76
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/38_naichauzo_gonna_cry",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/38_naichauzo_gonna_cry.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/38_naichauzo_gonna_cry.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/38_naichauzo_gonna_cry.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3046\uff5e\u6ce3\u3044\u3061\u3083\u3046\u30be\uff5e\uff01",
+      "en_meaning": "Ugh, I am gonna cry!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "cry",
+        "fail",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.291,
+      "peak_dbfs": -2.42,
+      "rms_dbfs": -21.27,
+      "spectral_centroid_hz": 1317.4,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.04,
+        "voice_350_2500": 92.27,
+        "detail_2500_8000": 7.36,
+        "air_8000_18000": 0.33
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/39_nekomimi_cat_ears",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/39_nekomimi_cat_ears.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/39_nekomimi_cat_ears.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/39_nekomimi_cat_ears.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30cd\u30b3\u8033\u3001\u4ed8\u3051\u305f\u307b\u3046\u304c\u30ab\u30ef\u30a4\u30a4\uff1f",
+      "en_meaning": "Cuter with cat ears?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "neko",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.717,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -21.68,
+      "spectral_centroid_hz": 1679.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 5.16,
+        "voice_350_2500": 78.9,
+        "detail_2500_8000": 14.16,
+        "air_8000_18000": 1.78
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/40_hafun_sigh",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/40_hafun_sigh.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/40_hafun_sigh.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/40_hafun_sigh.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u306f\u3075\uff5e\u3093",
+      "en_meaning": "Hafuun (cute sigh)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "sigh",
+        "relief",
+        "short"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.855,
+      "peak_dbfs": -7.12,
+      "rms_dbfs": -21.27,
+      "spectral_centroid_hz": 1490.1,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.01,
+        "voice_350_2500": 93.32,
+        "detail_2500_8000": 5.92,
+        "air_8000_18000": 0.74
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/41_unyu_confused",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/41_unyu_confused.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/41_unyu_confused.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/41_unyu_confused.wav",
+      "category": "anime_reaction",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3046\u306b\u3085\uff1f",
+      "en_meaning": "Unyu? (confused)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "confused",
+        "huh",
+        "short"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.097,
+      "peak_dbfs": -12.99,
+      "rms_dbfs": -29.9,
+      "spectral_centroid_hz": 806.1,
+      "band_pct": {
+        "sub_20_90": 0.03,
+        "mud_100_350": 50.76,
+        "voice_350_2500": 46.03,
+        "detail_2500_8000": 3.0,
+        "air_8000_18000": 0.18
+      },
+      "spectrum_role": "full_spectrum"
+    },
+    {
+      "id": "anime/42_hoi_pop",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/42_hoi_pop.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/42_hoi_pop.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/42_hoi_pop.wav",
+      "category": "anime_reaction",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u307b\u3044\uff01",
+      "en_meaning": "Hoi! (quick hop/pop)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "pop",
+        "quick",
+        "short"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 0.967,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -16.67,
+      "spectral_centroid_hz": 1318.4,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.1,
+        "voice_350_2500": 95.81,
+        "detail_2500_8000": 3.86,
+        "air_8000_18000": 0.23
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/43_mufufu_smug_laugh",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/43_mufufu_smug_laugh.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/43_mufufu_smug_laugh.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/43_mufufu_smug_laugh.wav",
+      "category": "anime_reaction",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30e0\u30c3\u30d5\u30c3\u30d5\uff5e",
+      "en_meaning": "Mufufu (smug giggle)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "laugh",
+        "smug",
+        "short"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.776,
+      "peak_dbfs": -7.19,
+      "rms_dbfs": -25.1,
+      "spectral_centroid_hz": 946.8,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 14.77,
+        "voice_350_2500": 81.14,
+        "detail_2500_8000": 3.27,
+        "air_8000_18000": 0.8
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/44_kyunkyun_heart_throb",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/44_kyunkyun_heart_throb.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/44_kyunkyun_heart_throb.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/44_kyunkyun_heart_throb.wav",
+      "category": "anime_reaction",
+      "length_tag": "short",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30ad\u30e5\u30f3\u30ad\u30e5\u30f3",
+      "en_meaning": "Kyun-kyun (heart throb)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "cute",
+        "heart",
+        "short"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.62,
+      "peak_dbfs": -7.14,
+      "rms_dbfs": -24.0,
+      "spectral_centroid_hz": 1415.8,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 2.28,
+        "voice_350_2500": 85.3,
+        "detail_2500_8000": 11.6,
+        "air_8000_18000": 0.81
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/45_apple_pie",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/45_apple_pie.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/45_apple_pie.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/45_apple_pie.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30a2\u30c3\u30d7\u30eb\u30d1\u30a4\u306f\u3044\u304b\u304c\uff1f",
+      "en_meaning": "How about apple pie?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "food",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 1.881,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -21.13,
+      "spectral_centroid_hz": 1319.5,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 6.35,
+        "voice_350_2500": 88.26,
+        "detail_2500_8000": 5.29,
+        "air_8000_18000": 0.09
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/46_ride_a_cow",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/46_ride_a_cow.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/46_ride_a_cow.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/46_ride_a_cow.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u725b\u306b\u4e57\u3063\u305f\u3053\u3068\u3063\u3066\u3001\u3042\u308a\u307e\u3059\uff1f",
+      "en_meaning": "Ever ridden a cow?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "random",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.814,
+      "peak_dbfs": -7.17,
+      "rms_dbfs": -24.75,
+      "spectral_centroid_hz": 1091.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 6.46,
+        "voice_350_2500": 87.56,
+        "detail_2500_8000": 4.72,
+        "air_8000_18000": 1.25
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/47_gyu_hug_me",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/47_gyu_hug_me.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/47_gyu_hug_me.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/47_gyu_hug_me.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30ae\u30e5\uff5e\u30c3\u3063\u3066\u3057\u3066\u306d\uff1f",
+      "en_meaning": "Give me a tight hug?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "hug",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.9,
+      "peak_dbfs": -5.11,
+      "rms_dbfs": -23.21,
+      "spectral_centroid_hz": 1687.5,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 0.04,
+        "voice_350_2500": 89.56,
+        "detail_2500_8000": 9.69,
+        "air_8000_18000": 0.7
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/48_call_me_oneechan",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/48_call_me_oneechan.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/48_call_me_oneechan.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/48_call_me_oneechan.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u305f\u307e\u306b\u306f\u3001\u304a\u30cd\u30a8\u3061\u3083\u3093\u3063\u3066\u547c\u3070\u308c\u305f\u3044\u306a",
+      "en_meaning": "Call me Onee-chan sometimes",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "dialogue",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 4.833,
+      "peak_dbfs": -3.62,
+      "rms_dbfs": -22.37,
+      "spectral_centroid_hz": 994.3,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 7.66,
+        "voice_350_2500": 89.84,
+        "detail_2500_8000": 2.42,
+        "air_8000_18000": 0.08
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/49_mail_delivery_cute",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/49_mail_delivery_cute.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/49_mail_delivery_cute.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/49_mail_delivery_cute.wav",
+      "category": "anime_system_voice",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u306f\uff5e\u3044\u3001\u30e1\u30fc\u30eb\u6301\u3063\u3066\u304d\u3066\u3042\u3052\u305f\u3088",
+      "en_meaning": "Here, I brought your mail",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "mail",
+        "notif",
+        "cute"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.161,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -15.79,
+      "spectral_centroid_hz": 1619.7,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.25,
+        "voice_350_2500": 85.55,
+        "detail_2500_8000": 13.97,
+        "air_8000_18000": 0.24
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/50_nyanya_virus_alert",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/50_nyanya_virus_alert.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/50_nyanya_virus_alert.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/01_sfx_chimes_alerts/50_nyanya_virus_alert.wav",
+      "category": "anime_sfx",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u306b\u3083\u306b\u3083\uff01\u3053\u308c\u3063\u3066\u30a6\u30a3\u30eb\u30b9\u3045\uff5e!?",
+      "en_meaning": "Nya-nya! Is this a virus?!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "virus",
+        "panic",
+        "alert",
+        "glitch"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit",
+        "gaming-montage"
+      ],
+      "duration_s": 3.5,
+      "peak_dbfs": -0.0,
+      "rms_dbfs": -18.61,
+      "spectral_centroid_hz": 1846.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.06,
+        "voice_350_2500": 75.11,
+        "detail_2500_8000": 24.23,
+        "air_8000_18000": 0.6
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/51_eat_plenty",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/51_eat_plenty.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/51_eat_plenty.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/51_eat_plenty.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3055\u3041\u3001\u305f\uff5e\u3093\u3068\u53ec\u3057\u4e0a\u304c\u308c",
+      "en_meaning": "Go ahead and eat plenty",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "food",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.821,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -18.58,
+      "spectral_centroid_hz": 1538.1,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.78,
+        "voice_350_2500": 89.18,
+        "detail_2500_8000": 8.74,
+        "air_8000_18000": 0.3
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/52_cute_strawberry",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/52_cute_strawberry.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/52_cute_strawberry.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/52_cute_strawberry.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u304b\u308f\u3044\u3044\u30a4\u30c1\u30b4\u306f\u3044\u304b\u304c\u3067\u3059\u304b\uff1f",
+      "en_meaning": "How about cute strawberries?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "food",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.691,
+      "peak_dbfs": -4.06,
+      "rms_dbfs": -20.97,
+      "spectral_centroid_hz": 1219.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 9.66,
+        "voice_350_2500": 85.31,
+        "detail_2500_8000": 4.71,
+        "air_8000_18000": 0.33
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/53_ganbaro_lets_do_our_best",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/53_ganbaro_lets_do_our_best.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/53_ganbaro_lets_do_our_best.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/53_ganbaro_lets_do_our_best.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3081\uff5e\u3044\u3063\u3071\u3044\u30ac\u30f3\u30d0\u30ed\u30a9\uff01",
+      "en_meaning": "Let's try our hardest!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "hype",
+        "cheer",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.273,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -15.78,
+      "spectral_centroid_hz": 1291.9,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 1.21,
+        "voice_350_2500": 94.9,
+        "detail_2500_8000": 3.82,
+        "air_8000_18000": 0.08
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/54_ijiiji_shy_fidget",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/54_ijiiji_shy_fidget.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/54_ijiiji_shy_fidget.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/54_ijiiji_shy_fidget.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3046\uff5e\u30a4\u30b8\u30a4\u30b8\u2026\u2026",
+      "en_meaning": "Ugh, fidgeting shyly...",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "shy",
+        "awkward",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.978,
+      "peak_dbfs": -10.89,
+      "rms_dbfs": -28.67,
+      "spectral_centroid_hz": 953.3,
+      "band_pct": {
+        "sub_20_90": 0.05,
+        "mud_100_350": 9.14,
+        "voice_350_2500": 83.88,
+        "detail_2500_8000": 6.38,
+        "air_8000_18000": 0.55
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/55_kawaigatte_ne",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/55_kawaigatte_ne.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/55_kawaigatte_ne.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/55_kawaigatte_ne.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u304b\u308f\u3044\u304c\u3063\u3066\u3001\u306d\uff1f",
+      "en_meaning": "Pamper me, okay?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "cute",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.325,
+      "peak_dbfs": -6.39,
+      "rms_dbfs": -23.99,
+      "spectral_centroid_hz": 1120.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 4.44,
+        "voice_350_2500": 92.36,
+        "detail_2500_8000": 3.09,
+        "air_8000_18000": 0.1
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/56_dont_click_weird_place",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/56_dont_click_weird_place.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/56_dont_click_weird_place.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/56_dont_click_weird_place.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3082\u3049\uff5e\u3001\u30d8\u30f3\u306a\u3068\u3053\u308d\u30af\u30ea\u30c3\u30af\u3057\u306a\u3044\u3067\u3088\u3049\uff5e",
+      "en_meaning": "Jeez, do not click weird places!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "click",
+        "tsundere",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.892,
+      "peak_dbfs": -1.36,
+      "rms_dbfs": -19.58,
+      "spectral_centroid_hz": 1374.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 7.87,
+        "voice_350_2500": 82.65,
+        "detail_2500_8000": 9.35,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/57_kiss_feels_good",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/57_kiss_feels_good.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/57_kiss_feels_good.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/57_kiss_feels_good.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u30ad\u30b9\u3063\u3066\u6c17\u6301\u3061\u30a4\u30a4\uff1f",
+      "en_meaning": "Does kissing feel good?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "romance",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.187,
+      "peak_dbfs": -10.36,
+      "rms_dbfs": -26.4,
+      "spectral_centroid_hz": 965.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 25.43,
+        "voice_350_2500": 68.56,
+        "detail_2500_8000": 4.43,
+        "air_8000_18000": 1.57
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/58_amaechaou_kana",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/58_amaechaou_kana.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/58_amaechaou_kana.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/04_anime_dialogue_lines/58_amaechaou_kana.wav",
+      "category": "anime_dialogue",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u3082\u3063\u3068\u3001\u7518\u3048\u3061\u3083\u304a\u3046\u304b\u306a\uff1f",
+      "en_meaning": "Maybe I should act spoiled more?",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "cute",
+        "dialogue"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 3.161,
+      "peak_dbfs": -4.95,
+      "rms_dbfs": -23.61,
+      "spectral_centroid_hz": 1064.1,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 5.9,
+        "voice_350_2500": 92.02,
+        "detail_2500_8000": 1.93,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/59_ganbacchaimasu_ill_do_my_best",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/59_ganbacchaimasu_ill_do_my_best.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/59_ganbacchaimasu_ill_do_my_best.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/02_reactions_short_cute/59_ganbacchaimasu_ill_do_my_best.wav",
+      "category": "anime_reaction",
+      "length_tag": "medium",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u306f\u3044\u3001\u30ac\u30f3\u30d0\u3063\u3061\u3083\u3044\u307e\u30fc\u3059\uff01",
+      "en_meaning": "Yes, I will do my best!",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "cheer",
+        "hype",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 2.691,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -14.98,
+      "spectral_centroid_hz": 1669.0,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.03,
+        "voice_350_2500": 88.96,
+        "detail_2500_8000": 10.77,
+        "air_8000_18000": 0.24
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "anime/60_answering_machine_msg",
+      "pack": "anime-voicefan-kugimiya",
+      "rel_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/60_answering_machine_msg.wav",
+      "abs_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/60_answering_machine_msg.wav",
+      "library_path": "D:/Clip/Edit/Sound/07_Anime_Voice_SFX/Rie_Kugimiya_VoiceFan/03_pc_system_voice/60_answering_machine_msg.wav",
+      "category": "anime_system_voice",
+      "length_tag": "long",
+      "license": "Local User Pack (Personal / Fair-Use Anime Edit)",
+      "attribution": "VoiceFan - Rie Kugimiya",
+      "jp_text": "\u7559\u5b88\u96fb\u30e1\u30c3\u30bb\u30fc\u30b8",
+      "en_meaning": "Answering machine message (7s)",
+      "tags": [
+        "anime",
+        "voicefan",
+        "kugimiya-rie",
+        "voicemail",
+        "phone",
+        "long"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "anime-edit"
+      ],
+      "duration_s": 7.184,
+      "peak_dbfs": 0.0,
+      "rms_dbfs": -19.81,
+      "spectral_centroid_hz": 1840.5,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 5.03,
+        "voice_350_2500": 74.34,
+        "detail_2500_8000": 19.93,
+        "air_8000_18000": 0.7
       },
       "spectrum_role": "mid_body"
     }
