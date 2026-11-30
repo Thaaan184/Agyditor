@@ -188,9 +188,11 @@ def test_authored_studio_files_antislop_clean():
         "references/veo_flow_bridge_study/VEO_FLOW_PIPELINE_GUIDE.md",
         "references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md",
         "references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md",
+        "references/v10_craft_and_broll_study/STUDIO_V10_CRAFT_MOTION_BROLL_GUIDE.md",
         "studio_kit/build_sound_index.py",
         "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
+        "studio_kit/broll_planner.py",
         "studio_kit/acoustic_audit.py",
         "studio_kit/sound_engine.py",
         "studio_kit/context_router.py",
@@ -1358,6 +1360,314 @@ def test_v9_keyframe_rig_ae_expressions_and_parent_tree():
     proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
     assert proc.returncode == 0, f"Node keyframe_rig v9 test failed: {proc.stderr}"
     assert "V9_RIG_OK" in proc.stdout
+
+
+def test_v10_veo_micro_frame_filler_eligibility_extend_and_hard_cut(tmp_path):
+    import sys
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import veo_bridge as vb
+
+    # 1. Cross-world pair (different color, luma, geometry, no shared anchor) -> rejected with Opsi 2 local_free
+    img_dark_room = np.full((180, 320, 3), (30, 65, 25), dtype=np.uint8)
+    cv2.rectangle(img_dark_room, (110, 20), (210, 175), (80, 120, 50), -1)
+    img_bright_garage = np.full((180, 320, 3), (220, 215, 210), dtype=np.uint8)
+    cv2.line(img_bright_garage, (10, 160), (310, 40), (40, 40, 45), 6)
+
+    p_a = tmp_path / "room.png"
+    p_b = tmp_path / "garage.png"
+    cv2.imwrite(str(p_a), img_dark_room)
+    cv2.imwrite(str(p_b), img_bright_garage)
+
+    cross_route = vb.route_transition_engine("the_arc", same_subject=False, same_space=False, shared_anchor=False)
+    assert cross_route["engine"] == "local_free"
+    assert cross_route["requires_veo_credits"] is False
+
+    elig_bad = vb.check_filler_eligibility(p_a, p_b, same_subject=False, same_space=False, shared_anchor=False)
+    assert elig_bad["eligible"] is False
+    assert elig_bad["recommended_engine"] == "local_free"
+    assert elig_bad["option_2_fallback"]["engine"] == "local_free"
+
+    # Same-space pair -> eligible
+    img_room_2 = img_dark_room.copy()
+    cv2.rectangle(img_room_2, (115, 22), (215, 175), (85, 125, 55), -1)
+    p_a2 = tmp_path / "room2.png"
+    cv2.imwrite(str(p_a2), img_room_2)
+    elig_ok = vb.check_filler_eligibility(p_a, p_a2, same_subject=True, same_space=True)
+    assert elig_ok["eligible"] is True
+
+    # 2. Prompt audit catches magic VFX triggers and approves physical camera prompt
+    bad_p = vb.validate_filler_prompt("Golden flame flares across lens and blooms into another room.")
+    assert bad_p["ok"] is False and "flares across" in bad_p["flagged_terms"]
+    good_p = vb.validate_filler_prompt(vb.FILLER_MODE_PROMPTS["extend_handle"])
+    assert good_p["ok"] is True
+
+    # 3. Prepare First-Frame-only extend_handle + stitch leading clean slice + detect internal hard cut
+    w, h, fps = 320, 180, 24.0
+
+    def _write_mp4(frames, path):
+        vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        try:
+            for fr in frames:
+                vw.write(fr)
+        finally:
+            vw.release()
+
+    clip_a_p = tmp_path / "clip_a.mp4"
+    veo_clean_p = tmp_path / "veo_clean.mp4"
+    _write_mp4([img_dark_room] * 12, clip_a_p)
+    smooth_frames = [
+        cv2.addWeighted(img_dark_room, 1.0 - (i / 120.0), img_room_2, i / 120.0, 0)
+        for i in range(96)
+    ]
+    _write_mp4(smooth_frames, veo_clean_p)
+
+    prep_ext = vb.prepare_bridge(clip_a_p, None, tmp_path / "ext_prep", filler_mode="extend_handle")
+    assert prep_ext["filler_mode"] == "extend_handle"
+    assert prep_ext["end_frame_png"] is None
+    assert prep_ext["credit_gate"]["requires_user_approval"] is True
+
+    assert vb.detect_internal_hard_cuts(smooth_frames, fps=fps)["verdict"] == "PASS"
+    broken_frames = smooth_frames[:24] + [img_bright_garage] * 24
+    cut_audit = vb.detect_internal_hard_cuts(broken_frames, fps=fps)
+    assert cut_audit["has_internal_cut"] is True
+    assert cut_audit["verdict"] == "REJECT_INTERNAL_CUT"
+
+    ext_out = tmp_path / "extended.mp4"
+    stitched_ext = vb.stitch_bridge(
+        clip_a_p,
+        veo_clean_p,
+        None,
+        ext_out,
+        start_frame_png=prep_ext["start_frame_png"],
+        target_bridge_s=1.0,
+        max_filler_s=1.0,
+        filler_mode="extend_handle",
+    )
+    assert stitched_ext["filler_mode"] == "extend_handle"
+    assert 20 <= stitched_ext["bridge_frames_out"] <= 26
+    assert Path(stitched_ext["seam_audit_sheet"]).exists()
+
+
+def test_v10_rotoscope_matte_quality_and_motion_creativity_audit(tmp_path):
+    import sys
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import rotoscope_engine as re_mod
+    import beat_sheet
+
+    # 1. Ghosted matte + unreadable text occlusion -> flagged with Opsi 2
+    ghosted_frame = np.full((180, 320), 240, dtype=np.uint8)
+    ghosted_frame[0:72, :] = 110  # 40% semi-transparent ghosting + 60% opaque core
+    res_bad = re_mod.evaluate_matte_quality([ghosted_frame] * 4, text_bbox_norm=(0.1, 0.5, 0.9, 0.95))
+    assert "GHOSTED_MATTE" in res_bad["warning_codes"]
+    assert "HIGH_TEXT_OCCLUSION" in res_bad["warning_codes"]
+    assert res_bad["metrics"]["occlusion_status"] == "HIGH_OCCLUSION_UNREADABLE"
+    assert len(res_bad["option_2_suggestions"]) >= 3
+
+    # 2. Clean matte with stylistic <=30% text overlap -> clean
+    clean_frame = np.zeros((180, 320), dtype=np.uint8)
+    clean_frame[30:170, 90:180] = 255  # centered slim subject (~22% total coverage)
+    res_style = re_mod.evaluate_matte_quality([clean_frame] * 4, text_bbox_norm=(0.1, 0.1, 0.9, 0.35))
+    assert res_style["metrics"]["occlusion_status"] == "STYLISTIC_OK"
+    assert res_style["quality_score"] >= 90
+
+    matte_p = tmp_path / "matte.mp4"
+    vw = cv2.VideoWriter(str(matte_p), cv2.VideoWriter_fourcc(*"mp4v"), 24.0, (320, 180))
+    try:
+        bgr = cv2.cvtColor(clean_frame, cv2.COLOR_GRAY2BGR)
+        for _ in range(8):
+            vw.write(bgr)
+    finally:
+        vw.release()
+    vid_audit = re_mod.audit_matte_video(matte_p, text_bbox_norm=(0.1, 0.1, 0.9, 0.35))
+    assert vid_audit["post_work_summary"]["verdict"] == "CLEAN"
+
+    # 3. beat_sheet soft warnings for depth_sandwich overuse, placement monotony, and unmotivated roto
+    sheet = {
+        "title": "Motion Creativity Check",
+        "profile": "creator-editorial",
+        "sound_palette": "editorial-clean",
+        "motion_intensity": "hero_hook_only",
+        "silence_pockets": [{"t0": 3.0, "t1": 3.4}],
+        "beats": [
+            {
+                "id": "b1",
+                "t_start": 0.0,
+                "t_end": 2.2,
+                "shot_type": "freeze_roto",
+                "visual_subject": "Mechanic holding polisher in workshop",
+                "narrative_purpose": "Hook statement introducing paint depth",
+                "placement_pattern": "depth_sandwich",
+                "audio_intent": {"strategy": "voice_lead"},
+            },
+            {
+                "id": "b2",
+                "t_start": 2.2,
+                "t_end": 5.5,
+                "shot_type": "a_roll",
+                "visual_subject": "Close shot of black clearcoat surface",
+                "narrative_purpose": "Explain clearcoat thickness vs gloss",
+                "placement_pattern": "depth_sandwich",
+                "narrative_source": "video_context",
+                "audio_intent": {"strategy": "carved_bgm"},
+            },
+            {
+                "id": "b3",
+                "t_start": 5.5,
+                "t_end": 9.2,
+                "shot_type": "a_roll",
+                "visual_subject": "Wide angle of car wash bay exit",
+                "narrative_purpose": "Wrap final durability result calmly",
+                "placement_pattern": "depth_sandwich",
+                "narrative_source": "scene_geometry",
+                "audio_intent": {"strategy": "hall_tail"},
+            },
+        ],
+        "sound_cues": [{"id": "c1", "visual_cause": "Polisher trigger engages on fender"}],
+    }
+    bres = beat_sheet.validate_beat_sheet(sheet)
+    assert bres["ok"] is True  # soft warnings stay non-blocking until post-review
+    joined_w = "\n".join(bres["warnings"])
+    assert "Unmotivated rotoscope/cutout" in joined_w
+    assert "Placement monotony" in joined_w
+    assert "Depth-sandwich overuse" in joined_w
+
+
+def test_v10_broll_planner_spotting_anti_overuse_and_approval_gate(tmp_path):
+    import sys
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import broll_planner as bp
+    import beat_sheet
+
+    slots = [
+        {
+            "id": "s1",
+            "t_start": 1.0,
+            "t_end": 2.1,  # <1.5s strobe warning
+            "a_roll_line": "Look at the paint swirl damage under inspection light.",
+            "broll_type": "insert_macro",
+            "visual_description": "Macro shot of black clearcoat swirl marks under halogen beam.",
+            "narrative_purpose": "Prove clearcoat scratches before any polishing starts.",
+            "audio_bridge": "l_cut",
+            "source_tier": "user_raw_footage",
+            "option_2_alternative": "Hold wide shot of crew pointing light onto hood.",
+        },
+        {
+            "id": "s2",
+            "t_start": 2.2,
+            "t_end": 5.2,
+            "a_roll_line": "Compound cutting needs low speed before wiping clean.",
+            "broll_type": "insert_macro",
+            "visual_description": "Close shot of rotary pad spreading compound evenly.",
+            "narrative_purpose": "Show controlled pad speed backing the spoken rule.",
+            "audio_bridge": "room_tone_bed",
+            "source_tier": "user_raw_footage",
+            "option_2_alternative": "Cut back to speaker holding the polisher.",
+        },
+        {
+            "id": "s3",
+            "t_start": 5.3,
+            "t_end": 8.0,
+            "a_roll_line": "Microfiber buffing removes leftover oils safely.",
+            "broll_type": "insert_macro",
+            "visual_description": "Tight microfiber towel wipe revealing clean reflection.",
+            "narrative_purpose": "Demonstrate clean wipe pass without pushing pressure.",
+            "audio_bridge": "j_cut",
+            "source_tier": "free_stock_fetcher",
+            "option_2_alternative": "Show tactile paper diagram of towel fold technique.",
+        },
+        {
+            "id": "s4",
+            "t_start": 8.1,
+            "t_end": 11.1,
+            "a_roll_line": "Notice how deep the black metallic clarity looks now.",
+            "broll_type": "insert_macro",
+            "visual_description": "Slow pan across finished door reflection.",
+            "narrative_purpose": "Confirm visual payoff matching the closing line.",
+            "audio_bridge": "l_cut",
+            "source_tier": "local_diagram_ui",
+            "option_2_alternative": "End directly on clean garage exterior wide shot.",
+        },
+    ]
+
+    built = bp.build_broll_spotting_plan(
+        "My Bun B-Roll Spot Check",
+        "talking-head-reel",
+        16.0,
+        slots,
+        mute_watch_story_arc="Swirl defect leads into careful polishing, towel wipe, and clear reflection reveal.",
+        out_dir=tmp_path,
+    )
+    assert Path(built["plan_json_path"]).exists()
+    assert Path(built["plan_md_path"]).exists()
+    audit_pre = built["audit"]
+    assert audit_pre["ok"] is True
+    assert audit_pre["ready_for_edit"] is False
+    assert audit_pre["requires_user_confirmation"] is True
+    assert "STROBE_TOO_SHORT" in audit_pre["warning_codes"]
+    assert "CONSECUTIVE_BROLL_OVERUSE" in audit_pre["warning_codes"]
+    assert "SINGLE_BROLL_TYPE_MONOTONY" in audit_pre["warning_codes"]
+    assert "BROLL_RATIO_OVERUSE" in audit_pre["warning_codes"]
+
+    approved = bp.approve_broll_plan(built["plan_json_path"], use_option_2_slots=["s3"], reviewer_note="ACC with Opsi 2 on s3")
+    assert approved["audit"]["ready_for_edit"] is True
+    assert approved["audit"]["requires_user_confirmation"] is False
+    s3 = next(x for x in approved["plan"]["slots"] if x["id"] == "s3")
+    assert s3["active_choice"] == "option_2"
+    assert "ACTIVE: OPSI 2" in Path(approved["plan_md_path"]).read_text(encoding="utf-8")
+
+    # Verify beat_sheet enforces hard confirmation gate when broll_confirmation_required=True
+    gated_sheet = {
+        "title": "B-Roll Gate Check",
+        "profile": "creator-editorial",
+        "sound_palette": "editorial-clean",
+        "broll_confirmation_required": True,
+        "broll_plan_approved": False,
+        "silence_pockets": [{"t0": 2.0, "t1": 2.4}],
+        "beats": [
+            {
+                "id": "b1",
+                "t_start": 0.0,
+                "t_end": 2.5,
+                "shot_type": "a_roll",
+                "visual_subject": "Host intro in bay",
+                "narrative_purpose": "Introduce inspection check",
+                "audio_intent": {"strategy": "voice_lead"},
+            },
+            {
+                "id": "b2",
+                "t_start": 2.5,
+                "t_end": 6.0,
+                "shot_type": "b_roll",
+                "visual_subject": "Macro halogen swirl shot",
+                "narrative_purpose": "Prove surface defect visually",
+                "broll_justification": "Directly proves spoken swirl claim from b1.",
+                "audio_intent": {"strategy": "l_cut"},
+            },
+            {
+                "id": "b3",
+                "t_start": 6.0,
+                "t_end": 10.5,
+                "shot_type": "a_roll",
+                "visual_subject": "Host closing verdict",
+                "narrative_purpose": "Deliver takeaway cleanly",
+                "audio_intent": {"strategy": "hall_tail"},
+            },
+        ],
+        "sound_cues": [{"id": "c1", "visual_cause": "Switch clicks inspection beam"}],
+    }
+    res_blocked = beat_sheet.validate_beat_sheet(gated_sheet)
+    assert res_blocked["ok"] is False
+    assert any("B-roll confirmation gate" in e for e in res_blocked["errors"])
+    gated_sheet["broll_plan_approved"] = True
+    assert beat_sheet.validate_beat_sheet(gated_sheet)["ok"] is True
+
 
 
 

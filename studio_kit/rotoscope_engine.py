@@ -592,6 +592,181 @@ def run_sam2_matting(
     }
 
 
+def evaluate_matte_quality(
+    alpha_frames: list[np.ndarray],
+    *,
+    text_bbox_norm: tuple[float, float, float, float] | None = None,
+    ghost_thresh: float = 0.35,
+    cramped_coverage_thresh: float = 0.65,
+) -> dict[str, Any]:
+    """Audit rotoscope matte cleanliness, negative-space balance, and text occlusion with Opsi 2 suggestions."""
+    if not alpha_frames:
+        raise ValueError("alpha_frames must contain at least one grayscale frame.")
+
+    step = max(1, len(alpha_frames) // 12)
+    sampled = [alpha_frames[i] for i in range(0, len(alpha_frames), step)][:12]
+    norm_frames: list[np.ndarray] = []
+    for fr in sampled:
+        a = fr[:, :, 0] if fr.ndim == 3 else fr
+        norm_frames.append(a.astype(np.uint8))
+
+    semi_ratios: list[float] = []
+    coverages: list[float] = []
+    occlusions: list[float] = []
+
+    for a in norm_frames:
+        fg = a >= 25
+        fg_count = int(np.sum(fg))
+        semi = (a >= 25) & (a < 220)
+        semi_count = int(np.sum(semi))
+        semi_ratios.append(float(semi_count / fg_count) if fg_count > 0 else 0.0)
+        coverages.append(float(np.mean(a >= 128)))
+
+        if text_bbox_norm is not None:
+            h, w = a.shape[:2]
+            x0 = max(0, min(w - 1, int(round(float(text_bbox_norm[0]) * w))))
+            y0 = max(0, min(h - 1, int(round(float(text_bbox_norm[1]) * h))))
+            x1 = max(x0 + 1, min(w, int(round(float(text_bbox_norm[2]) * w))))
+            y1 = max(y0 + 1, min(h, int(round(float(text_bbox_norm[3]) * h))))
+            crop = a[y0:y1, x0:x1]
+            occlusions.append(float(np.mean(crop >= 160)) if crop.size > 0 else 0.0)
+
+    flicker_mads = [
+        float(np.mean(np.abs(norm_frames[i].astype(np.float32) - norm_frames[i - 1].astype(np.float32))))
+        for i in range(1, len(norm_frames))
+    ]
+
+    semi_transparent_ratio = round(float(np.mean(semi_ratios)), 3)
+    coverage_ratio = round(float(np.mean(coverages)), 3)
+    temporal_flicker_mad = round(float(np.mean(flicker_mads)) if flicker_mads else 0.0, 3)
+
+    warning_codes: list[str] = []
+    warnings: list[str] = []
+    score = 100.0
+
+    if coverage_ratio < 0.03:
+        warning_codes.append("EMPTY_OR_MISSING_MATTE")
+        warnings.append(
+            f"Matte coverage is near empty ({coverage_ratio:.1%} < 3%); subject tracking failed or left the frame."
+        )
+        score -= 45.0
+    elif coverage_ratio > cramped_coverage_thresh:
+        warning_codes.append("CRAMPED_NEGATIVE_SPACE")
+        warnings.append(
+            f"Foreground subject covers {coverage_ratio:.1%} of frame (> {cramped_coverage_thresh:.0%}); behind-subject titles risk feeling cramped."
+        )
+        score -= 18.0
+
+    if semi_transparent_ratio > ghost_thresh:
+        warning_codes.append("GHOSTED_MATTE")
+        warnings.append(
+            f"High semi-transparent fringe/ghosting ({semi_transparent_ratio:.1%} > {ghost_thresh:.0%}); cutout edge looks translucent."
+        )
+        score -= 30.0
+
+    if temporal_flicker_mad > 18.0:
+        warning_codes.append("TEMPORAL_FLICKER")
+        warnings.append(
+            f"Mask temporal flicker detected (MAD={temporal_flicker_mad:.1f} > 18.0); re-run with SAM 2.1 or lower feather."
+        )
+        score -= 22.0
+
+    text_occlusion_ratio: float | None = None
+    occlusion_status = "NOT_CHECKED"
+    if occlusions:
+        text_occlusion_ratio = round(float(np.mean(occlusions)), 3)
+        if text_occlusion_ratio <= 0.30:
+            occlusion_status = "STYLISTIC_OK"
+        elif text_occlusion_ratio <= 0.55:
+            occlusion_status = "MODERATE_OCCLUSION_REVIEW"
+            warning_codes.append("MODERATE_TEXT_OCCLUSION")
+            warnings.append(
+                f"Subject overlaps {text_occlusion_ratio:.1%} of the text box (30-55%); keep only if letters remain readable, or review Opsi 2 after render."
+            )
+            score -= 12.0
+        else:
+            occlusion_status = "HIGH_OCCLUSION_UNREADABLE"
+            warning_codes.append("HIGH_TEXT_OCCLUSION")
+            warnings.append(
+                f"Subject overlaps {text_occlusion_ratio:.1%} of the text box (> 55%); title readability is compromised, recommend switching to Opsi 2."
+            )
+            score -= 28.0
+
+    quality_score = max(0, min(100, int(round(score))))
+    option_2_suggestions: list[dict[str, str]] = [
+        {
+            "pattern": "negative_space_anchor",
+            "reason": "Move typography cleanly into uncluttered negative space (upper-left or shoulder pocket) with 0% limb occlusion.",
+        },
+        {
+            "pattern": "face_clearing_split",
+            "reason": "Split short words left/right around the face or product centerline instead of stacking wide display text behind torso.",
+        },
+        {
+            "pattern": "foreground_subtle_scrim",
+            "reason": "Place crisp foreground type over a subtle gradient scrim (`15-25%` dark/light falloff) without rotoscope edge artifacts.",
+        },
+        {
+            "pattern": "object_beat_callout",
+            "reason": "Replace forced behind-subject cutout with a concise object/SFX-motivated callout pinned beside the moving action.",
+        },
+    ]
+
+    return {
+        "quality_score": quality_score,
+        "warning_codes": warning_codes,
+        "warnings": warnings,
+        "metrics": {
+            "frames_sampled": len(norm_frames),
+            "semi_transparent_ratio": semi_transparent_ratio,
+            "coverage_ratio": coverage_ratio,
+            "temporal_flicker_mad": temporal_flicker_mad,
+            "text_occlusion_ratio": text_occlusion_ratio,
+            "occlusion_status": occlusion_status,
+        },
+        "option_2_suggestions": option_2_suggestions,
+        "post_work_summary": {
+            "verdict": "CLEAN" if not warning_codes else "REVIEW_OR_OPTION_2",
+            "details": warnings if warnings else ["Matte density, edge sharpness, and reading space passed cleanly."],
+            "recommended_option_2": option_2_suggestions[0],
+        },
+    }
+
+
+def audit_matte_video(
+    matte_mp4: str | pathlib.Path,
+    *,
+    text_bbox_norm: tuple[float, float, float, float] | None = None,
+    max_samples: int = 12,
+) -> dict[str, Any]:
+    """Read evenly spaced frames from matte.mp4 and run evaluate_matte_quality."""
+    src = pathlib.Path(matte_mp4)
+    if not src.exists():
+        raise FileNotFoundError(f"Matte video not found: {src}")
+    cap = cv2.VideoCapture(str(src))
+    frames: list[np.ndarray] = []
+    try:
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        if total > 0:
+            idxs = sorted({min(total - 1, int(round(i * (total - 1) / max(1, max_samples - 1)))) for i in range(min(total, max_samples))})
+            for idx in idxs:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
+                ok, im = cap.read()
+                if ok and im is not None:
+                    frames.append(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY))
+        else:
+            while len(frames) < max_samples:
+                ok, im = cap.read()
+                if not ok or im is None:
+                    break
+                frames.append(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY))
+    finally:
+        cap.release()
+    res = evaluate_matte_quality(frames, text_bbox_norm=text_bbox_norm)
+    res["matte_mp4"] = str(src.resolve())
+    return res
+
+
 def _main() -> None:
     parser = argparse.ArgumentParser(description="AGY Local GPU Rotoscope Engine (RVM + SAM 2.1 Tiny)")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -605,6 +780,10 @@ def _main() -> None:
     p_grid.add_argument("out_jpg")
     p_grid.add_argument("--frame-idx", type=int, default=0)
     p_grid.add_argument("--work-width", type=int, default=960)
+
+    p_audit = sub.add_parser("audit", help="Audit matte.mp4 cleanliness, cramped framing, and optional text box occlusion")
+    p_audit.add_argument("matte_mp4")
+    p_audit.add_argument("--text-box", default=None, help="Normalized x0,y0,x1,y1 box e.g. 0.1,0.2,0.9,0.4")
 
     p_rvm = sub.add_parser("rvm")
     p_rvm.add_argument("video")
@@ -635,6 +814,14 @@ def _main() -> None:
         res = route_rotoscope(args.subject, multi_person=args.multi_person)
     elif args.cmd == "grid":
         res = make_click_grid_preview(args.video, args.out_jpg, frame_idx=args.frame_idx, work_width=args.work_width)
+    elif args.cmd == "audit":
+        bbox = None
+        if args.text_box:
+            parts = [float(x.strip()) for x in args.text_box.split(",")]
+            if len(parts) != 4:
+                raise ValueError("--text-box must have 4 comma-separated floats: x0,y0,x1,y1")
+            bbox = (parts[0], parts[1], parts[2], parts[3])
+        res = audit_matte_video(args.matte_mp4, text_bbox_norm=bbox)
     elif args.cmd == "rvm":
         res = run_rvm_matting(
             args.video,

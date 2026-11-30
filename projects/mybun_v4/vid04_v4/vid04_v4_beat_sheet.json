@@ -1,0 +1,272 @@
+{
+  "title": "My Bun Carwash: Video 04 V4 Continuous 60s Pure ASMR White Rescue",
+  "profile": "cinematic-essay",
+  "target_platform": "universal_vertical",
+  "sound_palette": "organic-cinema",
+  "audio_audit_profile": "cinematic_essay",
+  "bpm": 72.0,
+  "duration_s": 60.0,
+  "silence_pockets": [
+    {
+      "t0": 20.8,
+      "t1": 21.75,
+      "purpose": "Quiet ASMR breath pause after mini-rotary trigger release before intimate macro emblem detail."
+    },
+    {
+      "t0": 35.4,
+      "t1": 36.05,
+      "purpose": "Brief mechanical stillness during machine swap from mini rotary to large soft DA finishing pad."
+    },
+    {
+      "t0": 56.2,
+      "t1": 59.9,
+      "purpose": "Gentle Great Hall tail fading into calm room tone across the official end card."
+    }
+  ],
+  "beats": [
+    {
+      "id": "s01_wash_bay_water",
+      "t_start": 0.0,
+      "t_end": 4.2,
+      "shot_type": "visual_proof",
+      "visual_subject": "White SUV centered on hydraulic wash lift over glistening soapy rinse water on bay tiles (18.mp4 3.05-6.20s).",
+      "narrative_purpose": "Establish immediate sensory calm with water droplets and a whisper-quiet headphone invite.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "PAKAI HEADSET. Dengerin prosesnya.",
+      "audio_intent": {
+        "strategy": "Real studio water droplets, distant wash mist, and soapy foam shimmer over whisper-quiet ambient bed."
+      }
+    },
+    {
+      "id": "s02_door_mini_rotary",
+      "t_start": 4.2,
+      "t_end": 8.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Yellow mini rotary polisher gliding smoothly along vertical white door panel (31.mp4 11.20-15.40s).",
+      "narrative_purpose": "Introduce smooth mechanical ASMR rhythm after crisp trigger click and mist spritz.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Power-tool switch click, bottle spritz, and velvety smooth mini-rotary hum."
+      }
+    },
+    {
+      "id": "s03_fender_arch_glide",
+      "t_start": 8.0,
+      "t_end": 13.6,
+      "shot_type": "b_roll",
+      "visual_subject": "Smooth circular mini-pad passes following front white fender arch contour (38.mp4 4.50-10.30s).",
+      "broll_justification": "Sustains tactile flow across curved fender geometry with stereo binaural panning.",
+      "narrative_purpose": "Build hypnotic ASMR focus with zero text clutter.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Binaural L-to-R panned smooth orbital pad friction."
+      }
+    },
+    {
+      "id": "s04_bumper_contour",
+      "t_start": 13.6,
+      "t_end": 17.2,
+      "shot_type": "b_roll",
+      "visual_subject": "Lower rear white quarter and bumper contour detailed slowly with mini rotary pad (29.mp4 19.20-23.20s).",
+      "broll_justification": "Shows continuous precision along lower splash zones prone to road film.",
+      "narrative_purpose": "Deepen sensory texture with warmer close-mic rotary purr.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Warm low-passed close-mic rotary hum with fine panel mist."
+      }
+    },
+    {
+      "id": "s05_taillight_edge",
+      "t_start": 17.2,
+      "t_end": 21.4,
+      "shot_type": "b_roll",
+      "visual_subject": "Mini yellow pad tracing delicately along ruby-red taillight and white quarter seam (40.mp4 13.80-18.40s).",
+      "broll_justification": "Proves gentle control near lens edges before the macro emblem centerpiece.",
+      "narrative_purpose": "Lead cleanly into a quiet breath pause right before the chrome emblem macro.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Delicate fine-pad hum ending with crisp switch release into 0.95s ASMR breath pause."
+      }
+    },
+    {
+      "id": "s06_emblem_macro_hero",
+      "t_start": 21.4,
+      "t_end": 27.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Macro close-up blue mini finishing pad detailing directly beneath chrome emblem and black gloss trim (49.mp4 0.30-5.30s).",
+      "narrative_purpose": "Centerpiece tactile macro proof where ambient music drops away for pure close-mic ASMR.",
+      "motion_vector": "push_in",
+      "transition_in": "smooth_cross_glide",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Zero music; pure close-mic mist spritz, soft detailing pad whisper, and fine surface friction."
+      }
+    },
+    {
+      "id": "s07_door_handle_detail",
+      "t_start": 27.0,
+      "t_end": 30.6,
+      "shot_type": "b_roll",
+      "visual_subject": "Smooth white door beltline and handle area polished steadily (53.mp4 2.20-6.20s).",
+      "broll_justification": "Transitions cleanly from rear tailgate emblem to crisp side door planes.",
+      "narrative_purpose": "Maintain unbroken continuous visual momentum.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Stereo-panned mini-rotary glide returning calmly after macro pause."
+      }
+    },
+    {
+      "id": "s08_roof_rail_overhead",
+      "t_start": 30.6,
+      "t_end": 36.0,
+      "shot_type": "b_roll",
+      "visual_subject": "Overhead view tracing white roof edge right next to black roof rail trim (50.mp4 14.80-20.40s).",
+      "broll_justification": "Shifts camera perspective cleanly overhead to refresh visual geometry without breaking calm.",
+      "narrative_purpose": "Finish mini-rotary section and breathe briefly before switching to large finishing DA pad.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Right-to-left stereo pad glide ending with switch off into 0.65s tool-swap breath."
+      }
+    },
+    {
+      "id": "s09_large_da_hood_pass",
+      "t_start": 36.0,
+      "t_end": 39.8,
+      "shot_type": "visual_proof",
+      "visual_subject": "Large soft red-black finishing pad sweeping across curved white hood with glossy reflections (35.mp4 5.80-10.00s).",
+      "narrative_purpose": "Shift sonic and visual texture to deeper, calmer large-pad finishing refinement.",
+      "motion_vector": "push_in",
+      "transition_in": "smooth_cross_glide",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Switch on click, light finishing mist, and deeper velvety DA machine purr."
+      }
+    },
+    {
+      "id": "s10_headlight_brow_gloss",
+      "t_start": 39.8,
+      "t_end": 45.6,
+      "shot_type": "visual_proof",
+      "visual_subject": "Glossy white hood edge and sharp headlight brow reflecting clean daylight (36.mp4 6.80-12.80s).",
+      "narrative_purpose": "Reveal emerging pearl-white clarity as subtle highlight halation begins.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Warm binaural curved-panel DA finishing glide with rising silky foam friction."
+      }
+    },
+    {
+      "id": "s11_jeweling_hood_chrome",
+      "t_start": 45.6,
+      "t_end": 51.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Tight clean view of luminous pearl-white hood and chrome grille as soft finishing pad glides smoothly (54.mp4 10.50-16.00s).",
+      "narrative_purpose": "Deliver serene low-RPM jeweling glide across mirror-smooth clearcoat.",
+      "motion_vector": "push_in",
+      "transition_in": "smooth_cross_glide",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Slower, softer low-RPM jeweling DA purr blended with silky foam-pad clearcoat glide."
+      }
+    },
+    {
+      "id": "s12_pearl_revival_close",
+      "t_start": 51.0,
+      "t_end": 57.4,
+      "shot_type": "visual_proof",
+      "visual_subject": "Gleaming pearl-white hood reflection and sharp headlamp housing receiving final light jeweling pass (63.mp4 9.40-15.60s).",
+      "narrative_purpose": "Deliver serene finished payoff with whisper-quiet My Bun Carwash Balaraja sign-off.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "MY BUN CARWASH / BALARAJA",
+      "audio_intent": {
+        "strategy": "Feather-light final jeweling pass tapering to machine switch off, crystalline droplet chime, and Great Hall tail."
+      }
+    },
+    {
+      "id": "s13_official_endcard",
+      "t_start": 57.4,
+      "t_end": 60.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Official My Bun Carwash Balaraja end card with WhatsApp contact info (official_endcard_v2.mp4).",
+      "narrative_purpose": "Serene brand close without jarring cuts.",
+      "motion_vector": "static_reset",
+      "transition_in": "smooth_cross_glide",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Whisper Great Hall tail fading smoothly into warm room tone."
+      }
+    }
+  ],
+  "sound_cues": [
+    {
+      "id": "cue_water_bay_open",
+      "t_s": 0.25,
+      "type": "foley",
+      "asset": "asmr_water_drops.wav",
+      "visual_cause": "Soapy wash water glistening and dripping beneath hydraulic lift in 18.mp4."
+    },
+    {
+      "id": "cue_rotary_click",
+      "t_s": 4.14,
+      "type": "foley",
+      "asset": "asmr_switch_click.wav",
+      "visual_cause": "Detailer triggers mini rotary polisher contacting white door panel in 31.mp4."
+    },
+    {
+      "id": "cue_mist_spritz_1",
+      "t_s": 4.38,
+      "type": "foley",
+      "asset": "asmr_spray_bottle.wav",
+      "visual_cause": "Lubricating mist priming clean white panel surface before pad glide."
+    },
+    {
+      "id": "cue_emblem_spritz",
+      "t_s": 21.78,
+      "type": "foley",
+      "asset": "asmr_spray_bottle.wav",
+      "visual_cause": "Fine mist applied beneath chrome emblem before macro blue-pad pass in 49.mp4."
+    },
+    {
+      "id": "cue_large_da_hum",
+      "t_s": 36.05,
+      "type": "foley",
+      "asset": "sfx_polisher.wav",
+      "visual_cause": "Large red-black finishing pad smoothly sweeping across curved white hood in 35.mp4."
+    },
+    {
+      "id": "cue_jeweling_foam_glide",
+      "t_s": 45.6,
+      "type": "foley",
+      "asset": "asmr_cloth_buff.wav",
+      "visual_cause": "Feather-light low-RPM finishing foam pad jeweling silky pearl-white hood in 54.mp4 and 63.mp4."
+    }
+  ]
+}

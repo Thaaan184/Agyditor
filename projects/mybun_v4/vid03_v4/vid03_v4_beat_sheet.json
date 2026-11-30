@@ -1,0 +1,238 @@
+{
+  "title": "My Bun Carwash: Video 03 V4 Engine Bay Anti-Korslet Myth-Buster",
+  "profile": "creator-editorial",
+  "target_platform": "universal_vertical",
+  "sound_palette": "organic-cinema",
+  "audio_audit_profile": "mograph_sfx",
+  "bpm": 106.13,
+  "duration_s": 34.0,
+  "silence_pockets": [
+    {
+      "t0": 2.55,
+      "t1": 3.78,
+      "purpose": "Comedic deadpan vinyl-stop silence pocket right on 'Korslet? Mogok?' before the bouncy drum drop."
+    },
+    {
+      "t0": 25.45,
+      "t1": 26.44,
+      "purpose": "LPF breath pocket priming the solid real car hood close THUD before glossy black MPV reveal."
+    }
+  ],
+  "beats": [
+    {
+      "id": "s1a_dirty_engine_hook",
+      "t_start": 0.0,
+      "t_end": 2.45,
+      "shot_type": "visual_proof",
+      "visual_subject": "Dusty unwashed engine bay close-up before treatment (70.mp4 3.50-5.95s).",
+      "narrative_purpose": "Open immediately on the relatable dirty engine bay with the #1 Indonesian owner fear.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "Takut ruang mesin korslet pas dicuci?",
+      "audio_intent": {
+        "strategy": "Playful Spring In My Step ukulele over subtle garage room-tone."
+      }
+    },
+    {
+      "id": "s1b_comedic_stop_tension",
+      "t_start": 2.45,
+      "t_end": 3.8,
+      "shot_type": "silence_contrast",
+      "visual_subject": "Deadpan micro-zoom punch on dusty valve cover and intake hoses during vinyl stop (70.mp4 5.95-7.30s).",
+      "narrative_purpose": "Create playful comedic tension with a sudden silence pocket before busting the myth.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "chapter_slam",
+      "on_screen_copy": "KORSLET? Mogok?",
+      "audio_intent": {
+        "strategy": "Vinyl record stop kills ukulele into 1.1s deadpan silence pocket over room tone."
+      }
+    },
+    {
+      "id": "s2_airgun_depth_sandwich",
+      "t_start": 3.8,
+      "t_end": 8.33,
+      "shot_type": "visual_proof",
+      "visual_subject": "Detailer blowing dust out of engine bay with yellow air gun (73.mp4 16.80-21.33s) with RVM Depth Sandwich behind arm.",
+      "narrative_purpose": "Answer fear immediately on the drum drop: dust is cleared with compressed air, not flooded with high-pressure water.",
+      "motion_vector": "push_in",
+      "transition_in": "cutout_slide_in",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "ANGIN bukan banjir. Tenang, debu disapu angin dulu, bukan disemprot banjir.",
+      "audio_intent": {
+        "strategy": "Exact Spring In My Step drum drop plus crisp studio compressed air-gun hiss bursts."
+      }
+    },
+    {
+      "id": "s3_dry_brush_electrical_safe",
+      "t_start": 8.33,
+      "t_end": 11.73,
+      "shot_type": "b_roll",
+      "visual_subject": "Close-up precision air and dry brush around wiring looms and fuse box (67.mp4 10.50-13.90s).",
+      "broll_justification": "Shows careful physical control around exposed connectors and fuse boxes.",
+      "narrative_purpose": "Reassure viewers that sensitive electrical connectors are never blasted directly.",
+      "motion_vector": "pan_left",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "KELISTRIKAN terjaga. Area soket dan kotak sekring gak pernah kena tembak langsung.",
+      "audio_intent": {
+        "strategy": "Steady bouncy groove with short directional air puff."
+      }
+    },
+    {
+      "id": "s4a_foam_brush_agitation",
+      "t_start": 11.73,
+      "t_end": 13.99,
+      "shot_type": "b_roll",
+      "visual_subject": "Controlled soapy foam agitation with soft brush over hoses and valve cover (68.mp4 2.20-4.46s).",
+      "broll_justification": "Proves controlled degreaser agitation lifts grease without soaking electronics.",
+      "narrative_purpose": "Introduce Ghost Echo setup with real tactile brush scrub foley.",
+      "motion_vector": "static_reset",
+      "transition_in": "optical_flow_whip_slide",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "BUSA tipis. Kotoran diangkat pelan pakai kuas halus.",
+      "audio_intent": {
+        "strategy": "Music steps back slightly so crisp soft-brush scrubbing foley leads."
+      }
+    },
+    {
+      "id": "s4b_grease_dissolved",
+      "t_start": 13.99,
+      "t_end": 16.26,
+      "shot_type": "visual_proof",
+      "visual_subject": "Foam lifting oil residue cleanly from deep intake crevices (68.mp4 7.50-9.77s).",
+      "narrative_purpose": "Complete Ghost Echo swap into KERAK oli rontok.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "KERAK oli rontok. Bersih sampai sela selang terdalam.",
+      "audio_intent": {
+        "strategy": "High-air whoosh J-cut paired with ongoing rhythmic brush texture."
+      }
+    },
+    {
+      "id": "s5_dry_oem_matte_fusebox",
+      "t_start": 16.26,
+      "t_end": 21.92,
+      "shot_type": "visual_proof",
+      "visual_subject": "Clean dry fuse box, battery terminals, and satin black OEM hoses (72.mp4 10.80-13.80s and 2.80-5.46s).",
+      "narrative_purpose": "Highlight the key My Bun USP: dry OEM satin finish instead of cheap sticky silicone.",
+      "motion_vector": "push_in",
+      "transition_in": "cutout_slide_in",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "KERING dan matte. Finish OEM kering alami, bukan semir lengket penarik debu.",
+      "audio_intent": {
+        "strategy": "Microfiber cloth polish texture layered cleanly under crisp music."
+      }
+    },
+    {
+      "id": "s6_clean_block_closeup",
+      "t_start": 21.92,
+      "t_end": 26.44,
+      "shot_type": "visual_proof",
+      "visual_subject": "Sparkling clean silver aluminum engine block and black hoses (72.mp4 14.50-19.02s).",
+      "narrative_purpose": "Deliver satisfying mechanical proof then pull into Breath Pocket #2 right before hood slam.",
+      "motion_vector": "push_in",
+      "transition_in": "angled_counter_zoom",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "KAP DIBUKA. GAK MALU lagi.",
+      "audio_intent": {
+        "strategy": "Confident groove pulling cleanly into 1.0s LPF breath pocket at 25.40s."
+      }
+    },
+    {
+      "id": "s7a_hood_shut_mpv_reveal",
+      "t_start": 26.44,
+      "t_end": 29.44,
+      "shot_type": "visual_proof",
+      "visual_subject": "Glossy black MPV side mirror and clean front door glide (73.mp4 29.20-32.20s) with SAM 2.1 Depth Sandwich behind mirror.",
+      "narrative_purpose": "Complete the narrative arc from open dirty hood to closed gleaming vehicle ready to drive.",
+      "motion_vector": "pan_right",
+      "transition_in": "optical_flow_slam_cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "SIAP jalan. RUANG MESIN BERSIH / MY BUN CARWASH",
+      "audio_intent": {
+        "strategy": "Real car hood close THUD at 26.40s launches triumphant music re-entry."
+      }
+    },
+    {
+      "id": "s7b_mpv_rear_gloss",
+      "t_start": 29.44,
+      "t_end": 31.4,
+      "shot_type": "visual_proof",
+      "visual_subject": "Clean rear black MPV fender and alloy wheel glide (73.mp4 36.80-38.76s).",
+      "narrative_purpose": "Hold finished exterior gleam while music dissolves into Great Hall reverb tail.",
+      "motion_vector": "pan_right",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Music cuts cleanly at 31.05s into Great Hall reverb tail."
+      }
+    },
+    {
+      "id": "s8_official_endcard",
+      "t_start": 31.4,
+      "t_end": 34.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Official My Bun Carwash Balaraja end card with WhatsApp booking info (official_endcard_v2.mp4).",
+      "narrative_purpose": "Clean brand close while reverb tail fades naturally.",
+      "motion_vector": "static_reset",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Great Hall tail decaying cleanly into room tone."
+      }
+    }
+  ],
+  "sound_cues": [
+    {
+      "id": "cue_vinyl_stop",
+      "t_s": 2.43,
+      "type": "foley",
+      "asset": "sfx_record_stop.wav",
+      "visual_cause": "Sudden comedic micro-zoom freeze on dusty engine bay in 70.mp4."
+    },
+    {
+      "id": "cue_drop_cutout_hero",
+      "t_s": 3.8,
+      "intensity": "hero",
+      "type": "transition_impact",
+      "visual_cause": "Detailer arm and yellow air hose cutout sliding into frame on drum drop.",
+      "layers": [
+        {"asset": "cc0_pop_fs_824189_pop_in_sfx.ogg", "spectrum_role": "mid_body"},
+        {"asset": "cc0_transition_fs_702773_swipe_wav.ogg", "spectrum_role": "high_air"}
+      ]
+    },
+    {
+      "id": "cue_airgun_burst_1",
+      "t_s": 4.18,
+      "type": "foley",
+      "asset": "sfx_airgun.wav",
+      "visual_cause": "Yellow air-gun nozzle blowing dry dust out of engine bay in 73.mp4."
+    },
+    {
+      "id": "cue_brush_scrub",
+      "t_s": 11.95,
+      "type": "foley",
+      "asset": "sfx_brush_scrub.wav",
+      "visual_cause": "Soft detailing brush agitating foam across valve cover in 68.mp4."
+    },
+    {
+      "id": "cue_microfiber_wipe",
+      "t_s": 16.95,
+      "type": "foley",
+      "asset": "sfx_microfiber.wav",
+      "visual_cause": "Clean dry finishing inspection across fusebox and hoses in 72.mp4."
+    },
+    {
+      "id": "cue_hood_slam",
+      "t_s": 26.4,
+      "type": "foley",
+      "asset": "sfx_hood_close.wav",
+      "visual_cause": "Transition slam from open clean engine block to closed black MPV hood in 73.mp4."
+    }
+  ]
+}

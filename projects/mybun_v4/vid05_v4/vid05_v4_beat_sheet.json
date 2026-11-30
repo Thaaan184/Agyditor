@@ -1,0 +1,247 @@
+{
+  "title": "My Bun Carwash: Video 05 V4 Precision Polishing Pro Craft",
+  "profile": "creator-editorial",
+  "target_platform": "universal_vertical",
+  "sound_palette": "organic-cinema",
+  "audio_audit_profile": "mograph_sfx",
+  "bpm": 112.5,
+  "duration_s": 25.0,
+  "silence_pockets": [
+    {
+      "t0": 2.7,
+      "t1": 3.18,
+      "purpose": "Pre-drop lighter ignition breath pocket before the 3.20s bass drop."
+    },
+    {
+      "t0": 15.2,
+      "t1": 16.0,
+      "purpose": "Mid-edit LPF breath dip before the Bar 6 BEBAS hologram Ghost Echo reveal."
+    }
+  ],
+  "beats": [
+    {
+      "id": "s1_crew_hook_sulap",
+      "t_start": 0.0,
+      "t_end": 3.2,
+      "shot_type": "a_roll",
+      "visual_subject": "Detailer crew lighting a sparkler with a lighter while speaking 'Kita sulap sedikit ya guys' (90.mp4 0.90-4.12s) with RVM Depth Sandwich behind shoulders.",
+      "narrative_purpose": "Break detailing montage monotony in Frame 1 with real human personality and physical lighter spark suspense.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "SULAP sedikit. Kita sulap sedikit ya guys...",
+      "audio_intent": {
+        "strategy": "Broadcast-restored crew vocal over muffled tension bed, real lighter flint clicks, and 0.48s pre-drop breath pocket."
+      }
+    },
+    {
+      "id": "s2_backlit_mini_rotary",
+      "t_start": 3.2,
+      "t_end": 7.47,
+      "shot_type": "visual_proof",
+      "visual_subject": "Backlit silhouette of detailer pressing a yellow mini rotary polisher against mirror-gloss dark SUV fender (76.mp4 3.80-8.07s) with SAM 2.1 Depth Sandwich.",
+      "narrative_purpose": "Deliver immediate visual authority and introduce the core USP: improper pressure on thin clearcoat causes holograms.",
+      "motion_vector": "push_in",
+      "transition_in": "optical_flow_whip_zoom",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "BUKAN asal kilap. Salah tekan di pernis tipis, hologram langsung muncul.",
+      "audio_intent": {
+        "strategy": "Full sub-bass drop synced to 3.20s spark whip plus high-air rotary whir texture."
+      }
+    },
+    {
+      "id": "s3a_trim_edge_prep",
+      "t_start": 7.47,
+      "t_end": 9.07,
+      "shot_type": "b_roll",
+      "visual_subject": "Close-up trim masking tape protecting black rubber edges before compound polishing (27.mp4 1.20-2.80s).",
+      "broll_justification": "Visually proves why pro detailing protects black plastic trims instead of staining them white with compound.",
+      "narrative_purpose": "Demonstrate trim isolation craft with upper-left spatial typography shift.",
+      "motion_vector": "pan_left",
+      "transition_in": "optical_flow_whip_slide",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "ISOLASI trim hitam. Tepi karet dilakban dulu, bebas noda kompon.",
+      "audio_intent": {
+        "strategy": "Real masking tape rip J-cut 70ms early into stepped music groove."
+      }
+    },
+    {
+      "id": "s3b_trim_edge_pass",
+      "t_start": 9.07,
+      "t_end": 10.67,
+      "shot_type": "b_roll",
+      "visual_subject": "Controlled polishing pass gliding cleanly along masked panel edge (28.mp4 3.20-4.80s).",
+      "broll_justification": "Completes the trim isolation proof with steady hand control next to the masked seam.",
+      "narrative_purpose": "Hold natural visual flow via invisible hard cut and static reset before mini-pad closeup.",
+      "motion_vector": "static_reset",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Clean groove sustain allowing eyes to track edge alignment."
+      }
+    },
+    {
+      "id": "s4a_mini_pad_curves",
+      "t_start": 10.67,
+      "t_end": 13.4,
+      "shot_type": "visual_proof",
+      "visual_subject": "Yellow mini rotary polisher navigating tight lower bumper curve (39.mp4 16.00-18.73s) with SAM 2.1 Depth Sandwich occluding PAD MINI text.",
+      "narrative_purpose": "Prove specialized mini-pad tooling for narrow contours where bulky pads burn edges.",
+      "motion_vector": "pan_right",
+      "transition_in": "optical_flow_whip_slide",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "PAD MINI sudut sempit. Lengkungan fender dan sela sempit dikerjakan pelan dan presisi.",
+      "audio_intent": {
+        "strategy": "Driving groove plus subtle high-air mini rotary texture."
+      }
+    },
+    {
+      "id": "s4b_fender_arch",
+      "t_start": 13.4,
+      "t_end": 14.4,
+      "shot_type": "b_roll",
+      "visual_subject": "Close-up steady hand controlling polisher along curved wheel arch fender (64.mp4 10.20-11.20s).",
+      "broll_justification": "Reinforces contour safety on high-curvature wheel arch ridges.",
+      "narrative_purpose": "Brief 1.0s kinetic cut building momentum toward finishing stage.",
+      "motion_vector": "pan_right",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Clean hard cut maintaining rhythmic propulsion."
+      }
+    },
+    {
+      "id": "s5a_soft_pad_setup",
+      "t_start": 14.4,
+      "t_end": 16.0,
+      "shot_type": "b_roll",
+      "visual_subject": "Orion rotary transition with pre-graded cutout slide-in into soft finishing pass (43.mp4 15.50-17.10s).",
+      "broll_justification": "Introduces the soft finishing pad stage that removes compound haze before final inspection.",
+      "narrative_purpose": "Set up Ghost Echo phrase A while audio dips into LPF breath pocket.",
+      "motion_vector": "push_in",
+      "transition_in": "cutout_slide_in",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "PAD lembut. Tahap akhir meratakan refleksi cat.",
+      "audio_intent": {
+        "strategy": "LPF breath dip 15.20-16.00s priming Bar 6 Ghost Echo reveal."
+      }
+    },
+    {
+      "id": "s5b_hologram_free",
+      "t_start": 16.0,
+      "t_end": 18.13,
+      "shot_type": "visual_proof",
+      "visual_subject": "Soft finishing pad gliding cleanly over gloss white panel (52.mp4 11.50-13.63s).",
+      "narrative_purpose": "Resolve Ghost Echo into BEBAS hologram right on Bar 6 musical re-entry.",
+      "motion_vector": "push_in",
+      "transition_in": "curved_mask_reveal",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "BEBAS hologram. Bening rata tanpa kabut poles.",
+      "audio_intent": {
+        "strategy": "Full beat re-entry at 16.00s paired with crisp high-air whoosh J-cut."
+      }
+    },
+    {
+      "id": "s6a_closeup_reflection",
+      "t_start": 18.13,
+      "t_end": 20.27,
+      "shot_type": "visual_proof",
+      "visual_subject": "Close-up inspection of clear mirror reflection across finished paint panel (41.mp4 26.50-28.63s).",
+      "narrative_purpose": "Deliver crisp optical close-up proof under shop lighting.",
+      "motion_vector": "push_in",
+      "transition_in": "angled_counter_zoom",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "DICEK DARI DEKAT. REFLEKSI tajam.",
+      "audio_intent": {
+        "strategy": "Subtle optical click at 18.12s over climax groove."
+      }
+    },
+    {
+      "id": "s6b_final_gloss_sweep",
+      "t_start": 20.27,
+      "t_end": 22.4,
+      "shot_type": "visual_proof",
+      "visual_subject": "Final sweeping reflection reveal across completed glossy body (42.mp4 32.20-34.33s).",
+      "narrative_purpose": "Lock My Bun Carwash Balaraja authority before Great Hall exit into End Card.",
+      "motion_vector": "push_in",
+      "transition_in": "cut",
+      "typography_mode": "narrative_cluster",
+      "on_screen_copy": "MY BUN CARWASH / BALARAJA",
+      "audio_intent": {
+        "strategy": "Music stops smoothly at 22.25s into Great Hall reverb tail decay."
+      }
+    },
+    {
+      "id": "s7_official_endcard",
+      "t_start": 22.4,
+      "t_end": 25.0,
+      "shot_type": "visual_proof",
+      "visual_subject": "Official My Bun Carwash Balaraja end card with WhatsApp booking info (official_endcard_v2.mp4).",
+      "narrative_purpose": "Clean contact close without competing text overlays while reverb tail decays naturally.",
+      "motion_vector": "static_reset",
+      "transition_in": "cut",
+      "typography_mode": "none",
+      "on_screen_copy": "",
+      "audio_intent": {
+        "strategy": "Great Hall reverb tail decaying into room tone and clean fade-out."
+      }
+    }
+  ],
+  "sound_cues": [
+    {
+      "id": "cue_lighter_click",
+      "t_s": 1.96,
+      "type": "foley",
+      "asset": "sfx_lighter.wav",
+      "visual_cause": "Crew thumb strikes lighter wheel in 90.mp4."
+    },
+    {
+      "id": "cue_lighter_ignite",
+      "t_s": 2.56,
+      "type": "foley",
+      "asset": "sfx_lighter.wav",
+      "visual_cause": "Lighter flint ignites golden flame in crew hands in 90.mp4."
+    },
+    {
+      "id": "cue_spark_drop_hero",
+      "t_s": 3.2,
+      "intensity": "hero",
+      "type": "transition_impact",
+      "visual_cause": "6-frame optical-flow whip-zoom from lighter spark into backlit 76.mp4.",
+      "layers": [
+        {"asset": "fs-177242-cinematic-impact.ogg", "spectrum_role": "sub_low"},
+        {"asset": "cc0_transition_fs_786514_swoosh_v2.ogg", "spectrum_role": "high_air"}
+      ]
+    },
+    {
+      "id": "cue_tape_rip",
+      "t_s": 7.4,
+      "type": "foley",
+      "asset": "sfx_tape.wav",
+      "visual_cause": "Trim masking tape edge enters frame in 27.mp4."
+    },
+    {
+      "id": "cue_minipad_swipe",
+      "t_s": 10.59,
+      "type": "transition_swipe",
+      "asset": "cc0_transition_fs_702773_swipe_wav.ogg",
+      "visual_cause": "Optical-flow whip-slide entering mini rotary pad close-up 39.mp4."
+    },
+    {
+      "id": "cue_ghost_whoosh",
+      "t_s": 15.9,
+      "type": "transition_whoosh",
+      "asset": "cc0_transition_fs_683096_woosh.ogg",
+      "visual_cause": "Curved mask reveal and Ghost Echo swap into BEBAS hologram."
+    },
+    {
+      "id": "cue_proof_click",
+      "t_s": 18.12,
+      "type": "foley",
+      "asset": "click.ogg",
+      "visual_cause": "Angled counter-zoom locking onto close-up reflection proof 41.mp4."
+    }
+  ]
+}

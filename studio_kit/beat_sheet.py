@@ -90,6 +90,28 @@ VALID_CONTRAST_RULES = {
     "emotional_realism_contrast",
 }
 
+VALID_MOTION_INTENSITY = {
+    "balanced_5_pattern",
+    "hero_hook_only",
+    "minimal_no_roto",
+}
+
+VALID_PLACEMENT_PATTERNS = {
+    "depth_sandwich",
+    "negative_space_anchor",
+    "face_clearing_split",
+    "object_beat_callout",
+    "breather_minimal",
+}
+
+VALID_NARRATIVE_SOURCES = {
+    "video_context",
+    "scene_geometry",
+    "song_beat_sfx",
+    "vocal_emphasis",
+    "eye_trace_handoff",
+}
+
 BANNED_BUZZWORDS = (
     "revolutionary",
     "seamless",
@@ -256,6 +278,73 @@ def validate_beat_sheet(
     if target_plat and target_plat not in VALID_PLATFORMS:
         errors.append(f"Invalid target_platform '{target_plat}'. Must be one of {sorted(VALID_PLATFORMS)}.")
 
+    # Motion creativity, rotoscope restraint & B-roll discipline (Studio v10)
+    motion_intensity = sheet.get("motion_intensity")
+    if motion_intensity is not None and motion_intensity not in VALID_MOTION_INTENSITY:
+        errors.append(f"Invalid motion_intensity '{motion_intensity}'. Must be one of {sorted(VALID_MOTION_INTENSITY)}.")
+
+    depth_sandwich_count = 0
+    unmotivated_roto_count = 0
+    placement_used: list[str] = []
+    placement_streak = 0
+    prev_placement = ""
+    broll_beat_count = 0
+    broll_streak = 0
+
+    for idx, beat in enumerate(beats):
+        bid = str(beat.get("id", f"beat_{idx}"))
+        stype = beat.get("shot_type")
+        dur = durations[idx]
+        pattern = str(beat.get("placement_pattern", "")).strip()
+        nsrc = str(beat.get("narrative_source", "")).strip()
+
+        if pattern:
+            if pattern not in VALID_PLACEMENT_PATTERNS:
+                warnings.append(f"Unknown placement_pattern '{pattern}' on '{bid}'; use one of {sorted(VALID_PLACEMENT_PATTERNS)}.")
+            else:
+                placement_used.append(pattern)
+                placement_streak = placement_streak + 1 if pattern == prev_placement else 1
+                prev_placement = pattern
+                if placement_streak == 3:
+                    warnings.append(
+                        f"Placement monotony around '{bid}': 3+ consecutive beats repeat '{pattern}'; rotate patterns or use Opsi 2."
+                    )
+        else:
+            placement_streak = 0
+            prev_placement = ""
+
+        if nsrc and nsrc not in VALID_NARRATIVE_SOURCES:
+            warnings.append(f"Unknown narrative_source '{nsrc}' on '{bid}'; expected one of {sorted(VALID_NARRATIVE_SOURCES)}.")
+
+        uses_roto = (pattern == "depth_sandwich") or bool(beat.get("uses_rotoscope")) or (stype == "freeze_roto")
+        if pattern == "depth_sandwich":
+            depth_sandwich_count += 1
+        if uses_roto:
+            if nsrc not in VALID_NARRATIVE_SOURCES:
+                unmotivated_roto_count += 1
+                warnings.append(
+                    f"Unmotivated rotoscope/cutout on '{bid}': declare narrative_source (video_context, scene_geometry, or song_beat_sfx) or switch to Opsi 2 clean negative-space text."
+                )
+            if motion_intensity == "minimal_no_roto":
+                warnings.append(
+                    f"Motion intensity conflict on '{bid}': brief selected minimal_no_roto; remove rotoscope or switch to Opsi 2."
+                )
+
+        if stype == "b_roll":
+            broll_beat_count += 1
+            broll_streak += 1
+            if dur < 1.5 and not bool(beat.get("intentional_montage")):
+                warnings.append(f"B-roll hold <1.5s on '{bid}' ({dur:.2f}s): risk of visual strobe.")
+            if broll_streak == 4:
+                warnings.append(
+                    f"B-roll streak warning around '{bid}': 4+ consecutive b_roll beats without returning to A-roll anchor."
+                )
+        else:
+            broll_streak = 0
+
+    if sheet.get("broll_confirmation_required") and broll_beat_count > 0 and not sheet.get("broll_plan_approved"):
+        errors.append("B-roll confirmation gate: broll_plan_approved must be true before rendering B-roll.")
+
     # Context-aware Narrative Typography Balance check (RhVB8WPLJAI / BWRdNeNkph4):
     # - Never forces hype highlights on quiet cinematic-essay beats.
     # - Warns if 3+ consecutive text-heavy beats in explanatory/short profiles have zero emphasis/visual mode.
@@ -289,6 +378,11 @@ def validate_beat_sheet(
             plain_text_streak = 0
 
     total_dur = max((float(b.get("t_end", 0)) for b in beats), default=0.0)
+    max_depth_allowed = 1 if motion_intensity == "hero_hook_only" else max(2, int(round(2.0 * max(total_dur, 1.0) / 30.0)))
+    if depth_sandwich_count > max_depth_allowed:
+        warnings.append(
+            f"Depth-sandwich overuse: {depth_sandwich_count} beats exceed limit {max_depth_allowed}; rotate to negative_space_anchor, face_clearing_split, or breather_minimal (Opsi 2)."
+        )
     shot_cv = float(np.std(durations) / max(np.mean(durations), 1e-6)) if len(durations) >= 3 else 0.0
     if len(durations) >= 3 and shot_cv < 0.20:
         msg = f"Rhythm check failed: shot length CV is {shot_cv:.2f} (< 0.20 implies uniform PPT cadence)."
@@ -346,6 +440,10 @@ def validate_beat_sheet(
             "silence_pockets_count": len(valid_pockets),
             "hero_cues_count": sum(1 for c in cues if c.get("intensity") == "hero"),
             "causal_sfx_count": sum(1 for c in cues if str(c.get("visual_cause", "")).strip()),
+            "depth_sandwich_count": depth_sandwich_count,
+            "placement_variety": len(set(placement_used)),
+            "unmotivated_roto_count": unmotivated_roto_count,
+            "broll_beat_count": broll_beat_count,
         },
     }
 
