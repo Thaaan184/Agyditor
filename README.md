@@ -1,58 +1,52 @@
 # AGY Video Studio
 
-Alur kerja produksi video lokal ini memadukan timeline WeftCut (`v0.8.1`), komposisi HyperFrames (`0.9.84`), GSAP (`3.15.1`), Three.js (`0.186.1`), FFmpeg, dan mixer audio 5-stem. Semua konfigurasi di repositori ini disetel untuk PC Windows penulis (`AMD Ryzen 5 5500`, `16 GB RAM`, `NVIDIA GTX 1650 4 GB VRAM`, drive `D:`). Jika dijalankan pada mesin lain, sesuaikan jalur folder, batas VRAM atau FPS render, serta direktori audio Anda sendiri.
+Alur kerja produksi video lokal ini menyatukan penyuntingan naratif, audio 5-stem, grading warna, tipografi spasial, motion graphics, dan rotoscoping GPU. Mesinnya memadukan WeftCut (`v0.8.1`), HyperFrames (`0.9.84`), GSAP (`3.15.1`), Three.js (`0.186.1`), serta FFmpeg. Konfigurasinya disetel untuk PC Windows penulis (`AMD Ryzen 5 5500`, `16 GB RAM`, `NVIDIA GTX 1650 4 GB VRAM`, drive `D:`). Saat dipakai di komputer lain, sesuaikan jalur folder, batas VRAM atau FPS render, dan direktori aset audio masing-masing.
 
 ![Master render 16:9](studio_kit/renders/narrative_cinema_16x9_sheet.jpg)
 *Cuplikan master 16:9 (`1920x1080`, `30 fps`, `22,8 detik`): `-16,3 LUFS`, Peak `-5,7 dBFS`, `mud 44,39%`, pita vokal `39,96%`, `detail+air 10,36%`, dan `Shot CV 0,577`.*
 
-Bagian utama: [Kenapa 3 Tingkat](#kenapa-dibagi-tiga-tingkat) · [Bukti Visual](#bukti-rotoscope-gerak-dan-safe-zone) · [Isi Repo](#isi-repositori) · [Instalasi](#instalasi) · [Batasan & Lisensi](#batasan-dan-lisensi).
+Bagian utama: [Ruang Lingkup](#ruang-lingkup-studio) · [Bukti Hasil](#bukti-hasil-lintas-disiplin) · [Isi Repo](#isi-repositori) · [Instalasi](#instalasi) · [Batasan & Lisensi](#batasan-dan-lisensi).
 
 ---
 
-## Kenapa dibagi tiga tingkat
+## Ruang lingkup studio
 
-Video generatif cepat menghabiskan kredit akun dan potongannya kerap meleset. Optical flow, rotoscoping, dan animasi tipografi bisa berjalan stabil pada GPU `4 GB`. Router `veo_bridge.py` menahan gerak mekanis serta pemisahan subjek di mesin lokal agar kuota tetap aman, sementara jembatan Google Flow Veo 3.1 via Chrome `--autoConnect` hanya dipanggil ketika adegan membutuhkan morph 3D atau relighting penuh. Kuota akun lebih hemat.
+Pada tahap editorial, setiap proyek selalu diawali tanya jawab brief kreatif singkat supaya arah potongan sesuai audiens serta platform target. Router konteks memilih gaya yang cocok dari tujuh profil bawaan. Validator beat sheet lalu mengecek variasi durasi shot, menahan transisi berlebih, dan menyisipkan jeda napas. Ritme tontonan tetap hidup.
 
-| Tingkat | Efek | Mesin Eksekusi | Biaya Flow |
-| :--- | :--- | :--- | :--- |
-| Tier 1 | `the_whip`, `the_crash`, `the_roll` | `slide_ramp_engine.py` (FFmpeg + optical flow) | Lokal (`0`) |
-| Tier 2 | `the_set` (tanpa relighting berat) | `rotoscope_engine.py` (`RVM` atau `SAM 2.1 Tiny`) | Lokal (`0`) |
-| Tier 3 | `the_arc`, `the_seamless`, relighting penuh | `veo_bridge.py` + Chrome `--autoConnect` | Pakai kredit Flow |
+Urusan sound design dikerjakan pada lima jalur terpisah: vokal, room-tone ruangan, foley, transisi, dan musik latar. Mixer memangkas frekuensi musik di bawah dialog secara otomatis, melepas ekor reverb Great Hall ketika musik berhenti, dan menjaga jeda hening yang disengaja. Keluaran suaranya kemudian diaudit secara otomatis agar loudness dan spektralnya pas untuk target penayangan.
+
+Di sisi visual, pelat footage melewati clean-plate LUT terlebih dahulu sebelum teks ditumpuk supaya kontras tetap tajam. Seluruh tipografi memakai font lokal dari dalam repositori dan berpindah posisi secara spasial mengikuti alur cerita. Playwright memeriksa koordinat overlay langsung di DOM terhadap batas aman vertikal (`9:16`) maupun layar lebar (`16:9`).
+
+Untuk gerak dan transisi, WeftCut bekerja bersama HyperFrames, GSAP, Three.js, optical-flow speed ramp, serta rotoscoping GPU lokal (`RVM` dan `SAM 2.1 Tiny` pada GPU `4 GB`). Router transisi menahan efek yang sanggup dihitung lokal agar hemat kredit, sedangkan jembatan opsional ke Google Flow Veo 3.1 lewat Chrome `--autoConnect` hanya dipakai saat sebuah potongan butuh morph 3D atau relighting penuh. Kuota akun tetap aman.
 
 ```mermaid
 flowchart LR
-    A["Creative Brief (Tanya Jawab Awal)"] --> B["Context Router & antislop-pixel"]
-    B --> C["Beat Sheet Gate (Zero-Waste Check)"]
-    C --> D["3-Tier Motion & Transition Router"]
-    D --> D1["Tier 1-2: FFmpeg / GSAP / RVM / SAM2 (Lokal)"]
-    D --> D2["Tier 3: Google Flow Veo 3.1 (Chrome Debug)"]
-    D1 --> E["Clean-Plate Grade & 5-Stem Audio"]
-    D2 --> E
-    E --> F["Dual QA (Acoustic Audit + Safe-Zone + Visual)"]
+    A["Brief Kreatif"] --> B["Konteks & Beat Sheet"]
+    B --> C["Audio 5-Stem"]
+    B --> D["Warna, Tipografi & Motion"]
+    C --> E["Audit Audio & Safe-Zone"]
+    D --> E
+    E --> F["Render Final"]
 ```
 
 ---
 
-## Bukti rotoscope, gerak, dan safe-zone
+## Bukti hasil lintas disiplin
 
-Uji rotoscope pada klip `veo_talk_en.mp4` berjalan di GPU `NVIDIA GTX 1650 (4 GB VRAM)` lewat venv CUDA terisolasi `tools/roto_venv`. Model `RVM MobileNetV3` (`FP16`, rasio `0.35`, `48 frame`) mencatat puncak VRAM `148,3 MiB` dalam `6,01 detik` (`7,98 FPS`). Untuk objek bebas, `SAM 2.1 Tiny` (`FP16`, CPU offload, Guided Filter, `24 frame`) memakai puncak `758,7 MiB` dalam `53,39 detik` (`0,45 FPS`). Tiap proses mengekspor `matte.mp4`, klip alfa lurus `foreground_alpha.mov`, serta lembar inspeksi `roto_qa_sheet.jpg`.
+Setiap cabang produksi diuji langsung lewat lembar kontak, audit spektral audio, dan inspeksi koordinat DOM sebelum hasil akhir diserahkan. Berikut contoh keluaran dari modul warna, tipografi, transisi gerak, serta rotoscope GPU.
 
-| RVM MobileNetV3 (Subjek Manusia) | SAM 2.1 Tiny + Guided Filter (Objek Bebas) |
+| Clean-Plate LUT & Color Grade (`color_grade.py`) | Tipografi Spasial & Safe-Zone 9:16 (`safe_zones.py`) |
 | :---: | :---: |
-| ![Bukti RVM Matting GPU](studio_kit/renders/roto_rvm_proof_sheet.jpg) | ![Bukti SAM 2.1 Tiny GPU](studio_kit/renders/roto_sam2_proof_sheet.jpg) |
-
-Pelat footage selalu melewati clean-plate LUT sebelum teks ditumpuk agar keterbacaan tetap terjaga. Playwright lalu mengecek posisi overlay terhadap `universal_vertical` (`9:16`) dan `youtube_16x9`.
-
-| Slide Ramp & Barrel Roll (`slide_ramp_engine.py`) | Tipografi Safe-Zone Vertikal (`safe_zones.py`) |
-| :---: | :---: |
-| ![Bukti Slide Ramp dan Barrel Roll](studio_kit/renders/slide_ramp_proof_sheet.jpg) | ![Bukti Safe-Zone 9:16](studio_kit/renders/safe_zone_typo_proof_9x16.jpg) |
+| ![Bukti Color Grade LUT](studio_kit/renders/color_grade_proof_sheet.jpg) | ![Bukti Safe-Zone 9:16](studio_kit/renders/safe_zone_typo_proof_9x16.jpg) |
+| **Motion & Optical-Flow (`slide_ramp_engine.py`)** | **Rotoscoping GPU Lokal (`rotoscope_engine.py`)** |
+| ![Bukti Slide Ramp dan Barrel Roll](studio_kit/renders/slide_ramp_proof_sheet.jpg) | ![Bukti RVM Matting GPU](studio_kit/renders/roto_rvm_proof_sheet.jpg) |
 
 <details>
-<summary>Arsip bukti v4 dan v5: clean-plate LUT, gaya editorial, serta longform 16:9.</summary>
+<summary>Lihat lembar bukti lainnya: gaya editorial v4, longform 16:9, serta segmentasi objek SAM 2.1.</summary>
 
-| Clean-Plate LUT (`color_grade.py`) | Gaya Editorial v4 | Longform 16:9 |
+| Gaya Editorial v4 | Tipografi Longform 16:9 | Segmentasi Objek `SAM 2.1 Tiny` |
 | :---: | :---: | :---: |
-| ![Bukti Color Grade LUT](studio_kit/renders/color_grade_proof_sheet.jpg) | ![Bukti Gaya Editorial v4](studio_kit/renders/editorial_styles_proof_sheet.jpg) | ![Bukti Longform 16:9](studio_kit/renders/narrative_typo_longform_proof_16x9.jpg) |
+| ![Bukti Gaya Editorial v4](studio_kit/renders/editorial_styles_proof_sheet.jpg) | ![Bukti Longform 16:9](studio_kit/renders/narrative_typo_longform_proof_16x9.jpg) | ![Bukti SAM 2.1 Tiny GPU](studio_kit/renders/roto_sam2_proof_sheet.jpg) |
 
 </details>
 
@@ -60,11 +54,11 @@ Pelat footage selalu melewati clean-plate LUT sebelum teks ditumpuk agar keterba
 
 ## Isi repositori
 
-Semua skrip, profil desain, motif WeftCut, dan unit pengujian ada pada struktur berikut. Ini peta modulnya.
+Semua aturan produksi, skrip studio, motif WeftCut, dan pengujian tersusun pada direktori berikut. Ini peta ringkasnya.
 
 | Jalur | Fungsi di Dalam Studio |
 | :--- | :--- |
-| [GEMINI.md](GEMINI.md) & [DESIGN.md](DESIGN.md) | Aturan anti-slop, batas hardware drive `D:`, serta 7 profil gaya editorial |
+| [GEMINI.md](GEMINI.md) & [DESIGN.md](DESIGN.md) | Doktrin anti-slop, target hardware PC lokal, serta 7 profil gaya editorial |
 | `studio_kit/` | Modul editorial (`context_router.py`, `beat_sheet.py`), audio 5-stem (`sound_engine.py`, `acoustic_audit.py`, `build_sound_index.py`), dan visual/GPU (`color_grade.py`, `safe_zones.py`, `slide_ramp_engine.py`, `rotoscope_engine.py`, `veo_bridge.py`, `occlusion_cutout.py`, `narrative_composer.py`, `motion_primitives.js`, `keyframe_rig.js`, `optical_stage.js`) |
 | `studio_kit/motifs/` | Enam starter motif WeftCut (`apple-follower-reveal`, `cylinder-3d-orbit`, `ghost-echo-kinetic`, `kinetic-3d-spatial`, `rolling-cylinder-slot`, `signature-glow-trim`) |
 | `.agents/skills/` | Paket skill `directing-agy-video`, `managing-video-brand`, `hyperframes*`, `threejs-*`, lima modul `gsap-*`, `choreograph`, `improve-animations`, `animation-vocabulary`, dan `driving-weftcut` |
@@ -90,7 +84,7 @@ Semua skrip, profil desain, motif WeftCut, dan unit pengujian ada pada struktur 
 
 ## Instalasi
 
-Alur kerja ini berjalan di Windows 10 atau 11 pada drive `D:` dengan ruang kosong minimal `15 GB`. Siapkan `Python 3.11+`, `Node.js 18+`, `Git`, Google Chrome, serta GPU NVIDIA minimal `4 GB VRAM` untuk akselerasi rotoscope. Prosesnya ringkas.
+Alur kerja ini berjalan di Windows 10 atau 11 pada drive `D:` dengan ruang kosong minimal `15 GB`. Siapkan `Python 3.11+`, `Node.js 18+`, `Git`, Google Chrome, serta GPU NVIDIA minimal `4 GB VRAM` bila memakai akselerasi rotoscope. Proses pasangnya cukup singkat.
 
 Clone repositori, lalu pasang paket JavaScript lokal (`GSAP`, `HyperFrames`, `Three.js`).
 
@@ -119,7 +113,7 @@ tools\roto_venv\Scripts\pip.exe install torch torchvision --index-url https://do
 tools\roto_venv\Scripts\pip.exe install transformers av opencv-python pillow numpy
 ```
 
-Untuk jembatan opsional ke Google Flow Veo 3.1, buka Chrome memakai profil pribadi Anda dengan `--remote-debugging-port=9222` dan aktifkan `--autoConnect` pada `chrome-devtools-mcp`. Pastikan seluruh `23` kasus uji lulus.
+Untuk jembatan opsional ke Google Flow Veo 3.1, buka Chrome memakai profil pribadi dengan `--remote-debugging-port=9222` dan aktifkan `--autoConnect` pada `chrome-devtools-mcp`. Terakhir, pastikan seluruh `23` kasus uji lulus.
 
 ```powershell
 python -m pytest tests\test_option_a_stack.py -v
@@ -142,7 +136,7 @@ python studio_kit\veo_bridge.py prepare --clip-a clip_a.mp4 --clip-b clip_b.mp4 
 
 ## Batasan dan lisensi
 
-Repositori ini disetel untuk PC lokal penulis (`AMD Ryzen 5 5500`, `16 GB RAM`, `NVIDIA GTX 1650 4 GB VRAM`, Windows drive `D:`). Jika memakainya di komputer lain, sesuaikan jalur folder, batas VRAM atau FPS render, serta arahkan `studio_kit/build_sound_index.py` ke direktori audio Anda sendiri.
+Repositori ini disetel untuk PC lokal penulis (`AMD Ryzen 5 5500`, `16 GB RAM`, `NVIDIA GTX 1650 4 GB VRAM`, Windows drive `D:`). Jika memakainya di komputer lain, sesuaikan jalur direktori, target resolusi atau FPS, serta arahkan `studio_kit/build_sound_index.py` ke folder audio Anda sendiri.
 
 Integrasi Google Flow Veo 3.1 di `veo_bridge.py` hanya opsi tambahan. Fitur tersebut menumpang sesi Chrome yang Anda buka serta login secara manual. Repositori ini tidak menyimpan kata sandi atau skrip bypass CAPTCHA; pemakaian kredit dan aturan layanan Google berada di tanggung jawab pengguna.
 
