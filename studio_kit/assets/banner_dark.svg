@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AGY Video Studio Dark Banner">
+  <defs>
+    <pattern id="darkGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1B3B2B" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+    <linearGradient id="darkGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B3B2B" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#111316" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.14"/>
+    </linearGradient>
+    <clipPath id="cardClipDark">
+      <rect x="0" y="0" width="1200" height="320" rx="20" ry="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClipDark)">
+    <rect width="1200" height="320" fill="#111316"/>
+    <rect width="1200" height="320" fill="url(#darkGrid)"/>
+    <rect width="1200" height="320" fill="url(#darkGlow)"/>
+
+    <!-- Outer Hairline Border -->
+    <rect x="1" y="1" width="1198" height="318" rx="19" ry="19" fill="none" stroke="#27272A" stroke-width="2"/>
+
+    <!-- Camera Viewfinder Corner Ticks -->
+    <path d="M 28 52 L 28 28 L 52 28" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="square"/>
+    <path d="M 1148 28 L 1172 28 L 1172 52" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="square"/>
+    <path d="M 28 268 L 28 292 L 52 292" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="square"/>
+    <path d="M 1148 292 L 1172 292 L 1172 268" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="square"/>
+
+    <!-- Top Right REC Telemetry Chip -->
+    <circle cx="1018" cy="48" r="5" fill="#22C55E"/>
+    <text x="1032" y="53" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.2">1080P · 30 FPS</text>
+
+    <!-- Studio Pill Badge -->
+    <rect x="64" y="48" width="270" height="30" rx="6" fill="#1B3B2B" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="80" y="68" fill="#F8FAFC" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.3">OPTION A · LOCAL STUDIO v8</text>
+
+    <!-- Title & Tagline -->
+    <text x="64" y="148" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6">AGY Video Studio</text>
+    <text x="64" y="190" fill="#D4D4D8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="400">Local-First Cinema, Motion Graphics &amp; GPU Rotoscope Pipeline</text>
+
+    <!-- Bottom Spec Strip -->
+    <rect x="64" y="226" width="664" height="44" rx="8" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+    <text x="84" y="253" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="500">
+      WeftCut · HyperFrames · GSAP 3.15 · RVM/SAM2 GPU · 354 Local SFX
+    </text>
+
+    <!-- Right NLE Waveform & Amber Playhead -->
+    <g transform="translate(808, 108)">
+      <rect x="0" y="0" width="336" height="162" rx="10" fill="#18181B" stroke="#27272A" stroke-width="1.2"/>
+      <text x="16" y="24" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1">5-STEM AUDIO MIX · -16.3 LUFS</text>
+      <line x1="16" y1="36" x2="320" y2="36" stroke="#27272A" stroke-width="1"/>
+
+      <!-- Vector Waveform Bars -->
+      <g fill="#22C55E">
+        <rect x="20" y="92" width="6" height="18" rx="3" opacity="0.55"/>
+        <rect x="32" y="80" width="6" height="42" rx="3" opacity="0.75"/>
+        <rect x="44" y="68" width="6" height="66" rx="3" opacity="0.9"/>
+        <rect x="56" y="84" width="6" height="34" rx="3" opacity="0.7"/>
+        <rect x="68" y="60" width="6" height="82" rx="3"/>
+        <rect x="80" y="74" width="6" height="54" rx="3" opacity="0.85"/>
+        <rect x="92" y="88" width="6" height="26" rx="3" opacity="0.6"/>
+        <rect x="104" y="95" width="6" height="12" rx="3" opacity="0.45"/>
+        <rect x="116" y="76" width="6" height="50" rx="3" opacity="0.85"/>
+        <rect x="128" y="56" width="6" height="90" rx="3"/>
+        <rect x="140" y="66" width="6" height="70" rx="3" opacity="0.92"/>
+        <rect x="152" y="82" width="6" height="38" rx="3" opacity="0.75"/>
+        <rect x="164" y="64" width="6" height="74" rx="3" opacity="0.95"/>
+        <rect x="176" y="78" width="6" height="46" rx="3" opacity="0.8"/>
+        <rect x="188" y="92" width="6" height="18" rx="3" opacity="0.5"/>
+        <rect x="200" y="88" width="6" height="26" rx="3" opacity="0.55"/>
+        <rect x="212" y="62" width="6" height="78" rx="3"/>
+        <rect x="224" y="72" width="6" height="58" rx="3" opacity="0.88"/>
+        <rect x="236" y="86" width="6" height="30" rx="3" opacity="0.65"/>
+        <rect x="248" y="69" width="6" height="64" rx="3" opacity="0.9"/>
+        <rect x="260" y="58" width="6" height="86" rx="3"/>
+        <rect x="272" y="75" width="6" height="52" rx="3" opacity="0.8"/>
+        <rect x="284" y="85" width="6" height="32" rx="3" opacity="0.65"/>
+        <rect x="296" y="92" width="6" height="18" rx="3" opacity="0.5"/>
+        <rect x="308" y="95" width="6" height="12" rx="3" opacity="0.4"/>
+      </g>
+
+      <!-- Amber Active Playhead -->
+      <line x1="167" y1="42" x2="167" y2="152" stroke="#D97706" stroke-width="2.5"/>
+      <polygon points="161,42 173,42 167,51" fill="#D97706"/>
+    </g>
+  </g>
+</svg>
