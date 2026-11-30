@@ -72,6 +72,7 @@ DEFAULT_AUDIT_SELECTORS = [
     "#social-anchor",
     "#narrative-cluster-box",
     "#explainer-content-box",
+    "#brand-watermark",
 ]
 
 

@@ -59,7 +59,7 @@ Semua aturan produksi, skrip studio, motif WeftCut, dan pengujian tersusun pada 
 | Jalur | Fungsi di Dalam Studio |
 | :--- | :--- |
 | [GEMINI.md](GEMINI.md) & [DESIGN.md](DESIGN.md) | Doktrin anti-slop, target hardware PC lokal, serta 7 profil gaya editorial |
-| `studio_kit/` | Modul editorial (`context_router.py`, `beat_sheet.py`), audio 5-stem (`sound_engine.py`, `acoustic_audit.py`, `build_sound_index.py`), dan visual/GPU (`color_grade.py`, `safe_zones.py`, `slide_ramp_engine.py`, `rotoscope_engine.py`, `veo_bridge.py`, `occlusion_cutout.py`, `narrative_composer.py`, `motion_primitives.js`, `keyframe_rig.js`, `optical_stage.js`) |
+| `studio_kit/` | Modul editorial (`context_router.py`, `beat_sheet.py`, `checkpoint_manager.py`, `brand_vars.py`, `stock_fetcher.py`), audio 5-stem (`sound_engine.py`, `acoustic_audit.py`, `build_sound_index.py`), dan visual/GPU (`color_grade.py`, `safe_zones.py`, `slide_ramp_engine.py`, `rotoscope_engine.py`, `veo_bridge.py`, `occlusion_cutout.py`, `narrative_composer.py`, `motion_primitives.js`, `keyframe_rig.js`, `optical_stage.js`) |
 | `studio_kit/motifs/` | Enam starter motif WeftCut (`apple-follower-reveal`, `cylinder-3d-orbit`, `ghost-echo-kinetic`, `kinetic-3d-spatial`, `rolling-cylinder-slot`, `signature-glow-trim`) |
 | `.agents/skills/` | Paket skill `directing-agy-video`, `managing-video-brand`, `hyperframes*`, `threejs-*`, lima modul `gsap-*`, `choreograph`, `improve-animations`, `animation-vocabulary`, dan `driving-weftcut` |
 | `tests/test_option_a_stack.py` | Suite regresi dengan `23` kasus uji |
@@ -77,6 +77,7 @@ Semua aturan produksi, skrip studio, motif WeftCut, dan pengujian tersusun pada 
 | v6 | [SLIDE_RAMP_MANIPULATION_GUIDE.md](references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md) |
 | v7 | [VEO_FLOW_PIPELINE_GUIDE.md](references/veo_flow_bridge_study/VEO_FLOW_PIPELINE_GUIDE.md) |
 | v8 | [LOCAL_ROTOSCOPE_GUIDE.md](references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md) |
+| v9 | [STUDIO_V9_FUNCTIONAL_UPGRADES.md](references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md) |
 
 </details>
 

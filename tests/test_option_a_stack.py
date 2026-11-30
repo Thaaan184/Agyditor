@@ -187,6 +187,7 @@ def test_authored_studio_files_antislop_clean():
         "references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md",
         "references/veo_flow_bridge_study/VEO_FLOW_PIPELINE_GUIDE.md",
         "references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md",
+        "references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md",
         "studio_kit/build_sound_index.py",
         "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
@@ -198,6 +199,10 @@ def test_authored_studio_files_antislop_clean():
         "studio_kit/rotoscope_engine.py",
         "studio_kit/slide_ramp_engine.py",
         "studio_kit/veo_bridge.py",
+        "studio_kit/checkpoint_manager.py",
+        "studio_kit/stock_fetcher.py",
+        "studio_kit/brand_vars.py",
+        "studio_kit/brands/default.json",
         "studio_kit/tactile_scene_kit.html",
         "studio_kit/narrative_composer.py",
         "studio_kit/narrative_showcase_beat_sheet.json",
@@ -1102,6 +1107,258 @@ def test_v6_slide_ramp_and_footage_manipulation_engine():
     # 3. Visual proof sheet from real footage exists
     proof = ROOT / "studio_kit" / "renders" / "slide_ramp_proof_sheet.jpg"
     assert proof.exists() and proof.stat().st_size > 20_000, f"Missing {proof}"
+
+
+def test_v9_checkpoint_manager_full_restore_and_compact(tmp_path):
+    import sys
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import checkpoint_manager as cm
+
+    proj_dir = tmp_path / "demo_proj"
+    proj_dir.mkdir(parents=True, exist_ok=True)
+    clip_file = proj_dir / "clip_a.mp4"
+    clip_orig_bytes = b"ORIGINAL_VIDEO_BYTES_V1" * 2048
+    clip_file.write_bytes(clip_orig_bytes)
+
+    bk_file = proj_dir / "brand.json"
+    bk_file.write_text('{"name":"demo","vars":{"brand":"Demo"}}', encoding="utf-8")
+
+    bs_file = proj_dir / "beat_sheet.json"
+    sheet_v1 = {
+        "duration_s": 4.0,
+        "beats": [{"source": str(clip_file), "t0": 0.0, "t1": 4.0}],
+        "audio_clips": [],
+        "music_plan": {"enabled": False},
+    }
+    bs_file.write_text(json.dumps(sheet_v1, indent=2), encoding="utf-8")
+
+    r1 = cm.create_checkpoint(bs_file, label="initial_full", project_dir=proj_dir, mode="full", brand_kit_path=bk_file)
+    assert r1["rev_id"] == "r001" and r1["mode"] == "full" and r1["media_count"] == 1
+
+    # Second revision sharing identical media should deduplicate in media_store
+    bs_file.write_text(json.dumps({"duration_s": 5.0, "beats": sheet_v1["beats"]}, indent=2), encoding="utf-8")
+    r2 = cm.create_checkpoint(bs_file, label="second_full", project_dir=proj_dir, mode="full", brand_kit_path=bk_file)
+    assert r2["rev_id"] == "r002"
+    blobs = list((proj_dir / "checkpoints" / "media_store").iterdir())
+    assert len(blobs) == 1, "SHA-256 deduplication should store identical media once"
+
+    # Mutate both beat_sheet and source media, then rewind to r001
+    clip_file.write_bytes(b"CORRUPTED_OVERWRITE")
+    bs_file.write_text('{"duration_s": 99.0}', encoding="utf-8")
+
+    warn_before = cm.get_finalization_warning(proj_dir)
+    assert warn_before["has_heavy_media_backups"] is True and warn_before["media_store_bytes"] == len(clip_orig_bytes)
+
+    restored = cm.restore_checkpoint(proj_dir, "r001", restore_media=True)
+    assert restored["restored_rev_id"] == "r001"
+    assert restored["restored_media_count"] == 1
+    assert restored["safety_checkpoint"]["label"] == "pre_restore_r001"
+    assert clip_file.read_bytes() == clip_orig_bytes
+    assert json.loads(bs_file.read_text(encoding="utf-8"))["duration_s"] == 4.0
+
+    # Compact to lightweight Option 1 JSON-only after editorial is finished
+    comp = cm.compact_checkpoints(proj_dir)
+    assert comp["ok"] is True and comp["bytes_freed"] == len(clip_orig_bytes)
+    assert not (proj_dir / "checkpoints" / "media_store").exists()
+    warn_after = cm.get_finalization_warning(proj_dir)
+    assert warn_after["has_heavy_media_backups"] is False and warn_after["full_revisions"] == 0
+
+
+def test_v9_stock_fetcher_providers_cache_and_attribution(tmp_path):
+    import sys
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import stock_fetcher as sf
+
+    # 1. Verify .env parsing & provider gating
+    env_file = tmp_path / ".env"
+    env_file.write_text("# comment\nPEXELS_API_KEY=demo_pexels_123\n", encoding="utf-8")
+    provs = sf.get_available_providers(env_file)
+    assert provs["wikimedia"]["enabled"] is True and provs["wikimedia"]["requires_key"] is False
+    assert provs["openverse"]["enabled"] is True and provs["openverse"]["requires_key"] is False
+    assert provs["pexels"]["enabled"] is True
+    assert provs["pixabay"]["enabled"] is False
+
+    # 2. Deterministic offline mock HTTP fetcher verifies normalization, disk cache hit, download, attribution
+    calls = {"count": 0}
+
+    def fake_http(url: str, headers, timeout_s: float) -> bytes:
+        calls["count"] += 1
+        if "commons.wikimedia.org" in url:
+            return json.dumps({
+                "query": {
+                    "pages": {
+                        "101": {
+                            "pageid": 101,
+                            "title": "File:Studio_Camera.jpg",
+                            "imageinfo": [{
+                                "url": "https://upload.wikimedia.org/studio_camera.jpg",
+                                "thumburl": "https://upload.wikimedia.org/thumb.jpg",
+                                "width": 1920,
+                                "height": 1080,
+                                "mime": "image/jpeg",
+                                "descriptionurl": "https://commons.wikimedia.org/wiki/File:Studio_Camera.jpg",
+                                "extmetadata": {
+                                    "LicenseShortName": {"value": "CC BY-SA 4.0"},
+                                    "Artist": {"value": "<span>Jane Doe</span>"},
+                                },
+                            }],
+                        }
+                    }
+                }
+            }).encode("utf-8")
+        if "api.openverse.org" in url:
+            return json.dumps({
+                "results": [{
+                    "id": "ov-99",
+                    "title": "Film Lens",
+                    "url": "https://cdn.example.org/lens.png",
+                    "thumbnail": "https://cdn.example.org/lens_thumb.png",
+                    "width": 1280,
+                    "height": 720,
+                    "license": "cc0",
+                    "license_version": "1.0",
+                    "creator": "Open Artist",
+                    "foreign_landing_url": "https://openverse.org/image/ov-99",
+                }]
+            }).encode("utf-8")
+        return b"FAKE_IMAGE_PAYLOAD"
+
+    cache_dir = tmp_path / "stock_cache"
+    res1 = sf.search_stock("camera", providers=["wikimedia", "openverse", "pixabay"], limit=4, cache_dir=cache_dir, env_path=env_file, http_fetcher=fake_http)
+    assert res1["cache_hit"] is False and res1["count"] == 2
+    assert "pixabay" in res1["skipped_providers"]
+    assert calls["count"] == 2
+
+    res2 = sf.search_stock("camera", providers=["wikimedia", "openverse", "pixabay"], limit=4, cache_dir=cache_dir, env_path=env_file, http_fetcher=fake_http)
+    assert res2["cache_hit"] is True and res2["count"] == 2
+    assert calls["count"] == 2, "Second identical search should serve directly from disk cache"
+
+    dl1 = sf.download_stock_asset(res1["items"][0], cache_dir=cache_dir, http_fetcher=fake_http)
+    assert dl1["ok"] is True and dl1["cache_hit"] is False and Path(dl1["cached_path"]).exists()
+    dl2 = sf.download_stock_asset(res1["items"][0], cache_dir=cache_dir, http_fetcher=fake_http)
+    assert dl2["cache_hit"] is True
+
+    attr_log = json.loads((cache_dir / "attribution_log.json").read_text(encoding="utf-8"))
+    assert len(attr_log["assets"]) == 1
+
+
+def test_v9_brand_vars_strict_resolution_and_safe_watermark(tmp_path):
+    import sys
+    import pytest
+    from playwright.sync_api import sync_playwright
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import brand_vars as bv
+    import safe_zones as sz
+
+    assert "default" in bv.list_brand_kits()
+    kit = bv.load_brand_kit("default")
+    assert kit["palette"]["ground"] == "#F4EFE6"
+
+    sample_sheet = {
+        "target_platform": "universal_vertical",
+        "brand_vars": {"episode": "EP-09"},
+        "watermark": {"enabled": True, "corner": "top_right", "opacity": 0.78},
+        "overlays": {
+            "prompt_cards": [{"t0": 0.0, "t1": 2.0, "kicker": "{{channel}}", "headline_html": "{{brand}} {{episode}}"}],
+        },
+    }
+    resolved = bv.apply_brand_kit_to_sheet(sample_sheet, kit, overrides={"episode": "EP-10"}, strict=True, aspect="9x16")
+    card = resolved["overlays"]["prompt_cards"][0]
+    assert card["kicker"] == "@agystudio" and card["headline_html"] == "AGY Studio EP-10"
+    assert resolved["overlays"]["watermark"]["enabled"] is True
+    assert resolved["overlays"]["watermark"]["text"] == "AGY Studio"
+
+    # Unresolved variable must fail fast
+    bad_sheet = {"overlays": {"prompt_cards": [{"kicker": "{{missing_key}}"}]}}
+    with pytest.raises(bv.UnresolvedBrandVariableError) as exc_info:
+        bv.apply_brand_kit_to_sheet(bad_sheet, kit, strict=True)
+    assert "missing_key" in exc_info.value.missing_keys
+
+    # Every corner must stay strictly inside safe zones for vertical & 16x9
+    for plat, w, h in (("universal_vertical", 1080, 1920), ("youtube_16x9", 1920, 1080)):
+        for corner in ("top_left", "top_right", "bottom_left", "bottom_right"):
+            rect = bv.compute_safe_watermark_rect(plat, w, h, corner=corner)
+            assert rect["safe_ok"] is True
+            assert sz.check_rect_against_platform(rect["rect_px"], w, h, platform=plat)["safe"] is True
+
+    # Live Playwright DOM safe-zone check of #brand-watermark in tactile_scene_kit.html
+    html_uri = (ROOT / "studio_kit" / "tactile_scene_kit.html").as_uri()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            channel="chrome",
+            headless=True,
+            args=["--use-gl=angle", "--use-angle=d3d11", "--enable-webgl", "--ignore-gpu-blocklist"],
+        )
+        try:
+            page = browser.new_page(viewport={"width": 1080, "height": 1920})
+            page.goto(html_uri)
+            page.evaluate("async () => { await document.fonts.ready; }")
+            wm_plan = {
+                "aspect": "9x16",
+                "speakerCaptions": [],
+                "brandTheme": resolved["overlays"]["brand_theme"],
+                "watermark": resolved["overlays"]["watermark"],
+            }
+            page.evaluate("(p) => window.__setPlan(p)", wm_plan)
+            audit = sz.audit_html_safe_zones(page, [0.5], width=1080, height=1920, platform="universal_vertical", selectors=["#brand-watermark"])
+            assert audit["ok"] and audit["checked_elements"] >= 1, f"Playwright watermark safe-zone failed: {audit['violations']}"
+        finally:
+            browser.close()
+
+
+def test_v9_keyframe_rig_ae_expressions_and_parent_tree():
+    rig_js = (ROOT / "studio_kit" / "keyframe_rig.js").as_posix()
+    script = f"""
+    const assert = require('assert');
+    const R = require('{rig_js}');
+
+    // 1. Deterministic wiggle (identical seed/t => bit-identical, distinct t => varies)
+    const w1a = R.wiggle(1.25, 2.5, 18, 2, 7, 2);
+    const w1b = R.wiggle(1.25, 2.5, 18, 2, 7, 2);
+    const w2 = R.wiggle(1.85, 2.5, 18, 2, 7, 2);
+    assert.deepStrictEqual(w1a, w1b);
+    assert.notStrictEqual(w1a[0], w2[0]);
+    assert.ok(Math.abs(w1a[0]) <= 18 && Math.abs(w1a[1]) <= 18);
+
+    // 2. posterizeTime & valueAtTime
+    assert.strictEqual(R.posterizeTime(1.09, 12), Math.floor(1.09 * 12) / 12);
+    const track = [{{ t: 0, v: 0, ease: 'linear' }}, {{ t: 1, v: 100 }}];
+    assert.ok(Math.abs(R.valueAtTime(track, 0.75, 2.0, 0.25) - 50) < 1e-6);
+
+    // 3. loopOut modes (cycle, pingpong, offset, continue)
+    assert.ok(Math.abs(R.loopOut(track, 1.25, 2.0, 'cycle') - 25) < 1e-6);
+    assert.ok(Math.abs(R.loopOut(track, 1.25, 2.0, 'pingpong') - 75) < 1e-6);
+    assert.ok(Math.abs(R.loopOut(track, 1.25, 2.0, 'offset') - 125) < 1e-6);
+    assert.ok(Math.abs(R.loopOut(track, 1.5, 2.0, 'continue') - 150) < 2.0);
+
+    // 4. Multi-level parent-child hierarchy (grandparent -> parent -> child)
+    const tree = R.resolveLayerTree([
+      {{ id: 'gp', position: [100, 50], scale: [2, 2], rotationDeg: 0, opacity: 0.8 }},
+      {{ id: 'parent', parent: 'gp', position: [10, 0], scale: [1, 1], rotationDeg: 90, opacity: 0.5 }},
+      {{ id: 'child', parent: 'parent', position: [5, 0], scale: [0.5, 0.5], rotationDeg: 0, opacity: 1.0 }}
+    ], 0.5, 2.0);
+    // gp=(100,50) scale 2 => parent world=(120,50) rot 90; child local (5,0) rotated 90 deg at scale 2 => world=(120, 60)
+    assert.ok(Math.abs(tree.parent.position[0] - 120) < 1e-4);
+    assert.ok(Math.abs(tree.child.position[0] - 120) < 1e-4);
+    assert.ok(Math.abs(tree.child.position[1] - 60) < 1e-4);
+    assert.ok(Math.abs(tree.child.scale[0] - 1.0) < 1e-4);
+    assert.ok(Math.abs(tree.child.rotationDeg - 90) < 1e-4);
+    assert.ok(Math.abs(tree.child.opacity - 0.4) < 1e-4);
+
+    // 5. Cycle guard must throw
+    assert.throws(() => R.resolveLayerTree([
+      {{ id: 'a', parent: 'b' }},
+      {{ id: 'b', parent: 'a' }}
+    ], 0, 1), /Cyclic parent layer reference/);
+    console.log('V9_RIG_OK');
+    """
+    proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, f"Node keyframe_rig v9 test failed: {proc.stderr}"
+    assert "V9_RIG_OK" in proc.stdout
+
 
 
 

@@ -365,7 +365,254 @@
         purpose: 'Seam-straddling Motion Tile whip, Flash Cutout strobe, or Radial Optical Match'
       });
     }
+    if (Array.isArray(spec.parentedLayers) && spec.parentedLayers.length > 0) {
+      layers.push({
+        trackRole: 'parented_expression_layers',
+        zOrder: 5,
+        layers: spec.parentedLayers,
+        purpose: 'Multi-level parented AE expression layers evaluated deterministically via resolveLayerTree'
+      });
+    }
     return layers;
+  }
+
+  /**
+   * Seeded deterministic 1D value noise in [-1, 1] using quintic smoothstep.
+   */
+  function smoothNoise1D(x, seed) {
+    var s = Math.floor(seed || 1);
+    function hashInt(n) {
+      var h = (n * 374761393 + s * 668265263) | 0;
+      h = ((h ^ (h >> 13)) * 1274126177) | 0;
+      h = h ^ (h >> 16);
+      return ((h >>> 0) / 4294967295.0) * 2.0 - 1.0;
+    }
+    var i0 = Math.floor(x);
+    var f = x - i0;
+    var u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    return M.lerp(hashInt(i0), hashInt(i0 + 1), u);
+  }
+
+  /**
+   * Deterministic After Effects wiggle(freq, amp, octaves, seed, dims).
+   * Identical inputs (t, freq, amp, seed) always produce bit-identical offsets.
+   */
+  function wiggle(t, freq, amp, octaves, seed, dims) {
+    var f = Math.max(0.01, freq || 2.0);
+    var oct = Math.max(1, Math.min(6, Math.floor(octaves || 2)));
+    var baseSeed = Math.floor(seed || 1);
+    var isArrAmp = Array.isArray(amp);
+    var nDims = dims || (isArrAmp ? amp.length : 1);
+
+    function sampleChannel(chIdx) {
+      var sum = 0.0;
+      var norm = 0.0;
+      var curFreq = f;
+      var curWeight = 1.0;
+      for (var o = 0; o < oct; o++) {
+        sum += smoothNoise1D(t * curFreq + (chIdx + 1) * 31.7 + o * 17.3, baseSeed + chIdx * 97 + o * 13) * curWeight;
+        norm += curWeight;
+        curFreq *= 2.0;
+        curWeight *= 0.5;
+      }
+      var chanAmp = isArrAmp ? (amp[chIdx] !== undefined ? amp[chIdx] : amp[0]) : (amp || 0);
+      return (sum / Math.max(1e-6, norm)) * chanAmp;
+    }
+
+    if (nDims === 1 && !isArrAmp) {
+      return sampleChannel(0);
+    }
+    var res = new Array(nDims);
+    for (var d = 0; d < nDims; d++) res[d] = sampleChannel(d);
+    return res;
+  }
+
+  /**
+   * Quantize time t onto fixed frame intervals (`posterizeTime(fps)`).
+   */
+  function posterizeTime(t, fps) {
+    if (!fps || fps <= 0) return t;
+    return Math.floor(t * fps) / fps;
+  }
+
+  /**
+   * Sample keyframe track shifted by delayS (`valueAtTime(time - delay)`).
+   */
+  function valueAtTime(keyframes, t, durationS, delayS) {
+    return evalTrack(keyframes, t - (delayS || 0), durationS);
+  }
+
+  function addOrSubVec(a, b, sign) {
+    if (Array.isArray(a) && Array.isArray(b)) {
+      var out = new Array(a.length);
+      for (var i = 0; i < a.length; i++) out[i] = a[i] + sign * b[i];
+      return out;
+    }
+    return a + sign * b;
+  }
+
+  function scaleVec(a, factor) {
+    if (Array.isArray(a)) {
+      var out = new Array(a.length);
+      for (var i = 0; i < a.length; i++) out[i] = a[i] * factor;
+      return out;
+    }
+    return a * factor;
+  }
+
+  /**
+   * Deterministic After Effects loopOut evaluator (`cycle`, `pingpong`, `offset`, `continue`).
+   */
+  function loopOut(keyframes, t, durationS, mode, numKeyframes) {
+    if (!keyframes || keyframes.length < 2) return evalTrack(keyframes, t, durationS);
+    var dur = Math.max(1e-4, durationS || 1.0);
+    var m = String(mode || 'cycle').toLowerCase();
+    var lastIdx = keyframes.length - 1;
+    var firstIdx = numKeyframes && numKeyframes > 0
+      ? Math.max(0, keyframes.length - Math.max(2, Math.floor(numKeyframes)))
+      : 0;
+
+    var tStart = keyTimeSeconds(keyframes[firstIdx], dur);
+    var tEnd = keyTimeSeconds(keyframes[lastIdx], dur);
+    var loopSpan = Math.max(1e-5, tEnd - tStart);
+
+    if (t <= tEnd) {
+      return evalTrack(keyframes, t, dur);
+    }
+
+    var dt = t - tEnd;
+    if (m === 'continue') {
+      var vel = trackVelocity(keyframes, tEnd - 0.004, dur, 0.002);
+      var endVal = evalTrack(keyframes, tEnd, dur);
+      return addOrSubVec(endVal, scaleVec(vel, dt), 1);
+    }
+
+    var cycleIdx = Math.floor(dt / loopSpan) + 1;
+    var rem = dt % loopSpan;
+    if (m === 'pingpong') {
+      var seg = Math.floor(dt / loopSpan) + 1;
+      var sampleT = (seg % 2 === 1) ? (tEnd - rem) : (tStart + rem);
+      return evalTrack(keyframes, sampleT, dur);
+    }
+    if (m === 'offset') {
+      var baseStart = evalTrack(keyframes, tStart, dur);
+      var baseEnd = evalTrack(keyframes, tEnd, dur);
+      var delta = addOrSubVec(baseEnd, baseStart, -1);
+      var localVal = evalTrack(keyframes, tStart + rem, dur);
+      return addOrSubVec(localVal, scaleVec(delta, cycleIdx), 1);
+    }
+
+    // default: cycle
+    return evalTrack(keyframes, tStart + rem, dur);
+  }
+
+  function evalProp(propVal, t, dur, loopMode) {
+    if (Array.isArray(propVal) && propVal.length > 0 && typeof propVal[0] === 'object' && propVal[0] !== null && 'v' in propVal[0]) {
+      return loopMode ? loopOut(propVal, t, dur, loopMode) : evalTrack(propVal, t, dur);
+    }
+    return Array.isArray(propVal) ? propVal.slice() : propVal;
+  }
+
+  /**
+   * Resolve hierarchical parent-child transforms & AE procedural expressions at time t.
+   */
+  function resolveLayerTree(layers, t, durationS) {
+    var dur = durationS || 4.0;
+    var byId = {};
+    var i;
+    for (i = 0; i < (layers || []).length; i++) {
+      byId[layers[i].id] = layers[i];
+    }
+
+    var resolved = {};
+    var visiting = {};
+
+    function computeLocal(layer) {
+      var expr = layer.expressions || {};
+      var evalT = expr.posterizeFps ? posterizeTime(t, expr.posterizeFps) : t;
+      var lModes = expr.loopOut || {};
+
+      var rawPos = layer.position !== undefined ? evalProp(layer.position, evalT, dur, lModes.position) : [0, 0];
+      var pos = [Number(rawPos[0] || 0), Number(rawPos[1] || 0)];
+      if (expr.wigglePos) {
+        var wp = wiggle(evalT, expr.wigglePos.freq, expr.wigglePos.amp, expr.wigglePos.octaves, expr.wigglePos.seed || 11, 2);
+        pos[0] += wp[0];
+        pos[1] += wp[1];
+      }
+
+      var rawScale = layer.scale !== undefined ? evalProp(layer.scale, evalT, dur, lModes.scale) : [1, 1];
+      var scale = Array.isArray(rawScale) ? [Number(rawScale[0] || 1), Number(rawScale[1] !== undefined ? rawScale[1] : rawScale[0] || 1)] : [Number(rawScale), Number(rawScale)];
+      if (expr.wiggleScale) {
+        var ws = wiggle(evalT, expr.wiggleScale.freq, expr.wiggleScale.amp, expr.wiggleScale.octaves, expr.wiggleScale.seed || 29, 2);
+        scale[0] += ws[0];
+        scale[1] += ws[1];
+      }
+
+      var rot = layer.rotationDeg !== undefined ? Number(evalProp(layer.rotationDeg, evalT, dur, lModes.rotationDeg) || 0) : 0;
+      if (expr.timeSpinDegPerSec) {
+        rot += evalT * Number(expr.timeSpinDegPerSec);
+      }
+      if (expr.wiggleRot) {
+        rot += Number(wiggle(evalT, expr.wiggleRot.freq, expr.wiggleRot.amp, expr.wiggleRot.octaves, expr.wiggleRot.seed || 47, 1));
+      }
+
+      var rawAnchor = layer.anchor || [0, 0];
+      var anchor = [Number(rawAnchor[0] || 0), Number(rawAnchor[1] || 0)];
+      var opacity = layer.opacity !== undefined ? M.clamp01(Number(evalProp(layer.opacity, evalT, dur, lModes.opacity))) : 1.0;
+
+      return { position: pos, scale: scale, rotationDeg: rot, anchor: anchor, opacity: opacity };
+    }
+
+    function visit(id) {
+      if (resolved[id]) return resolved[id];
+      if (visiting[id]) {
+        throw new Error('Cyclic parent layer reference involving "' + id + '"');
+      }
+      var layer = byId[id];
+      if (!layer) return null;
+
+      visiting[id] = true;
+      var loc = computeLocal(layer);
+      var worldPos = [loc.position[0] - loc.anchor[0], loc.position[1] - loc.anchor[1]];
+      var worldScale = [loc.scale[0], loc.scale[1]];
+      var worldRot = loc.rotationDeg;
+      var worldOpacity = loc.opacity;
+
+      if (layer.parent && byId[layer.parent]) {
+        var pWorld = visit(layer.parent);
+        var rad = (pWorld.rotationDeg * Math.PI) / 180.0;
+        var cosR = Math.cos(rad);
+        var sinR = Math.sin(rad);
+        var sx = worldPos[0] * pWorld.scale[0];
+        var sy = worldPos[1] * pWorld.scale[1];
+        worldPos = [
+          pWorld.position[0] + sx * cosR - sy * sinR,
+          pWorld.position[1] + sx * sinR + sy * cosR
+        ];
+        worldScale = [pWorld.scale[0] * loc.scale[0], pWorld.scale[1] * loc.scale[1]];
+        worldRot = pWorld.rotationDeg + loc.rotationDeg;
+        worldOpacity = M.clamp01(pWorld.opacity * loc.opacity);
+      }
+
+      delete visiting[id];
+      var cssTransform = 'translate(' + worldPos[0].toFixed(2) + 'px, ' + worldPos[1].toFixed(2) + 'px) rotate(' + worldRot.toFixed(3) + 'deg) scale(' + worldScale[0].toFixed(4) + ', ' + worldScale[1].toFixed(4) + ')';
+      resolved[id] = {
+        id: id,
+        parent: layer.parent || null,
+        position: worldPos,
+        scale: worldScale,
+        rotationDeg: worldRot,
+        opacity: worldOpacity,
+        local: loc,
+        cssTransform: cssTransform
+      };
+      return resolved[id];
+    }
+
+    for (i = 0; i < (layers || []).length; i++) {
+      visit(layers[i].id);
+    }
+    return resolved;
   }
 
   return {
@@ -381,6 +628,12 @@
     projectWorldToScreen: projectWorldToScreen,
     buildSpiralWordLayout: buildSpiralWordLayout,
     CONTENT_PRESETS: CONTENT_PRESETS,
-    toWeftCutLayerPlan: toWeftCutLayerPlan
+    toWeftCutLayerPlan: toWeftCutLayerPlan,
+    smoothNoise1D: smoothNoise1D,
+    wiggle: wiggle,
+    posterizeTime: posterizeTime,
+    valueAtTime: valueAtTime,
+    loopOut: loopOut,
+    resolveLayerTree: resolveLayerTree
   };
 }));

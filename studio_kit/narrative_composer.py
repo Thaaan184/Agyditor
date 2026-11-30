@@ -29,6 +29,8 @@ if str(ROOT / "studio_kit") not in sys.path:
 
 import acoustic_audit  # noqa: E402
 import beat_sheet  # noqa: E402
+import brand_vars  # noqa: E402
+import checkpoint_manager  # noqa: E402
 import color_grade  # noqa: E402
 import safe_zones  # noqa: E402
 import sound_engine  # noqa: E402
@@ -127,6 +129,8 @@ def build_overlay_plan(sheet: dict[str, Any], eng: sound_engine.SoundEngine5Stem
         "narrativeClusters": ov.get("narrative_clusters", []),
         "camera2dCanvas": ov.get("camera_2d_canvas"),
         "explainerDiagrams": ov.get("explainer_diagrams", []),
+        "brandTheme": ov.get("brand_theme"),
+        "watermark": ov.get("watermark"),
         "debugSafeZone": bool(sheet.get("debug_safe_zone", False)),
     }
 
@@ -427,15 +431,55 @@ def run_pipeline(
     *,
     out_dir: pathlib.Path,
     debug_safe_zone: bool = False,
+    brand_kit: str | pathlib.Path | None = None,
+    var_overrides: dict[str, str] | None = None,
+    enable_checkpoint: bool = True,
+    checkpoint_mode: str = "full",
+    checkpoint_dir: pathlib.Path | None = None,
 ) -> dict[str, Any]:
-    sheet_check = beat_sheet.validate_beat_sheet_file(beat_sheet_path)
+    raw_sheet = json.loads(beat_sheet_path.read_text(encoding="utf-8"))
+    resolved_brand_ref = brand_kit or raw_sheet.get("brand_kit")
+    resolved_brand_path: pathlib.Path | None = None
+    active_kit: dict[str, Any] | None = None
+
+    if resolved_brand_ref is not None or raw_sheet.get("brand_vars") or var_overrides:
+        active_kit = brand_vars.load_brand_kit(resolved_brand_ref)
+        sheet = brand_vars.apply_brand_kit_to_sheet(
+            raw_sheet,
+            active_kit,
+            overrides=var_overrides,
+            strict=True,
+            aspect=aspects[0] if aspects else "16x9",
+        )
+        if resolved_brand_ref is not None:
+            cand_bk = pathlib.Path(resolved_brand_ref)
+            if cand_bk.exists():
+                resolved_brand_path = cand_bk
+            else:
+                def_bk = ROOT / "studio_kit" / "brands" / f"{resolved_brand_ref}.json"
+                if def_bk.exists():
+                    resolved_brand_path = def_bk
+    else:
+        sheet = raw_sheet
+
+    sheet_check = beat_sheet.validate_beat_sheet(sheet)
     if not sheet_check["ok"]:
         raise RuntimeError(f"Beat-sheet validation failed: {sheet_check['errors']}")
-    sheet = json.loads(beat_sheet_path.read_text(encoding="utf-8"))
     if debug_safe_zone:
         sheet["debug_safe_zone"] = True
     dur_s = float(sheet["duration_s"])
     fps = 30
+
+    cp_info: dict[str, Any] | None = None
+    cp_root = checkpoint_dir or out_dir
+    if enable_checkpoint:
+        cp_info = checkpoint_manager.create_checkpoint(
+            beat_sheet_path,
+            label="pre_render",
+            project_dir=cp_root,
+            mode=checkpoint_mode,
+            brand_kit_path=resolved_brand_path,
+        )
 
     audio_dir = out_dir / "narrative_audio"
     mix_plan, overlay_base = build_narrative_audio(sheet, audio_dir)
@@ -445,6 +489,7 @@ def run_pipeline(
         "beat_sheet_metrics": sheet_check["metrics"],
         "mix_lufs": mix_plan["lufs_i"],
         "mix_peak_db": mix_plan["peak_dbfs"],
+        "checkpoint": cp_info,
         "deliverables": {},
     }
 
@@ -461,6 +506,25 @@ def run_pipeline(
         ov_dir = out_dir / f"_ov_{asp}"
         ov_plan = dict(overlay_base)
         ov_plan["aspect"] = asp
+        if ov_plan.get("watermark") and ov_plan["watermark"].get("enabled"):
+            wm_cfg = dict(ov_plan["watermark"])
+            plat_key = "universal_vertical" if asp == "9x16" else str(sheet.get("target_platform") or "youtube_16x9")
+            if asp == "16x9" and plat_key == "universal_vertical":
+                plat_key = "youtube_16x9"
+            wm_rect = brand_vars.compute_safe_watermark_rect(
+                plat_key,
+                w,
+                h,
+                corner=str(wm_cfg.get("corner", "top_right")),
+            )
+            wm_cfg.update({
+                "left_pct": wm_rect["left_pct"],
+                "top_pct": wm_rect["top_pct"],
+                "width_pct": wm_rect["width_pct"],
+                "height_pct": wm_rect["height_pct"],
+                "platform": wm_rect["platform"],
+            })
+            ov_plan["watermark"] = wm_cfg
         _render_overlay_pngs(ov_dir, width=w, height=h, fps=fps, dur_s=dur_s, overlay_plan=ov_plan)
 
         mp4_path = out_dir / f"{final_stem}.mp4"
@@ -495,6 +559,9 @@ def run_pipeline(
             "detail_air_pct": audit["metrics"]["detail_air_pct"],
         }
 
+    if enable_checkpoint:
+        results["finalization_warning"] = checkpoint_manager.get_finalization_warning(cp_root)
+
     return results
 
 
@@ -504,13 +571,27 @@ def main() -> int:
     ap.add_argument("--aspects", default="16x9,9x16", help="Comma-separated aspect keys: 16x9, 9x16")
     ap.add_argument("--out-dir", default=str(ROOT / "studio_kit" / "renders"))
     ap.add_argument("--debug-safe-zone", action="store_true", help="Overlay translucent platform safe-zone grid for layout review")
+    ap.add_argument("--brand", default=None, help="Brand profile name in studio_kit/brands/ or JSON path")
+    ap.add_argument("--var", action="append", default=[], help="Override {{variable}} as key=value")
+    ap.add_argument("--no-checkpoint", action="store_true", help="Disable automatic pre-render checkpoint snapshot")
+    ap.add_argument("--checkpoint-mode", choices=("full", "json_only"), default="full")
     args = ap.parse_args()
+
+    ov_vars: dict[str, str] = {}
+    for item in args.var:
+        if "=" in item:
+            k, v = item.split("=", 1)
+            ov_vars[k.strip()] = v.strip()
 
     res = run_pipeline(
         pathlib.Path(args.beat_sheet),
         [x.strip() for x in args.aspects.split(",") if x.strip()],
         out_dir=pathlib.Path(args.out_dir),
         debug_safe_zone=args.debug_safe_zone,
+        brand_kit=args.brand,
+        var_overrides=ov_vars or None,
+        enable_checkpoint=not args.no_checkpoint,
+        checkpoint_mode=args.checkpoint_mode,
     )
     print(json.dumps(res, indent=2))
     return 0

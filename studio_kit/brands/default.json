@@ -1,0 +1,28 @@
+{
+  "name": "default",
+  "palette": {
+    "ground": "#F4EFE6",
+    "surface": "#1B3B2B",
+    "ink": "#18181B",
+    "muted": "#52525B",
+    "accent": "#D97706",
+    "signal": "#22C55E"
+  },
+  "fonts": {
+    "display": "Inter Tight",
+    "serif": "Instrument Serif",
+    "mono": "JetBrains Mono"
+  },
+  "watermark": {
+    "enabled": false,
+    "text": "{{brand}}",
+    "corner": "top_right",
+    "opacity": 0.72,
+    "font_size_px": 22
+  },
+  "vars": {
+    "brand": "AGY Studio",
+    "channel": "@agystudio",
+    "tagline": "Local-First Video Craft"
+  }
+}

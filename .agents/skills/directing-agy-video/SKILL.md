@@ -37,11 +37,13 @@ Execute steps strictly in order. Do not skip directly to pixel rendering.
    - Wait for the user's answers before moving to Step 2.
 2. **Route Editorial Context (`studio_kit/context_router.py`) & Optional UI Extraction (`antislop-pixel`):**
    - Match the brief to one primary profile (`cinematic-essay`, `podcast-collage-short`, `creator-editorial`, `kinetic-reel-typography`, `narrative-film`, `mograph-pro`, `gaming-montage`, `gaming-comedic`, `talking-head-reel`).
-   - Load `.agents/skills/managing-video-brand/SKILL.md` and `DESIGN.md` to lock `ENERGY / RHYTHM / MOTION` dials and font/palette tokens.
+   - Load `.agents/skills/managing-video-brand/SKILL.md` and `DESIGN.md` to lock `ENERGY / RHYTHM / MOTION` dials and font/palette tokens. If a brand kit (`studio_kit/brands/<name>.json`) or `{{variable}}` placeholders exist, resolve them strictly via `studio_kit/brand_vars.py` BEFORE validating `beat_sheet.py` (fail fast if any `{{var}}` is missing; keep any enabled watermark inside `safe_zones.py`).
+   - If genuine B-roll stock is needed during planning, search and cache attributed media on `D:` via `studio_kit/stock_fetcher.py` (Wikimedia/Openverse zero-key, plus Pexels/Pixabay when keys exist in `.env`).
    - If the video recreates a real app/website UI from screenshots, screen recordings, or a live URL (SaaS demo / OneTake / HyperFrames explainer), run global `antislop-pixel` (`v4.0.1`) first to extract accurate `design.md` tokens or UI markup before animating.
 3. **Author & Validate Beat Sheet (`studio_kit/beat_sheet.py`):**
    - Draft declarative `beat_sheet.json` with concrete `visual_subject`, `narrative_purpose`, `broll_justification`, `motion_vector`, `transition_in`, `target_platform`, `emphasis_words`/`typography_mode`, `silence_pockets`, and `sound_cues` with explicit `visual_cause` or `contrast_rule`.
    - Validate via `validate_beat_sheet(...)`. Resolve all hard errors and inspect context warnings (Flow-of-Motion clash, Transition Restraint `>55%`, flat text streak on explanatory profiles, or `>60%` highlight overuse).
+   - Before major edits or renders, capture a recoverable full-media checkpoint via `studio_kit/checkpoint_manager.py` under `projects/<name>/checkpoints/`.
 4. **Audio-First 5-Stem Mix (`studio_kit/sound_engine.py`):**
    - Select real BGM matching context/request (or let clean native game/dialogue audio breathe); NEVER synthesize fake BGM from raw `np.sin` or white-noise loops.
    - Auto-detect musical key (`detect_musical_key`) before placing tonal hits (`add_tonal_sfx`), and strictly avoid tonal/drone overuse that causes buzzing ear fatigue (limit tonal accents to 1-2 brief climax beats). For comedic gaming beats, pick restrained, context-matched accents from `studio_kit/sfx/meme_pack/` (`meme/*`) and `add_filter_sweep` (LPF muffle) instead of clichéd spam.
@@ -54,9 +56,10 @@ Execute steps strictly in order. Do not skip directly to pixel rendering.
    - Render via `studio_kit/narrative_composer.py`, `WeftCut MCP` (`driving-weftcut`), `OneTake`, or `HyperFrames` using Windows Chrome GPU flags (`--use-gl=angle --use-angle=d3d11 --enable-webgl --ignore-gpu-blocklist`) on drive `D:`.
    - Prefer `$0` local separation FIRST via `studio_kit/rotoscope_engine.py` (commercial-safe GPU stack in `tools/roto_venv`: `RVM MobileNetV3` FP16 for single humans `<150 MiB VRAM` and `SAM 2.1 Hiera Tiny` `float16` + CPU offload + Guided Filter for arbitrary objects/products `<800 MiB VRAM`) so Depth Sandwich typography, occlusion wipes, and standard `the_set` background swaps spend **0 Google Flow credits**.
    - Reserve `studio_kit/veo_bridge.py prepare` + Chrome `--autoConnect` Google Flow Veo 3.1 strictly for transitions that require unseen 3D camera paths or dramatic relighting (`the_arc`, `the_seamless`, `the_set` with `relighting_required=True`), always pausing for explicit user Flow-credit approval before Generate and welding via `veo_bridge.py stitch`.
-7. **Dual Verification Before Handoff:**
+7. **Dual Verification & Finalization Storage Warning Before Handoff:**
    - Run `studio_kit/acoustic_audit.py` under the matching loudness/spectral profile.
    - Generate contact sheet + `audio_arc` and visually inspect EVERY proof sheet via `read_file` to catch contrast issues, framing crops, or motion glitches before replying.
+   - Check `checkpoint_manager.get_finalization_warning(project_dir)`: if heavy full-media checkpoints (`media_store/`) exist on drive `D:`, explicitly notify the user in the final handoff and ask whether editorial is locked enough to run `checkpoint_manager.py compact` (switching to lightweight JSON-only Option 1).
 
 ---
 
