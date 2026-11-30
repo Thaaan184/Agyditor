@@ -9,7 +9,7 @@ Dibangun di atas WeftCut, HyperFrames, GSAP, Three.js, FFmpeg, dan mixer audio 5
 ![Release v8.0](https://img.shields.io/badge/Release-v8.0-1B3B2B?style=flat-square)
 ![Stack Local Open-Source](https://img.shields.io/badge/Stack-100%25%20Local%20Open--Source-18181B?style=flat-square)
 ![GPU GTX 1650](https://img.shields.io/badge/GPU-GTX%201650%20(4GB)-D97706?style=flat-square)
-![Audio 354 Local Assets](https://img.shields.io/badge/Audio-354%20Local%20Assets-1B3B2B?style=flat-square)
+![Audio 5-Stem Mixer](https://img.shields.io/badge/Audio-5--Stem%20Mixer-1B3B2B?style=flat-square)
 ![Tests 23 Passing](https://img.shields.io/badge/Tests-23%20Passing-22C55E?style=flat-square)
 ![Windows Drive D](https://img.shields.io/badge/OS-Windows%20%C2%B7%20Drive%20D%3A-18181B?style=flat-square)
 
@@ -17,7 +17,7 @@ Dibangun di atas WeftCut, HyperFrames, GSAP, Three.js, FFmpeg, dan mixer audio 5
 
 ---
 
-Navigasi cepat: [Showcase](#showcase-visual) · [Detail Produk](#detail-produk) · [Alur Kerja](#alur-produksi) · [Benchmark](#benchmark-gtx-1650--efisiensi-flow) · [Instalasi](#instalasi--setup) · [Pustaka Audio](#pustaka-audio--arsitektur-modul) · [Disclaimer](#disclaimer--lisensi).
+Navigasi cepat: [Showcase](#showcase-visual) · [Detail Produk](#detail-produk) · [Alur Kerja](#alur-produksi) · [Benchmark](#benchmark-gtx-1650--efisiensi-flow) · [Instalasi](#instalasi--setup) · [Arsitektur Modul](#arsitektur-modul) · [Disclaimer](#disclaimer--lisensi).
 
 ---
 
@@ -54,7 +54,7 @@ Studio ini menyatukan kontrol timeline NLE yang presisi dengan fleksibilitas kod
 | Pilar Kemampuan Utama | Arsitektur & Integrasi Lapisan Produksi |
 | :--- | :--- |
 | **1. Hybrid NLE + Code Motion**<br>Menggabungkan timeline desktop **WeftCut `v0.8.1`** via MCP dengan komposisi HTML dan WebGL dari **HyperFrames `0.9.84`**. Grafis serta teks digerakkan memakai **GSAP `3.15.1`** (`SplitText`, `DrawSVG`, `MorphSVG`, `Flip`), **Three.js `0.186.1`**, dan `opentype.js 2.0.0`. | **2. Rotoscoping GPU Lokal (`v8`)**<br>Virtual environment CUDA terisolasi di `tools/roto_venv` menjalankan **RVM** untuk subjek manusia dan **SAM 2.1 Tiny** plus Guided Filter untuk objek bebas. Outputnya langsung menghasilkan `matte.mp4`, `foreground_alpha.mov` alfa lurus, serta `roto_qa_sheet.jpg`. |
-| **3. Router Kredit Google Flow (`v7` & `v8`)**<br>Router 3 tingkat di `veo_bridge.py` menahan efek yang sanggup dihitung lokal agar tetap gratis. `the_whip`, `the_crash`, `the_roll`, serta `the_set` standar berjalan penuh di mesin lokal, sedangkan **Google Flow Veo 3.1** via Chrome `--autoConnect` hanya aktif untuk morph 3D atau relighting penuh. | **4. Audio 5-Stem & 354 Aset Lokal**<br>Mixer `sound_engine.py` memisahkan jalur `voice`, `ambience`, `foley`, `transitions`, dan `music`. Sistem ini melakukan pemangkasan pita vokal otomatis, memberi ekor reverb Great Hall, menjaga jeda napas sunyi, serta memindai `354` aset lokal di `D:\Clip\Edit\Sound`. |
+| **3. Router Kredit Google Flow (`v7` & `v8`)**<br>Router 3 tingkat di `veo_bridge.py` menahan efek yang sanggup dihitung lokal agar tetap gratis. `the_whip`, `the_crash`, `the_roll`, serta `the_set` standar berjalan penuh di mesin lokal, sedangkan **Google Flow Veo 3.1** via Chrome `--autoConnect` hanya aktif untuk morph 3D atau relighting penuh. | **4. Audio 5-Stem & Indeks Lokal**<br>Mixer `sound_engine.py` memisahkan jalur `voice`, `ambience`, `foley`, `transitions`, dan `music`. Sistem ini melakukan pemangkasan pita vokal otomatis, memberi ekor reverb Great Hall, menjaga jeda napas sunyi, serta mengindeks pustaka audio lokal Anda lewat `build_sound_index.py`. |
 | **5. Tujuh Profil Editorial Kontekstual**<br>`context_router.py` mengarahkan brief ke profil `cinematic-essay`, `podcast-collage-short`, `creator-editorial`, `kinetic-reel-typography`, `mograph-pro`, `gaming-montage`/`gaming-comedic`, atau `talking-head-reel`. | **6. Gerbang Anti-Slop & Safe-Zone**<br>Tipografi memakai font self-hosted dari `studio_kit/fonts/` dan clean-plate LUT sebelum overlay teks dirender. Audit DOM Playwright live menjamin tata letak aman untuk `universal_vertical` (`9:16`) maupun `youtube_16x9`. |
 
 ---
@@ -85,7 +85,7 @@ flowchart LR
 | **v3** | Mixer 5-stem, pemangkasan vokal, dan audit spektral `acoustic_audit.py` | [SOUND_CINEMA_ARCHITECTURE.md](references/sound_cinematography_study/SOUND_CINEMA_ARCHITECTURE.md) |
 | **v4** | Klasifikasi profil editorial dan clean-plate LUT sebelum overlay teks | [EDITORIAL_CLASSUP_GUIDE.md](references/editorial_classup_study/EDITORIAL_CLASSUP_GUIDE.md) |
 | **v5** | Rotasi anchor tipografi naratif dan pagar safe-zone 9:16 serta 16:9 | [NARRATIVE_TYPOGRAPHY_SAFEZONE_GUIDE.md](references/narrative_typography_study/NARRATIVE_TYPOGRAPHY_SAFEZONE_GUIDE.md) |
-| **v6** | Mesin slide ramp (`The WHIP`/`CRASH`) dan indeks audio 354 aset | [SLIDE_RAMP_MANIPULATION_GUIDE.md](references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md) |
+| **v6** | Mesin slide ramp (`The WHIP`/`CRASH`) dan pengindeksan audio lokal | [SLIDE_RAMP_MANIPULATION_GUIDE.md](references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md) |
 | **v7** | GSAP 3.15.1 penuh, `The ROLL`, skill Emil Kowalski, dan jembatan Flow Veo | [VEO_FLOW_PIPELINE_GUIDE.md](references/veo_flow_bridge_study/VEO_FLOW_PIPELINE_GUIDE.md) |
 | **v8** | Isolasi rotoscoping GPU RVM serta SAM 2.1 Tiny di GTX 1650 | [LOCAL_ROTOSCOPE_GUIDE.md](references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md) |
 
@@ -170,7 +170,7 @@ Seluruh rangkaian pengujian harus tertutup rapi dengan laporan **`23 passed`**.
 <summary>Cheat sheet perintah harian produksi.</summary>
 
 ```powershell
-# Perbarui indeks pustaka suara lokal (354+ aset)
+# Perbarui indeks pustaka suara lokal Anda
 python studio_kit\build_sound_index.py
 
 # Cek jalur router apakah efek cukup lokal atau perlu Google Flow
@@ -190,21 +190,11 @@ python studio_kit\veo_bridge.py prepare --clip-a clip_a.mp4 --clip-b clip_b.mp4 
 
 ---
 
-## Pustaka Audio & Arsitektur Modul
+## Arsitektur Modul
 
-Koleksi suara tersimpan di `D:\Clip\Edit\Sound` bersama aset bawaan repositori dan dicatat di `studio_kit/sound_palette_index.json`. Total `354` berkas tersebut menghimpun `103` SFX CC0, `19` trek Pixabay, `27` SFX CC0 `ghost-editor`, `24` berkas tonal Multiply Sound WAV, `120` efek meme kreator, serta `61` rekaman VoiceFan Rie Kugimiya (`48 kHz` PCM WAV).
+Seluruh engine, aturan editorial, motif WeftCut, dan skill produksi tersimpan modular di dalam repositori. Anda dapat mengarahkan direktori audio lokal Anda sendiri ke `studio_kit/build_sound_index.py` untuk menghasilkan indeks di `studio_kit/sound_palette_index.json`.
 
-| Folder Kategori | Jumlah | Kegunaan Utama |
-| :--- | :---: | :--- |
-| `01_Music_BGM` | `19` | Musik latar dengan pengosongan pita vokal saat narasi berjalan |
-| `02_Ambience_RoomTone` | `7` | Lapisan ruangan halus supaya jeda sunyi tidak terdengar kosong |
-| `03_Transitions_Whoosh_Riser` | `58` | Aksen gerak kamera, sapuan frame, dan kurva kecepatan |
-| `04_Impacts_Hits_Sub` | `53` | Hentakan sub-bass singkat untuk perpindahan babak atau cut keras |
-| `05_UI_Foley_Tactile` | `89` | Klik antarmuka, ketikan mekanis, dan tekstur kertas nyata |
-| `06_Memes_Comedy_Gaming` | `69` | Efek komedi serta pengisi jeda montase klip gaming |
-| `07_Anime_Voice_SFX` | `61` | Potongan suara ekspresif karakter beresolusi tinggi |
-
-<details>
+<details open>
 <summary>Peta lengkap modul studio_kit/, 6 starter motif WeftCut, dan dokumen aturan inti.</summary>
 
 - **Dokumen Aturan & Desain**: [GEMINI.md](GEMINI.md) · [DESIGN.md](DESIGN.md) · [directing-agy-video](.agents/skills/directing-agy-video/SKILL.md)
@@ -222,10 +212,10 @@ Koleksi suara tersimpan di `D:\Clip\Edit\Sound` bersama aset bawaan repositori d
 > [!IMPORTANT]
 > Perhatikan cakupan lisensi model pihak ketiga, batas hak cipta aset audio, dan ketentuan akun cloud sebelum memakai hasil produksi secara komersial.
 
-1. **Lingkungan Pengujian Lokal**: Konfigurasi dan benchmark dikalibrasi pada Windows drive `D:` (`Ryzen 5 5500` / `GTX 1650`). Lokasi folder eksternal seperti `D:\Clip\Edit\Sound` atau binari pada `bin\` perlu disesuaikan dengan mesin Anda sendiri.
+1. **Optimasi PC Lokal & Penyesuaian Mandiri**: Repositori ini dioptimalkan khusus untuk spesifikasi PC lokal penulis di Windows (`AMD Ryzen 5 5500`, `16 GB RAM`, `NVIDIA GTX 1650 4 GB VRAM`, drive `D:`). Jika ingin memakai repositori ini di perangkat lain, sesuaikan jalur folder lokal, batas VRAM/FPS, serta lokasi aset suara Anda masing-masing.
 2. **Integrasi Google Flow Veo 3.1**: Fitur jembatan ini bersifat opsional dan berjalan di sesi Chrome terautentikasi milik Anda sendiri (`--remote-debugging-port=9222`). Repositori tidak menyimpan kata sandi, token akun, atau mekanisme bypass CAPTCHA. Pemakaian kredit dan kepatuhan atas ketentuan layanan Google sepenuhnya berada di tangan pengguna.
 3. **Lisensi Kode & Model Pihak Ketiga**: Skrip orkestrasi di repositori ini memakai lisensi `ISC` (`package.json`). Komponen serta model eksternal di dalamnya tetap mengikuti lisensi masing-masing: **RVM** (`GPL-3.0`), **SAM 2.1** (`Apache-2.0`), **FFmpeg** (`LGPL`/`GPL`), **Three.js** (`MIT`), beserta **GSAP**, **HyperFrames**, dan **WeftCut**. Tinjau kembali kewajiban lisensi (`GPL-3.0` khususnya) sebelum merilis turunan komersial tertutup.
-4. **Hak Cipta Pustaka Audio**: Aset CC0 (`103` + `27` SFX) dan paket royalty-free aman untuk proyek komersial sesuai syarat atribusi sumbernya. Koleksi `06_Memes_Comedy_Gaming` dan `07_Anime_Voice_SFX` ditujukan sebatas eksperimen pribadi atau konten non-komersial hingga izin pemilik hak cipta diperoleh.
+4. **Hak Cipta Aset Audio & Media**: Pastikan seluruh musik, SFX, dan cuplikan video lokal Anda memiliki izin lisensi yang sah. Hal itu wajib diperiksa sebelum konten dipublikasikan secara komersial.
 5. **Independensi Proyek**: Proyek studio pribadi independen ini tidak berafiliasi dengan Google, Meta, GreenSock, maupun pengembang WeftCut.
 
 ---
