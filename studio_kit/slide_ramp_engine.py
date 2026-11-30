@@ -577,3 +577,92 @@ def render_slide_sequence(
         "mode": mode,
         "clips": clip_reports,
     }
+
+
+def _rotate_overscan_bgr(frame: np.ndarray, angle_deg: float, zoom_extra: float = 1.0) -> np.ndarray:
+    """Rotate frame with diagonal mirror-edge overscan (zero black corners) and crop back to (h, w)."""
+    h, w = frame.shape[:2]
+    diag = math.hypot(w, h)
+    # Minimal uniform scale so rotated frame covers original box, scaled smoothly for lens punch
+    cover_scale = max(diag / max(1.0, float(w)), diag / max(1.0, float(h)), 1.45) * max(1.0, float(zoom_extra))
+    ow = int(math.ceil(w * cover_scale))
+    oh = int(math.ceil(h * cover_scale))
+    resized = cv2.resize(frame, (ow, oh), interpolation=cv2.INTER_CUBIC)
+    mat = cv2.getRotationMatrix2D((ow * 0.5, oh * 0.5), angle_deg, 1.0)
+    rot = cv2.warpAffine(
+        resized,
+        mat,
+        (ow, oh),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_REFLECT_101,
+    )
+    x0 = max(0, (ow - w) // 2)
+    y0 = max(0, (oh - h) // 2)
+    return rot[y0 : y0 + h, x0 : x0 + w]
+
+
+def render_barrel_roll_transition(
+    frames_a: list[np.ndarray],
+    frames_b: list[np.ndarray],
+    *,
+    transition_frames: int = 14,
+    direction: int = 1,
+    rsmb_strength: float = 0.45,
+    chroma_px: float = 2.0,
+) -> list[np.ndarray]:
+    """Local $0 360-degree barrel-roll transition (The ROLL) with mirror-edge overscan and RSMB.
+
+    Sweeps 0 -> 180 deg across the outgoing clip tail and 180 -> 360 deg into the incoming clip head
+    using a quintic S-curve, eliminating black corners via BORDER_REFLECT_101 overscan.
+    """
+    if not frames_a or not frames_b:
+        raise ValueError("frames_a and frames_b must both be non-empty")
+
+    n = max(4, int(transition_frames))
+    half = n // 2
+    tail_n = max(2, half)
+    head_n = max(2, n - tail_n)
+    dir_sign = 1.0 if int(direction) >= 0 else -1.0
+
+    out_frames: list[np.ndarray] = []
+    prev_out: np.ndarray | None = None
+
+    for i in range(n):
+        u = i / max(1, n - 1)
+        curve_u = _scurve(u)
+        angle_deg = dir_sign * (360.0 * curve_u)
+        # Angular speed envelope peaks near u=0.5 (hand-off midpoint)
+        ang_vel = math.sin(math.pi * _clamp01(u)) ** 1.25
+        zoom_punch = 1.0 + 0.14 * ang_vel
+
+        if i < tail_n:
+            src_idx = min(len(frames_a) - 1, int(round((i / max(1, tail_n - 1)) * (len(frames_a) - 1))))
+            base_f = frames_a[src_idx]
+        else:
+            hi = i - tail_n
+            src_idx = min(len(frames_b) - 1, int(round((hi / max(1, head_n - 1)) * (len(frames_b) - 1))))
+            base_f = frames_b[src_idx]
+
+        spun = _rotate_overscan_bgr(base_f, angle_deg, zoom_extra=zoom_punch)
+
+        # Subtle lateral directional smear + chroma split around midpoint cut (90..270 deg)
+        if ang_vel > 0.15 and chroma_px > 0.0:
+            shift = int(round(ang_vel * float(chroma_px) * dir_sign))
+            if shift != 0:
+                b, g, r = cv2.split(spun)
+                r = np.roll(r, shift, axis=1)
+                b = np.roll(b, -shift, axis=1)
+                spun = cv2.merge([b, g, r])
+
+        if prev_out is not None and ang_vel > 0.15 and rsmb_strength > 0.0:
+            spun = apply_optical_flow_rsmb(
+                prev_out,
+                spun,
+                strength=float(rsmb_strength) * (0.35 + 0.85 * ang_vel),
+                num_samples=7,
+            )
+
+        prev_out = spun
+        out_frames.append(spun)
+
+    return out_frames

@@ -185,6 +185,8 @@ def test_authored_studio_files_antislop_clean():
         "references/editorial_classup_study/EDITORIAL_CLASSUP_GUIDE.md",
         "references/narrative_typography_study/NARRATIVE_TYPOGRAPHY_SAFEZONE_GUIDE.md",
         "references/kmn_style_study/SLIDE_RAMP_MANIPULATION_GUIDE.md",
+        "references/veo_flow_bridge_study/VEO_FLOW_PIPELINE_GUIDE.md",
+        "references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md",
         "studio_kit/build_sound_index.py",
         "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
@@ -193,7 +195,9 @@ def test_authored_studio_files_antislop_clean():
         "studio_kit/context_router.py",
         "studio_kit/color_grade.py",
         "studio_kit/safe_zones.py",
+        "studio_kit/rotoscope_engine.py",
         "studio_kit/slide_ramp_engine.py",
+        "studio_kit/veo_bridge.py",
         "studio_kit/tactile_scene_kit.html",
         "studio_kit/narrative_composer.py",
         "studio_kit/narrative_showcase_beat_sheet.json",
@@ -922,6 +926,141 @@ def test_v7_gsap_emil_skills_and_antislop_pixel():
         major = int(ver.split(".")[0])
         assert major >= 4, f"Expected antislop v4+, got {ver}"
         assert (global_antislop.parent / "antislop-pixel" / "SKILL.md").exists(), "Missing global antislop-pixel skill"
+
+
+def test_v7_veo_bridge_and_barrel_roll(tmp_path):
+    import sys
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import slide_ramp_engine as sre
+    import veo_bridge as vb
+
+    assert vb.route_transition_engine("the_roll")["engine"] == "local_free"
+    assert vb.route_transition_engine("the_whip")["engine"] == "local_free"
+    assert vb.route_transition_engine("the_arc")["engine"] == "google_flow_veo_3_1"
+
+    w, h, fps = 320, 180, 24.0
+    frame_a = np.full((h, w, 3), (45, 95, 190), dtype=np.uint8)
+    cv2.rectangle(frame_a, (60, 40), (140, 140), (240, 220, 180), -1)
+    frame_b = np.full((h, w, 3), (175, 120, 40), dtype=np.uint8)
+    cv2.circle(frame_b, (210, 90), 42, (230, 245, 250), -1)
+
+    # 1. Verify local 360 barrel roll preserves bright corners (zero black edges)
+    roll_frames = sre.render_barrel_roll_transition([frame_a] * 8, [frame_b] * 8, transition_frames=12, rsmb_strength=0.4)
+    assert len(roll_frames) == 12
+    for rf in roll_frames:
+        assert rf.shape == (h, w, 3)
+        tl_mean = float(rf[:12, :12].mean())
+        br_mean = float(rf[-12:, -12:].mean())
+        assert tl_mean > 20.0 and br_mean > 20.0, f"Black corner detected in barrel roll: tl={tl_mean}, br={br_mean}"
+
+    # 2. Write 3 synthetic MP4s: clip_a, veo_raw (3 static start frames + morph + 3 static end frames), clip_b
+    def _write_mp4(frames, path):
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        vw = cv2.VideoWriter(str(path), fourcc, fps, (w, h))
+        try:
+            for f in frames:
+                vw.write(f)
+        finally:
+            vw.release()
+
+    clip_a_p = tmp_path / "clip_a.mp4"
+    clip_b_p = tmp_path / "clip_b.mp4"
+    veo_p = tmp_path / "veo_raw.mp4"
+    _write_mp4([frame_a] * 12, clip_a_p)
+    _write_mp4([frame_b] * 12, clip_b_p)
+    morph = [
+        cv2.addWeighted(frame_a, 1.0 - (i / 15.0), frame_b, i / 15.0, 0)
+        for i in range(1, 16)
+    ]
+    _write_mp4([frame_a] * 4 + morph + [frame_b] * 4, veo_p)
+
+    # 3. Prepare bridge -> endpoint PNGs + preview + gated manifest
+    prep = vb.prepare_bridge(
+        clip_a_p,
+        clip_b_p,
+        tmp_path / "prep",
+        style="the_arc",
+        bridge_id="b01",
+        subject_hint="person at desk",
+    )
+    assert Path(prep["start_frame_png"]).exists()
+    assert Path(prep["end_frame_png"]).exists()
+    assert Path(prep["endpoints_preview_jpg"]).exists()
+    assert Path(prep["manifest_path"]).exists()
+    assert prep["credit_gate"]["requires_user_approval"] is True
+
+    # 4. Stitch bridge -> trims static entry/exit frames, welds MP4, produces 6-tile seam audit sheet
+    out_mp4 = tmp_path / "welded.mp4"
+    stitched = vb.stitch_bridge(
+        clip_a_p,
+        veo_p,
+        clip_b_p,
+        out_mp4,
+        start_frame_png=prep["start_frame_png"],
+        end_frame_png=prep["end_frame_png"],
+        target_bridge_s=0.6,
+        lut_preset="gaku_filmic_teal",
+    )
+    assert Path(stitched["out_mp4"]).exists()
+    assert Path(stitched["seam_audit_sheet"]).exists()
+    assert stitched["trim_info"]["trim_in_frames"] >= 1
+    assert stitched["trim_info"]["trim_out_frames"] >= 1
+    probed = vb.probe_video(out_mp4)
+    assert probed["width"] == w and probed["height"] == h and probed["duration_s"] > 1.0
+
+
+def test_v8_local_rotoscope_router_and_guided_filter(tmp_path):
+    import sys
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import rotoscope_engine as re_mod
+    import veo_bridge as vb
+
+    assert re_mod.route_rotoscope("human")["engine"] == "rvm_mobilenetv3"
+    assert re_mod.route_rotoscope("human", multi_person=True)["engine"] == "sam2_1_hiera_tiny"
+    assert re_mod.route_rotoscope("object")["engine"] == "sam2_1_hiera_tiny"
+
+    assert vb.route_transition_engine("the_set")["engine"] == "local_free"
+    assert vb.route_transition_engine("the_set", relighting_required=True)["engine"] == "google_flow_veo_3_1"
+
+    # Verify OpenCV Guided Filter produces intermediate smooth alpha along high-contrast boundaries
+    frame = np.zeros((160, 240, 3), dtype=np.uint8)
+    frame[:, :] = (30, 40, 50)
+    frame[40:120, 70:170] = (210, 220, 230)
+    hard_mask = np.zeros((160, 240), dtype=np.uint8)
+    hard_mask[40:120, 70:170] = 255
+    refined = re_mod.refine_mask_guided(frame, hard_mask, radius=5, eps=1e-3, feather_px=0.8)
+    assert refined.shape == (160, 240)
+    assert int(refined[80, 120]) == 255
+    assert int(refined[10, 10]) == 0
+    assert np.any((refined > 0) & (refined < 255)), "Expected smooth edge alpha band from Guided Filter"
+
+    # Verify click grid preview helper on synthetic video
+    clip_p = tmp_path / "grid_src.mp4"
+    vw = cv2.VideoWriter(str(clip_p), cv2.VideoWriter_fourcc(*"mp4v"), 24.0, (320, 180))
+    try:
+        vw.write(cv2.resize(frame, (320, 180)))
+    finally:
+        vw.release()
+    grid_meta = re_mod.make_click_grid_preview(clip_p, tmp_path / "grid.jpg", frame_idx=0, work_width=480)
+    assert Path(grid_meta["out_jpg"]).exists() and grid_meta["width"] == 480
+
+    # Verify visual proof sheets & CUDA venv when configured on Drive D:
+    assert (ROOT / "studio_kit" / "renders" / "roto_rvm_proof_sheet.jpg").exists()
+    assert (ROOT / "studio_kit" / "renders" / "roto_sam2_proof_sheet.jpg").exists()
+    if re_mod.ROTO_VENV_PY.exists():
+        cuda_chk = subprocess.run(
+            [str(re_mod.ROTO_VENV_PY), "-c", "import torch; assert torch.cuda.is_available()"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert cuda_chk.returncode == 0, f"roto_venv CUDA check failed: {cuda_chk.stderr}"
 
 
 def test_v6_slide_ramp_and_footage_manipulation_engine():

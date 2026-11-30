@@ -52,6 +52,8 @@ Execute steps strictly in order. Do not skip directly to pixel rendering.
    - Run live Playwright `safe_zones.audit_html_safe_zones(...)` (`0` collisions required).
 6. **Assemble & Render:**
    - Render via `studio_kit/narrative_composer.py`, `WeftCut MCP` (`driving-weftcut`), `OneTake`, or `HyperFrames` using Windows Chrome GPU flags (`--use-gl=angle --use-angle=d3d11 --enable-webgl --ignore-gpu-blocklist`) on drive `D:`.
+   - Prefer `$0` local separation FIRST via `studio_kit/rotoscope_engine.py` (commercial-safe GPU stack in `tools/roto_venv`: `RVM MobileNetV3` FP16 for single humans `<150 MiB VRAM` and `SAM 2.1 Hiera Tiny` `float16` + CPU offload + Guided Filter for arbitrary objects/products `<800 MiB VRAM`) so Depth Sandwich typography, occlusion wipes, and standard `the_set` background swaps spend **0 Google Flow credits**.
+   - Reserve `studio_kit/veo_bridge.py prepare` + Chrome `--autoConnect` Google Flow Veo 3.1 strictly for transitions that require unseen 3D camera paths or dramatic relighting (`the_arc`, `the_seamless`, `the_set` with `relighting_required=True`), always pausing for explicit user Flow-credit approval before Generate and welding via `veo_bridge.py stitch`.
 7. **Dual Verification Before Handoff:**
    - Run `studio_kit/acoustic_audit.py` under the matching loudness/spectral profile.
    - Generate contact sheet + `audio_arc` and visually inspect EVERY proof sheet via `read_file` to catch contrast issues, framing crops, or motion glitches before replying.
