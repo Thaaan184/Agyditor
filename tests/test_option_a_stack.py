@@ -189,10 +189,15 @@ def test_authored_studio_files_antislop_clean():
         "references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md",
         "references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md",
         "references/v10_craft_and_broll_study/STUDIO_V10_CRAFT_MOTION_BROLL_GUIDE.md",
+        "references/v11_dom_tracking_review_study/STUDIO_V11_DOM_TRACKING_REVIEW_GUIDE.md",
         "studio_kit/build_sound_index.py",
         "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
         "studio_kit/broll_planner.py",
+        "studio_kit/takes_dom.py",
+        "studio_kit/motion_tracker.py",
+        "studio_kit/review_viewer.py",
+        "studio_kit/review_viewer.html",
         "studio_kit/acoustic_audit.py",
         "studio_kit/sound_engine.py",
         "studio_kit/context_router.py",
@@ -1667,6 +1672,250 @@ def test_v10_broll_planner_spotting_anti_overuse_and_approval_gate(tmp_path):
     assert any("B-roll confirmation gate" in e for e in res_blocked["errors"])
     gated_sheet["broll_plan_approved"] = True
     assert beat_sheet.validate_beat_sheet(gated_sheet)["ok"] is True
+
+
+def test_v11_takes_dom_packed_md_timeline_view_and_microfade_roughcut(tmp_path):
+    import sys
+    import wave
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import takes_dom as td
+
+    # 1. Generate synthetic 3.6s MP4 with active audio tone in [0.1..1.1] and [2.2..3.3] + clear silence gap [1.1..2.2]
+    sr = 16000
+    dur_s = 3.6
+    t = np.linspace(0.0, dur_s, int(sr * dur_s), endpoint=False)
+    env = np.where(((t >= 0.1) & (t <= 1.1)) | ((t >= 2.2) & (t <= 3.3)), 0.45, 0.0)
+    pcm = (np.sin(2.0 * np.pi * 240.0 * t) * env * 32767.0).astype(np.int16)
+
+    wav_src = tmp_path / "speech_sim.wav"
+    with wave.open(str(wav_src), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+
+    vid_src = tmp_path / "take_01.mp4"
+    subprocess.run(
+        [
+            str(ROOT / "bin" / "ffmpeg.exe"),
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=#1B3B2B:s=320x180:r=24:d=3.6",
+            "-i",
+            str(wav_src),
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-shortest",
+            str(vid_src),
+        ],
+        check=True,
+    )
+
+    acc = td.detect_optional_accelerators()
+    assert acc["faster_whisper"] is True and acc["librosa"] is True and acc["ffmpeg"] is True
+
+    fake_words = [
+        {"word": "Halo", "start": 0.15, "end": 0.45, "prob": 0.98},
+        {"word": "semua", "start": 0.50, "end": 0.95, "prob": 0.96},
+        {"word": "umm", "start": 2.25, "end": 2.45, "prob": 0.90},
+        {"word": "lanjut", "start": 2.55, "end": 3.20, "prob": 0.97},
+    ]
+    analyzed = td.analyze_take(vid_src, words=fake_words, work_dir=tmp_path / "dom_work", transcribe_if_missing=False)
+    assert len(analyzed["silence_gaps"]) >= 1
+    assert len(analyzed["keep_segments"]) >= 2
+    assert len(analyzed["filler_hits"]) == 1 and analyzed["filler_hits"][0]["word"] == "umm"
+
+    packed_md = tmp_path / "takes_packed.md"
+    md_text = td.build_takes_packed_md([analyzed], out_md=packed_md)
+    assert packed_md.exists()
+    assert "[GAP" in md_text and '[FILLER: "umm"' in md_text
+    assert "\u2014" not in md_text and "\u2013" not in md_text
+
+    tlv = td.render_timeline_view(
+        vid_src,
+        tmp_path / "timeline_view.png",
+        words=analyzed["words"],
+        silence_gaps=analyzed["silence_gaps"],
+        filler_hits=analyzed["filler_hits"],
+        num_thumbs=6,
+        wav_path=analyzed["wav_path"],
+    )
+    assert Path(tlv["out_png"]).exists() and Path(tlv["out_png"]).stat().st_size > 10_000
+
+    cut = td.render_rough_cut(vid_src, analyzed["keep_segments"], tmp_path / "rough_cut.mp4", audio_fade_s=0.03)
+    assert Path(cut["out_mp4"]).exists()
+    assert cut["removed_s"] > 0.5
+    assert cut["output_duration_s"] < 3.0
+
+
+def test_v11_motion_tracker_point_bbox_and_keyframe_rig_export(tmp_path):
+    import sys
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import motion_tracker as mt
+
+    w, h, fps = 320, 180, 24.0
+    vid_p = tmp_path / "moving_target.mp4"
+    vw = cv2.VideoWriter(str(vid_p), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+    try:
+        for i in range(18):
+            frame = np.full((h, w, 3), (35, 38, 44), dtype=np.uint8)
+            cx = int(75 + i * 7)
+            cy = int(90 - i * 1)
+            # High-contrast textured target moving smoothly left-to-right
+            cv2.rectangle(frame, (cx - 22, cy - 22), (cx + 22, cy + 22), (240, 235, 220), -1)
+            cv2.rectangle(frame, (cx - 12, cy - 12), (cx + 12, cy + 12), (25, 90, 210), -1)
+            cv2.circle(frame, (cx, cy), 5, (18, 18, 22), -1)
+            vw.write(frame)
+    finally:
+        vw.release()
+
+    res = mt.track_point_or_bbox(
+        vid_p,
+        init_point_norm=(75 / w, 90 / h),
+        box_size_norm=0.16,
+        smooth_alpha=0.8,
+        out_dir=tmp_path / "track_out",
+        track_id="target_01",
+    )
+    assert res["frame_count"] == 18
+    assert res["mean_confidence"] >= 0.5
+    assert Path(res["track_json_path"]).exists()
+    assert Path(res["qa_sheet_path"]).exists()
+    # Target moved noticeably right (+119 px across 17 steps)
+    assert res["frames"][-1]["cx_px"] - res["frames"][0]["cx_px"] > 70.0
+    rig = res["keyframe_rig_tracks"]
+    assert len(rig["x"]) == 18 and len(rig["y"]) == 18 and len(rig["scale"]) == 18 and len(rig["rotationDeg"]) == 18
+
+
+def test_v11_review_viewer_http_range_selection_and_tracker_sam2_bridge(tmp_path):
+    import sys
+    import threading
+    import urllib.request
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import review_viewer as rv
+    import motion_tracker as mt
+
+    w, h, fps = 320, 180, 24.0
+    vid_p = tmp_path / "review_clip.mp4"
+    vw = cv2.VideoWriter(str(vid_p), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+    try:
+        for i in range(12):
+            frame = np.full((h, w, 3), (40 + i * 6, 60, 85), dtype=np.uint8)
+            cv2.rectangle(frame, (90 + i * 4, 50), (150 + i * 4, 130), (245, 220, 170), -1)
+            vw.write(frame)
+    finally:
+        vw.release()
+
+    server, info = rv.create_review_server(vid_p, project_dir=tmp_path, host="127.0.0.1", port=0)
+    th = threading.Thread(target=server.serve_forever, daemon=True)
+    th.start()
+    try:
+        base = info["url"].rstrip("/")
+        with urllib.request.urlopen(f"{base}/") as r_html:
+            assert r_html.status == 200
+            html = r_html.read().decode("utf-8")
+            assert "AGY Frame Review" in html
+
+        with urllib.request.urlopen(f"{base}/api/meta") as r_meta:
+            meta = json.loads(r_meta.read().decode("utf-8"))
+            assert meta["width"] == w and meta["height"] == h
+
+        # Verify HTTP Range streaming returns 206 Partial Content
+        req_rng = urllib.request.Request(f"{base}/video", headers={"Range": "bytes=0-1023"})
+        with urllib.request.urlopen(req_rng) as r_vid:
+            assert r_vid.status == 206
+            assert "bytes 0-" in r_vid.headers.get("Content-Range", "")
+            assert len(r_vid.read()) > 0
+
+        # Persist mixed annotations via POST /api/selection
+        payload = {
+            "annotations": [
+                {
+                    "id": "a1",
+                    "frame": 0,
+                    "time_s": 0.0,
+                    "tag": "track_object",
+                    "note": "Pin callout to moving bright panel",
+                    "bbox_norm": [0.25, 0.25, 0.50, 0.75],
+                    "point_norm": [0.375, 0.5],
+                },
+                {
+                    "id": "a2",
+                    "frame": 0,
+                    "time_s": 0.0,
+                    "tag": "sam2_include",
+                    "note": "Subject center",
+                    "point_norm": [0.375, 0.5],
+                },
+                {
+                    "id": "a3",
+                    "frame": 0,
+                    "time_s": 0.0,
+                    "tag": "sam2_exclude",
+                    "note": "Background wall",
+                    "point_norm": [0.05, 0.05],
+                },
+                {
+                    "id": "a4",
+                    "frame": 4,
+                    "time_s": 0.167,
+                    "tag": "use_opsi_2",
+                    "note": "Move title to upper-left corner",
+                    "point_norm": [0.2, 0.2],
+                },
+            ]
+        }
+        req_post = urllib.request.Request(
+            f"{base}/api/selection",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_post) as r_post:
+            assert r_post.status == 200
+            saved = json.loads(r_post.read().decode("utf-8"))
+            assert len(saved["annotations"]) == 4
+
+        sel_file = tmp_path / "selection.json"
+        assert sel_file.exists()
+
+        # Verify selection.json bridges cleanly into SAM 2.1 + motion_tracker.py + revision queue
+        targets = mt.load_selection_targets(sel_file, sam2_work_width=960)
+        assert len(targets["tracker_targets"]) == 1
+        assert targets["sam2_export"]["labels"] == [1, 0]
+        assert len(targets["sam2_export"]["points_work_px"]) == 2
+        assert len(targets["revision_notes"]) == 1
+
+        tgt = targets["tracker_targets"][0]
+        tr_res = mt.track_point_or_bbox(
+            vid_p,
+            init_bbox_norm=tgt["bbox_norm"],
+            start_frame=tgt["frame"],
+            out_dir=tmp_path / "sel_track",
+        )
+        assert tr_res["frame_count"] == 12
+        assert Path(tr_res["qa_sheet_path"]).exists()
+    finally:
+        server.shutdown()
+        server.server_close()
+        th.join(timeout=3.0)
+
 
 
 

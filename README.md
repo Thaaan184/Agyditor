@@ -11,13 +11,13 @@ Bagian utama: [Ruang Lingkup](#ruang-lingkup-studio) · [Bukti Hasil](#bukti-has
 
 ## Ruang lingkup studio
 
-Pada tahap editorial, proyek diawali tanya jawab brief kreatif, termasuk tingkat intensitas rotoscope serta konfirmasi B-roll lewat `broll_planner.py`. Router konteks memilih gaya yang cocok dari tujuh profil bawaan. Validator beat sheet lalu mengecek variasi durasi shot, rotasi lima pola penempatan teks, ketahanan visual B-roll, serta jeda napas. Ritme tontonan tetap hidup.
+Pada tahap editorial, proyek diawali tanya jawab brief kreatif, termasuk tingkat intensitas rotoscope serta konfirmasi B-roll lewat `broll_planner.py`. Router konteks memilih gaya yang cocok dari tujuh profil bawaan, sementara `takes_dom.py` merapikan potongan awal rekaman bicara tanpa bergantung pada transkripsi cloud. Validator beat sheet lalu mengecek variasi durasi shot, rotasi lima pola penempatan teks, ketahanan visual B-roll, serta jeda napas. Ritme tontonan tetap hidup.
 
 Urutan kerjanya tetap rapi di lokal. Urusan sound design dikerjakan pada lima jalur terpisah: vokal, room-tone ruangan, foley, transisi, dan musik latar. Mixer memangkas frekuensi musik di bawah dialog secara otomatis, melepas ekor reverb Great Hall ketika musik berhenti, serta menjaga jeda hening supaya suaranya tetap lega sebelum diaudit otomatis pada tahap akhir. Loudness dan spektralnya terjaga.
 
 Di sisi visual, pelat footage melewati clean-plate LUT terlebih dahulu sebelum teks ditumpuk supaya kontras tetap tajam. Seluruh tipografi memakai font lokal dari dalam repositori dan berpindah posisi secara spasial mengikuti alur cerita. Playwright memeriksa koordinat overlay langsung di DOM terhadap batas aman vertikal (`9:16`) maupun layar lebar (`16:9`).
 
-Untuk gerak dan transisi, WeftCut bekerja bersama HyperFrames, GSAP, Three.js, optical-flow speed ramp, serta rotoscoping GPU lokal lengkap dengan audit kebersihan matte pada GPU `4 GB`. Gerak kamera reguler tetap dihitung lokal. Jembatan opsional Google Flow Veo 3.1 lewat Chrome `--autoConnect` hanya aktif sebagai pengisi celah frame singkat (`extend_handle` atau klip berjangkar sama) untuk melindungi kuota akun Anda. Kuota tetap aman.
+Untuk gerak dan transisi, WeftCut bekerja bersama HyperFrames, GSAP, Three.js, pelacak objek 2D (`motion_tracker.py`), optical-flow speed ramp, serta rotoscoping GPU lokal lengkap dengan audit kebersihan matte pada GPU `4 GB`. Gerak kamera reguler tetap dihitung lokal. Jembatan opsional Google Flow Veo 3.1 lewat Chrome `--autoConnect` hanya aktif sebagai pengisi celah frame singkat (`extend_handle` atau klip berjangkar sama) untuk melindungi kuota akun Anda. Peninjauan revisi visual pun langsung dilakukan lewat `review_viewer.py` berbasis `selection.json`. Kuota tetap aman.
 
 ```mermaid
 flowchart LR
@@ -59,13 +59,13 @@ Semua aturan produksi, skrip studio, motif WeftCut, dan pengujian tersusun pada 
 | Jalur | Fungsi di Dalam Studio |
 | :--- | :--- |
 | [GEMINI.md](GEMINI.md) & [DESIGN.md](DESIGN.md) | Doktrin anti-slop, target hardware PC lokal, serta 7 profil gaya editorial |
-| `studio_kit/` | Modul editorial (`context_router.py`, `beat_sheet.py`, `broll_planner.py`, `checkpoint_manager.py`, `brand_vars.py`, `stock_fetcher.py`), audio 5-stem (`sound_engine.py`, `acoustic_audit.py`, `build_sound_index.py`), dan visual/GPU (`color_grade.py`, `safe_zones.py`, `slide_ramp_engine.py`, `rotoscope_engine.py`, `veo_bridge.py`, `occlusion_cutout.py`, `narrative_composer.py`, `motion_primitives.js`, `keyframe_rig.js`, `optical_stage.js`) |
+| `studio_kit/` | Modul editorial (`context_router.py`, `beat_sheet.py`, `broll_planner.py`, `takes_dom.py`, `checkpoint_manager.py`, `brand_vars.py`, `stock_fetcher.py`), audio 5-stem (`sound_engine.py`, `acoustic_audit.py`, `build_sound_index.py`), dan visual/GPU (`color_grade.py`, `safe_zones.py`, `slide_ramp_engine.py`, `motion_tracker.py`, `review_viewer.py`, `rotoscope_engine.py`, `veo_bridge.py`, `occlusion_cutout.py`, `narrative_composer.py`, `motion_primitives.js`, `keyframe_rig.js`, `optical_stage.js`) |
 | `studio_kit/motifs/` | Enam starter motif WeftCut (`apple-follower-reveal`, `cylinder-3d-orbit`, `ghost-echo-kinetic`, `kinetic-3d-spatial`, `rolling-cylinder-slot`, `signature-glow-trim`) |
 | `.agents/skills/` | Paket skill `directing-agy-video`, `managing-video-brand`, `hyperframes*`, `threejs-*`, lima modul `gsap-*`, `choreograph`, `improve-animations`, `animation-vocabulary`, dan `driving-weftcut` |
-| `tests/test_option_a_stack.py` | Suite regresi dengan `30` kasus uji |
+| `tests/test_option_a_stack.py` | Suite regresi dengan `33` kasus uji |
 
 <details>
-<summary>Catatan kajian teknis v1 sampai v10 di folder references/.</summary>
+<summary>Catatan kajian teknis v1 sampai v11 di folder references/.</summary>
 
 | Versi | Catatan |
 | :---: | :--- |
@@ -79,6 +79,7 @@ Semua aturan produksi, skrip studio, motif WeftCut, dan pengujian tersusun pada 
 | v8 | [LOCAL_ROTOSCOPE_GUIDE.md](references/rotoscope_local_study/LOCAL_ROTOSCOPE_GUIDE.md) |
 | v9 | [STUDIO_V9_FUNCTIONAL_UPGRADES.md](references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md) |
 | v10 | [STUDIO_V10_CRAFT_MOTION_BROLL_GUIDE.md](references/v10_craft_and_broll_study/STUDIO_V10_CRAFT_MOTION_BROLL_GUIDE.md) |
+| v11 | [STUDIO_V11_DOM_TRACKING_REVIEW_GUIDE.md](references/v11_dom_tracking_review_study/STUDIO_V11_DOM_TRACKING_REVIEW_GUIDE.md) |
 
 </details>
 
@@ -115,7 +116,7 @@ tools\roto_venv\Scripts\pip.exe install torch torchvision --index-url https://do
 tools\roto_venv\Scripts\pip.exe install transformers av opencv-python pillow numpy
 ```
 
-Untuk jembatan opsional ke Google Flow Veo 3.1, buka Chrome memakai profil pribadi dengan `--remote-debugging-port=9222` dan aktifkan `--autoConnect` pada `chrome-devtools-mcp`. Terakhir, pastikan seluruh `30` kasus uji lulus.
+Untuk jembatan opsional ke Google Flow Veo 3.1, buka Chrome memakai profil pribadi dengan `--remote-debugging-port=9222` dan aktifkan `--autoConnect` pada `chrome-devtools-mcp`. Terakhir, pastikan seluruh `33` kasus uji lulus.
 
 ```powershell
 python -m pytest tests\test_option_a_stack.py -v

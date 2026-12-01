@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGY Video Studio: Frame Review &amp; Selection Inspector</title>
+  <style>
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("/fonts/InterTight-Latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/fonts/JetBrainsMono-Latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-stage: #18181B;
+      --bg-bar: #202024;
+      --border-dark: #3F3F46;
+      --ink-light: #F8FAFC;
+      --ink-muted-dark: #D4D4D8;
+      --paper: #F4EFE6;
+      --paper-card: #FAF7F0;
+      --ink-dark: #18181B;
+      --ink-muted-light: #3F3F46;
+      --cutting-mat: #1B3B2B;
+      --cutting-mat-hover: #244F39;
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --danger: #B91C1C;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter Tight", sans-serif;
+      background: var(--bg-stage);
+      color: var(--ink-light);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      background: var(--bg-bar);
+      border-bottom: 1px solid var(--border-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .pill-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: #27272A;
+      border: 1px solid var(--border-dark);
+      color: var(--ink-light);
+    }
+
+    .shortcuts-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted-dark);
+    }
+    .shortcuts-strip kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #27272A;
+      border: 1px solid #52525B;
+      color: var(--ink-light);
+    }
+
+    main.workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    section.stage-pane {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090B;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .media-box {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    video#player {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 210px);
+      background: #000000;
+    }
+
+    canvas#overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .transport-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+    }
+
+    .btn-dark {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid #52525B;
+      background: #27272A;
+      color: var(--ink-light);
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: #3F3F46; }
+    .btn-dark.active-mode {
+      background: var(--amber);
+      border-color: var(--amber-bright);
+      color: #18181B;
+      font-weight: 700;
+    }
+
+    input#scrubber {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    aside.inspector-pane {
+      background: var(--paper);
+      color: var(--ink-dark);
+      border-left: 2px solid #D6CFC2;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    aside.inspector-pane h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid #D6CFC2;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label.field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select,
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      font-family: "Inter Tight", sans-serif;
+      font-size: 14px;
+      padding: 8px 10px;
+      border: 1px solid #A8A29E;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+    }
+
+    .draft-readout {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: #EDE7DC;
+      color: var(--ink-dark);
+      border: 1px solid #D6CFC2;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mat {
+      flex: 1;
+      font-family: "Inter Tight", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: none;
+      background: var(--cutting-mat);
+      color: #F8FAFC;
+      cursor: pointer;
+    }
+    .btn-mat:hover { background: var(--cutting-mat-hover); }
+
+    .btn-paper {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #78716C;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+    .btn-paper:hover { background: #F5F0E6; }
+
+    .btn-danger-sm {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--danger);
+      background: #FEF2F2;
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    ul.ann-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    li.ann-item {
+      background: #FFFFFF;
+      border: 1px solid #D6CFC2;
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ann-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #1B3B2B;
+      color: #F8FAFC;
+    }
+
+    pre#cliExport {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      background: #18181B;
+      color: #F8FAFC;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .status-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #1B3B2B;
+      font-weight: 700;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <span>AGY Frame Review</span>
+      <span id="metaName" class="pill-mono">loading...</span>
+      <span id="frameClock" class="pill-mono">F 0000 | 0.000s</span>
+      <span id="metaFps" class="pill-mono">30 fps</span>
+    </div>
+    <div class="shortcuts-strip" aria-label="Keyboard shortcuts">
+      <span><kbd>Space</kbd> Play</span>
+      <span><kbd>Left/Right</kbd> 1f</span>
+      <span><kbd>Shift+Arrow</kbd> 10f</span>
+      <span><kbd>B</kbd> Box</span>
+      <span><kbd>P</kbd> Pin</span>
+      <span><kbd>S</kbd> Save</span>
+      <span><kbd>Esc</kbd> Clear</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-pane">
+      <div class="canvas-wrap">
+        <div class="media-box">
+          <video id="player" src="/video" preload="metadata"></video>
+          <canvas id="overlay"></canvas>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <button id="btnPlay" class="btn-dark" type="button">Play</button>
+        <button id="btnPrev" class="btn-dark" type="button">-1f</button>
+        <button id="btnNext" class="btn-dark" type="button">+1f</button>
+        <input id="scrubber" type="range" min="0" max="1" step="0.001" value="0" aria-label="Timeline scrubber">
+        <button id="btnModeBox" class="btn-dark active-mode" type="button">Mode: Box (B)</button>
+        <button id="btnModePin" class="btn-dark" type="button">Mode: Pin (P)</button>
+      </div>
+    </section>
+
+    <aside class="inspector-pane">
+      <h2>Annotation &amp; Tracker Inspector</h2>
+
+      <div class="card">
+        <label class="field-label" for="tagSelect">Annotation Tag</label>
+        <select id="tagSelect">
+          <option value="revise_layout">revise_layout (Revision note / framing)</option>
+          <option value="use_opsi_2">use_opsi_2 (Switch to Opsi 2 alternative)</option>
+          <option value="cut_here">cut_here (Trim / cut mark)</option>
+          <option value="track_object">track_object (Export to motion_tracker.py)</option>
+          <option value="sam2_include">sam2_include (SAM 2.1 positive point +)</option>
+          <option value="sam2_exclude">sam2_exclude (SAM 2.1 negative point -)</option>
+        </select>
+
+        <label class="field-label" for="noteInput">Note / Revision Instruction</label>
+        <textarea id="noteInput" rows="2" placeholder="Example: Shift title cleanly to upper-left shoulder space"></textarea>
+
+        <div id="draftCoords" class="draft-readout">Click or drag on the video canvas at the target frame.</div>
+
+        <div class="row-actions">
+          <button id="btnAddAnn" class="btn-paper" type="button">Add Annotation</button>
+          <button id="btnClearDraft" class="btn-paper" type="button">Clear Draft</button>
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <button id="btnSaveJson" class="btn-mat" type="button">Save selection.json (S)</button>
+      </div>
+      <div id="statusMsg" class="status-line" role="status"></div>
+
+      <div class="card">
+        <label class="field-label">Saved Annotations (<span id="annCount">0</span>)</label>
+        <ul id="annList" class="ann-list"></ul>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Tracker &amp; SAM 2.1 CLI Snippet</label>
+        <pre id="cliExport"># Add track_object or sam2_include points, then save.</pre>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const player = document.getElementById("player");
+    const canvas = document.getElementById("overlay");
+    const ctx = canvas.getContext("2d");
+    const scrubber = document.getElementById("scrubber");
+    const frameClock = document.getElementById("frameClock");
+    const metaName = document.getElementById("metaName");
+    const metaFps = document.getElementById("metaFps");
+    const tagSelect = document.getElementById("tagSelect");
+    const noteInput = document.getElementById("noteInput");
+    const draftCoords = document.getElementById("draftCoords");
+    const annList = document.getElementById("annList");
+    const annCount = document.getElementById("annCount");
+    const cliExport = document.getElementById("cliExport");
+    const statusMsg = document.getElementById("statusMsg");
+    const btnModeBox = document.getElementById("btnModeBox");
+    const btnModePin = document.getElementById("btnModePin");
+
+    let meta = { video_name: "video.mp4", width: 1920, height: 1080, fps: 30, duration_s: 1 };
+    let annotations = [];
+    let drawMode = "box";
+    let dragging = false;
+    let dragStart = null;
+    let draftBbox = null;
+    let draftPoint = null;
+
+    function currentFrame() {
+      return Math.max(0, Math.round((player.currentTime || 0) * (meta.fps || 30)));
+    }
+
+    function setMode(mode) {
+      drawMode = mode;
+      btnModeBox.classList.toggle("active-mode", mode === "box");
+      btnModePin.classList.toggle("active-mode", mode === "pin");
+    }
+
+    function syncCanvasSize() {
+      const rect = player.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
+        redraw();
+      }
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function redraw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cf = currentFrame();
+
+      for (const ann of annotations) {
+        if (Math.abs((ann.frame || 0) - cf) > 1) continue;
+        const isExclude = ann.tag === "sam2_exclude";
+        const color = isExclude ? "#EF4444" : (ann.tag === "sam2_include" ? "#22C55E" : "#D97706");
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.5;
+        if (ann.bbox_norm) {
+          const [x0, y0, x1, y1] = ann.bbox_norm;
+          const rx = x0 * canvas.width;
+          const ry = y0 * canvas.height;
+          const rw = (x1 - x0) * canvas.width;
+          const rh = (y1 - y0) * canvas.height;
+          ctx.strokeRect(rx, ry, rw, rh);
+          ctx.fillRect(rx, Math.max(0, ry - 18), Math.min(220, rw + 40), 18);
+          ctx.fillStyle = "#18181B";
+          ctx.font = "700 11px JetBrains Mono, monospace";
+          ctx.fillText(`${ann.tag} #${ann.frame}`, rx + 4, Math.max(13, ry - 5));
+        } else if (ann.point_norm) {
+          const px = ann.point_norm[0] * canvas.width;
+          const py = ann.point_norm[1] * canvas.height;
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#F8FAFC";
+          ctx.stroke();
+        }
+      }
+
+      if (draftBbox) {
+        const [x0, y0, x1, y1] = draftBbox;
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x0 * canvas.width, y0 * canvas.height, (x1 - x0) * canvas.width, (y1 - y0) * canvas.height);
+        ctx.restore();
+      } else if (draftPoint) {
+        ctx.save();
+        ctx.fillStyle = "#F59E0B";
+        ctx.strokeStyle = "#F8FAFC";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(draftPoint[0] * canvas.width, draftPoint[1] * canvas.height, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function updateClock() {
+      const f = currentFrame();
+      const t = player.currentTime || 0;
+      const totF = Math.round((meta.duration_s || 0) * (meta.fps || 30));
+      frameClock.textContent = `F ${String(f).padStart(4, "0")} / ${totF} | ${t.toFixed(3)}s`;
+      scrubber.value = String(t);
+      redraw();
+    }
+
+    function renderAnnList() {
+      annCount.textContent = String(annotations.length);
+      annList.innerHTML = "";
+      annotations.forEach((ann, idx) => {
+        const li = document.createElement("li");
+        li.className = "ann-item";
+        const head = document.createElement("div");
+        head.className = "ann-head";
+        const badge = document.createElement("span");
+        badge.className = "tag-badge";
+        badge.textContent = `${ann.tag} @ F${ann.frame}`;
+        const ctrls = document.createElement("div");
+        ctrls.style.display = "flex";
+        ctrls.style.gap = "4px";
+        const btnJump = document.createElement("button");
+        btnJump.className = "btn-paper";
+        btnJump.style.padding = "3px 7px";
+        btnJump.style.fontSize = "11px";
+        btnJump.textContent = "Jump";
+        btnJump.onclick = () => {
+          player.pause();
+          player.currentTime = (ann.frame || 0) / (meta.fps || 30);
+          updateClock();
+        };
+        const btnDel = document.createElement("button");
+        btnDel.className = "btn-danger-sm";
+        btnDel.textContent = "Del";
+        btnDel.onclick = () => {
+          annotations.splice(idx, 1);
+          renderAnnList();
+          updateCliSnippet();
+          redraw();
+        };
+        ctrls.appendChild(btnJump);
+        ctrls.appendChild(btnDel);
+        head.appendChild(badge);
+        head.appendChild(ctrls);
+        const noteEl = document.createElement("div");
+        noteEl.style.fontSize = "13px";
+        noteEl.textContent = ann.note || (ann.bbox_norm ? `box ${ann.bbox_norm.join(",")}` : `pt ${ann.point_norm.join(",")}`);
+        li.appendChild(head);
+        li.appendChild(noteEl);
+        annList.appendChild(li);
+      });
+    }
+
+    function updateCliSnippet() {
+      const lines = [];
+      const trackers = annotations.filter((a) => a.tag === "track_object");
+      trackers.forEach((tr, i) => {
+        if (tr.bbox_norm) {
+          lines.push(`python studio_kit\\motion_tracker.py track <video> out_track --bbox ${tr.bbox_norm.join(",")} --start-frame ${tr.frame} --track-id track_${i + 1}`);
+        } else if (tr.point_norm) {
+          lines.push(`python studio_kit\\motion_tracker.py track <video> out_track --point ${tr.point_norm.join(",")} --start-frame ${tr.frame} --track-id track_${i + 1}`);
+        }
+      });
+      const samPts = annotations.filter((a) => a.tag === "sam2_include" || a.tag === "sam2_exclude");
+      if (samPts.length) {
+        const scale = 960 / Math.max(1, meta.width || 1920);
+        const pts = samPts.map((a) => {
+          const p = a.point_norm || [(a.bbox_norm[0] + a.bbox_norm[2]) / 2, (a.bbox_norm[1] + a.bbox_norm[3]) / 2];
+          return [Math.round(p[0] * (meta.width || 1920) * scale), Math.round(p[1] * (meta.height || 1080) * scale)];
+        });
+        const lbls = samPts.map((a) => (a.tag === "sam2_include" ? 1 : 0));
+        const sf = Math.min(...samPts.map((a) => a.frame || 0));
+        lines.push(`tools\\roto_venv\\Scripts\\python.exe studio_kit\\rotoscope_engine.py sam2 <video> out_roto --start-frame ${sf} --points-json '${JSON.stringify(pts)}' --labels-json '${JSON.stringify(lbls)}'`);
+      }
+      cliExport.textContent = lines.length ? lines.join("\n\n") : "# Add track_object or sam2_include points, then save selection.json.";
+    }
+
+    function stepFrames(delta) {
+      player.pause();
+      const fps = meta.fps || 30;
+      const nextT = Math.max(0, Math.min(player.duration || meta.duration_s || 0, (currentFrame() + delta) / fps));
+      player.currentTime = nextT;
+      updateClock();
+    }
+
+    canvas.addEventListener("mousedown", (ev) => {
+      player.pause();
+      const rect = canvas.getBoundingClientRect();
+      const nx = clamp01((ev.clientX - rect.left) / Math.max(1, rect.width));
+      const ny = clamp01((ev.clientY - rect.top) / Math.max(1, rect.height));
+      if (drawMode === "pin") {
+        draftPoint = [Number(nx.toFixed(4)), Number(ny.toFixed(4))];
+        draftBbox = null;
+        draftCoords.textContent = `Pin @ F${currentFrame()} (${draftPoint[0]}, ${draftPoint[1]})`;
+        redraw();
+      } else {
+        dragging = true;
+        dragStart = [nx, ny];
+        draftPoint = null;
+      }
+    });
+
+    canvas.addEventListener("mousemove", (ev) => {
+      if (!dragging || !dragStart) return;
+      const rect = canvas.getBoundingClientRect();
+      const nx = clamp01((ev.clientX - rect.left) / Math.max(1, rect.width));
+      const ny = clamp01((ev.clientY - rect.top) / Math.max(1, rect.height));
+      draftBbox = [
+        Number(Math.min(dragStart[0], nx).toFixed(4)),
+        Number(Math.min(dragStart[1], ny).toFixed(4)),
+        Number(Math.max(dragStart[0], nx).toFixed(4)),
+        Number(Math.max(dragStart[1], ny).toFixed(4)),
+      ];
+      redraw();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!dragging) return;
+      dragging = false;
+      if (draftBbox && (draftBbox[2] - draftBbox[0] < 0.01 || draftBbox[3] - draftBbox[1] < 0.01)) {
+        draftPoint = [draftBbox[0], draftBbox[1]];
+        draftBbox = null;
+        draftCoords.textContent = `Pin @ F${currentFrame()} (${draftPoint[0]}, ${draftPoint[1]})`;
+      } else if (draftBbox) {
+        draftCoords.textContent = `Box @ F${currentFrame()} [${draftBbox.join(", ")}]`;
+      }
+      redraw();
+    });
+
+    document.getElementById("btnPlay").onclick = () => (player.paused ? player.play() : player.pause());
+    document.getElementById("btnPrev").onclick = () => stepFrames(-1);
+    document.getElementById("btnNext").onclick = () => stepFrames(1);
+    btnModeBox.onclick = () => setMode("box");
+    btnModePin.onclick = () => setMode("pin");
+    scrubber.oninput = () => {
+      player.pause();
+      player.currentTime = Number(scrubber.value);
+      updateClock();
+    };
+
+    document.getElementById("btnClearDraft").onclick = () => {
+      draftBbox = null;
+      draftPoint = null;
+      draftCoords.textContent = "Draft cleared.";
+      redraw();
+    };
+
+    document.getElementById("btnAddAnn").onclick = () => {
+      const f = currentFrame();
+      const pt = draftPoint || (draftBbox ? [
+        Number(((draftBbox[0] + draftBbox[2]) / 2).toFixed(4)),
+        Number(((draftBbox[1] + draftBbox[3]) / 2).toFixed(4)),
+      ] : null);
+      if (!draftBbox && !pt) {
+        statusMsg.textContent = "Draw a box or click a point on the canvas first.";
+        return;
+      }
+      annotations.push({
+        id: `ann_${Date.now()}`,
+        frame: f,
+        time_s: Number((f / (meta.fps || 30)).toFixed(3)),
+        tag: tagSelect.value,
+        note: noteInput.value.trim(),
+        bbox_norm: draftBbox,
+        point_norm: pt,
+      });
+      draftBbox = null;
+      draftPoint = null;
+      noteInput.value = "";
+      draftCoords.textContent = `Added annotation at F${f}.`;
+      statusMsg.textContent = "Added locally. Click Save selection.json (S) to persist.";
+      renderAnnList();
+      updateCliSnippet();
+      redraw();
+    };
+
+    async function saveSelection() {
+      statusMsg.textContent = "Saving selection.json...";
+      const res = await fetch("/api/selection", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ annotations }),
+      });
+      if (!res.ok) {
+        statusMsg.textContent = "Save failed.";
+        return;
+      }
+      const saved = await res.json();
+      statusMsg.textContent = `Saved ${saved.annotations.length} item(s) to selection.json`;
+    }
+
+    document.getElementById("btnSaveJson").onclick = saveSelection;
+
+    window.addEventListener("keydown", (ev) => {
+      if (["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName) && ev.target.type !== "range") return;
+      if (ev.code === "Space") { ev.preventDefault(); player.paused ? player.play() : player.pause(); }
+      else if (ev.code === "ArrowLeft") { ev.preventDefault(); stepFrames(ev.shiftKey ? -10 : -1); }
+      else if (ev.code === "ArrowRight") { ev.preventDefault(); stepFrames(ev.shiftKey ? 10 : 1); }
+      else if (ev.key.toLowerCase() === "b") setMode("box");
+      else if (ev.key.toLowerCase() === "p") setMode("pin");
+      else if (ev.key.toLowerCase() === "s") { ev.preventDefault(); saveSelection(); }
+      else if (ev.code === "Escape") { draftBbox = null; draftPoint = null; redraw(); }
+    });
+
+    player.addEventListener("timeupdate", updateClock);
+    player.addEventListener("loadedmetadata", () => {
+      scrubber.max = String(player.duration || meta.duration_s || 1);
+      syncCanvasSize();
+      updateClock();
+    });
+    window.addEventListener("resize", syncCanvasSize);
+
+    (async function init() {
+      const mRes = await fetch("/api/meta");
+      meta = await mRes.json();
+      metaName.textContent = `${meta.video_name} (${meta.width}x${meta.height})`;
+      metaFps.textContent = `${meta.fps} fps`;
+      scrubber.max = String(meta.duration_s || 1);
+
+      const sRes = await fetch("/api/selection");
+      const sel = await sRes.json();
+      annotations = sel.annotations || [];
+      renderAnnList();
+      updateCliSnippet();
+      syncCanvasSize();
+    })();
+  </script>
+</body>
+</html>
