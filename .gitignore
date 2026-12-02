@@ -41,3 +41,12 @@ studio_kit/sfx/meme_pack/
 # Local secrets & heavy full-media project checkpoints
 .env
 projects/*/checkpoints/
+projects/*/prep/
+projects/*/acts/
+projects/*/dom/
+projects/*/audio/
+projects/**/*.mp4
+projects/**/*.mov
+projects/**/*.mkv
+projects/**/*.wav
+projects/**/*.mp3

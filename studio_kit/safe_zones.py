@@ -59,6 +59,28 @@ PLATFORM_DANGER_ZONES: dict[str, dict[str, Any]] = {
             {"name": "bottom_player_scrubber", "box": (0.0, 0.885, 1.0, 1.0)},
         ],
     },
+    "valorant_16x9": {
+        "aspect": "16x9",
+        "safe_box": {"left": 0.060, "right": 0.940, "top": 0.080, "bottom": 0.820},
+        "zones": [
+            {"name": "top_hover_title", "box": (0.0, 0.0, 1.0, 0.080)},
+            {"name": "crosshair_center", "box": (0.440, 0.440, 0.560, 0.560)},
+            {"name": "minimap_top_left", "box": (0.0, 0.0, 0.210, 0.270)},
+            {"name": "killfeed_top_right", "box": (0.740, 0.0, 1.0, 0.260)},
+            {"name": "bottom_hud_bar", "box": (0.0, 0.840, 1.0, 1.0)},
+        ],
+    },
+    "apex_16x9": {
+        "aspect": "16x9",
+        "safe_box": {"left": 0.060, "right": 0.940, "top": 0.080, "bottom": 0.820},
+        "zones": [
+            {"name": "top_hover_title", "box": (0.0, 0.0, 1.0, 0.080)},
+            {"name": "crosshair_center", "box": (0.440, 0.440, 0.560, 0.560)},
+            {"name": "minimap_top_left", "box": (0.0, 0.0, 0.210, 0.270)},
+            {"name": "killfeed_top_right", "box": (0.740, 0.0, 1.0, 0.260)},
+            {"name": "bottom_hud_bar", "box": (0.0, 0.840, 1.0, 1.0)},
+        ],
+    },
 }
 
 DEFAULT_AUDIT_SELECTORS = [
@@ -72,6 +94,8 @@ DEFAULT_AUDIT_SELECTORS = [
     "#social-anchor",
     "#narrative-cluster-box",
     "#explainer-content-box",
+    "#tracked-callout-0",
+    "#tracked-callout-1",
     "#brand-watermark",
 ]
 
@@ -195,6 +219,36 @@ def audit_html_safe_zones(
     }
 
 
+def audit_html_stage_complete(
+    page: Any,
+    timestamps: list[float],
+    *,
+    width: int,
+    height: int,
+    platform: str = "universal_vertical",
+    selectors: list[str] | None = None,
+    allow_web_cards: bool = False,
+    allow_technical_jargon: bool = False,
+    require_motion: bool = False,
+) -> dict[str, Any]:
+    """Unified Studio v12 DOM Gate: runs BOTH safe-zone bounding-box audit AND anti-Bootstrap craft audit."""
+    import craft_gate  # local studio_kit import
+
+    sz = audit_html_safe_zones(page, timestamps, width=width, height=height, platform=platform, selectors=selectors)
+    cg = craft_gate.audit_dom_editorial_craft(
+        page,
+        timestamps,
+        allow_web_cards=allow_web_cards,
+        allow_technical_jargon=allow_technical_jargon,
+        require_motion=require_motion,
+    )
+    return {
+        "ok": bool(sz["ok"] and cg["ok"]),
+        "safe_zones": sz,
+        "editorial_craft": cg,
+    }
+
+
 def draw_platform_ui_ghost(image: Image.Image, *, platform: str = "universal_vertical") -> Image.Image:
     """Overlay translucent native platform UI ghost chrome & danger bounds for visual proof."""
     spec = PLATFORM_DANGER_ZONES[platform]
@@ -231,3 +285,96 @@ def draw_platform_ui_ghost(image: Image.Image, *, platform: str = "universal_ver
         width=2,
     )
     return Image.alpha_composite(base, ov).convert("RGB")
+
+
+def find_clean_negative_space(
+    frame_bgr: Any,
+    *,
+    platform: str = "youtube_16x9",
+    box_w_frac: float = 0.34,
+    box_h_frac: float = 0.14,
+) -> dict[str, Any]:
+    """Locate the lowest-clutter safe-zone pocket avoiding platform HUDs, faces, and high-detail edges."""
+    import cv2
+    import numpy as np
+
+    if frame_bgr is None or getattr(frame_bgr, "size", 0) == 0:
+        raise ValueError("frame_bgr must be a non-empty BGR image array.")
+    spec = PLATFORM_DANGER_ZONES.get(platform)
+    if not spec:
+        raise ValueError(f"Unknown platform '{platform}'. Choose from {list(PLATFORM_DANGER_ZONES)}")
+
+    h_px, w_px = frame_bgr.shape[:2]
+    gw, gh = 32, 18
+    grid = np.zeros((gh, gw), dtype=np.float64)
+
+    # 1. Edge busyness penalty (Laplacian gradient energy normalized 0..10)
+    gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+    lap = np.abs(cv2.Laplacian(gray, cv2.CV_32F, ksize=3))
+    small_edge = cv2.resize(lap, (gw, gh), interpolation=cv2.INTER_AREA).astype(np.float64)
+    mx = float(small_edge.max()) or 1.0
+    grid += (small_edge / mx) * 10.0
+
+    # 2. Platform & gaming HUD danger zones (+1000)
+    for z in spec["zones"]:
+        x0, y0, x1, y1 = z["box"]
+        cx0 = max(0, min(gw, int(round(x0 * gw))))
+        cy0 = max(0, min(gh, int(round(y0 * gh))))
+        cx1 = max(cx0 + 1, min(gw, int(round(x1 * gw))))
+        cy1 = max(cy0 + 1, min(gh, int(round(y1 * gh))))
+        grid[cy0:cy1, cx0:cx1] += 1000.0
+
+    # Keep inside outer safe_box (+1000 outside)
+    sb = spec["safe_box"]
+    s_x0 = max(0, int(sb["left"] * gw))
+    s_y0 = max(0, int(sb["top"] * gh))
+    s_x1 = min(gw, int(sb["right"] * gw))
+    s_y1 = min(gh, int(sb["bottom"] * gh))
+    grid[:, :s_x0] += 1000.0
+    grid[:, s_x1:] += 1000.0
+    grid[:s_y0, :] += 1000.0
+    grid[s_y1:, :] += 1000.0
+
+    # 3. Frontal face protection (+500 with 20% padding)
+    faces_detected = 0
+    try:
+        cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+        clf = cv2.CascadeClassifier(cascade_path)
+        if not clf.empty():
+            small_gray = cv2.resize(gray, (320, max(180, int(320 * h_px / max(1, w_px)))))
+            sx_scale = gw / float(small_gray.shape[1])
+            sy_scale = gh / float(small_gray.shape[0])
+            faces = clf.detectMultiScale(small_gray, scaleFactor=1.15, minNeighbors=4, minSize=(24, 24))
+            for (fx, fy, fw, fh) in faces:
+                faces_detected += 1
+                pad_x = fw * 0.20
+                pad_y = fh * 0.20
+                gx0 = max(0, int((fx - pad_x) * sx_scale))
+                gy0 = max(0, int((fy - pad_y) * sy_scale))
+                gx1 = min(gw, max(gx0 + 1, int((fx + fw + pad_x) * sx_scale)))
+                gy1 = min(gh, max(gy0 + 1, int((fy + fh + pad_y) * sy_scale)))
+                grid[gy0:gy1, gx0:gx1] += 500.0
+    except Exception:
+        pass
+
+    cw = max(1, min(gw, int(round(box_w_frac * gw))))
+    ch = max(1, min(gh, int(round(box_h_frac * gh))))
+    best_score = float("inf")
+    best_xy = (s_x0, s_y0)
+    for y in range(0, max(1, gh - ch + 1)):
+        for x in range(0, max(1, gw - cw + 1)):
+            score = float(grid[y : y + ch, x : x + cw].mean())
+            if score < best_score:
+                best_score = score
+                best_xy = (x, y)
+
+    bx, by = best_xy
+    return {
+        "platform": platform,
+        "x_pct": round(100.0 * bx / gw, 2),
+        "y_pct": round(100.0 * by / gh, 2),
+        "w_pct": round(100.0 * cw / gw, 2),
+        "h_pct": round(100.0 * ch / gh, 2),
+        "faces_detected": faces_detected,
+        "penalty_score": round(best_score, 2),
+    }

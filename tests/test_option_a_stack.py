@@ -190,6 +190,12 @@ def test_authored_studio_files_antislop_clean():
         "references/functional_upgrades_v9/STUDIO_V9_FUNCTIONAL_UPGRADES.md",
         "references/v10_craft_and_broll_study/STUDIO_V10_CRAFT_MOTION_BROLL_GUIDE.md",
         "references/v11_dom_tracking_review_study/STUDIO_V11_DOM_TRACKING_REVIEW_GUIDE.md",
+        "references/v12_empirical_overhaul/EMPIRICAL_AUDIT_V12_GUIDE.md",
+        "studio_kit/transition_engine.py",
+        "studio_kit/craft_gate.py",
+        "studio_kit/audio_dedup.py",
+        "studio_kit/visual_overlays.py",
+        "studio_kit/inframe_fx.py",
         "studio_kit/build_sound_index.py",
         "studio_kit/organize_sound_library.py",
         "studio_kit/beat_sheet.py",
@@ -1920,4 +1926,723 @@ def test_v11_review_viewer_http_range_selection_and_tracker_sam2_bridge(tmp_path
 
 
 
+
+
+def test_v12_transition_engine_and_stream_parity(tmp_path):
+    """Verify real OpenCV/FFmpeg video transitions and yuv420p TV bt709 stream parity."""
+    import subprocess
+    import sys
+
+    import cv2
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import craft_gate
+    import transition_engine as te
+
+    w, h, fps = 320, 180, 24
+
+    def _make_vid(path: Path, color_a: tuple[int, int, int], moving: bool = True) -> Path:
+        proc = te._open_ffmpeg_writer(path, w, h, fps)
+        try:
+            for i in range(24):
+                fr = np.full((h, w, 3), color_a, dtype=np.uint8)
+                if moving:
+                    cx = 30 + i * 10
+                    cv2.circle(fr, (cx % w, h // 2), 28, (240, 220, 40), -1)
+                proc.stdin.write(fr.tobytes())
+        finally:
+            te._close_ffmpeg_writer(proc, path.name)
+        return path
+
+    clip_a = _make_vid(tmp_path / "a.mp4", (30, 60, 140), moving=True)
+    clip_b = _make_vid(tmp_path / "b.mp4", (40, 130, 50), moving=True)
+
+    # Moving matte video for occlusion wipe & depth sandwich
+    matte_p = tmp_path / "matte.mp4"
+    proc_m = te._open_ffmpeg_writer(matte_p, w, h, fps)
+    try:
+        for i in range(24):
+            m = np.zeros((h, w, 3), dtype=np.uint8)
+            x0 = int((i / 23.0) * (w - 60))
+            m[:, x0 : x0 + 60] = 255
+            proc_m.stdin.write(m.tobytes())
+    finally:
+        te._close_ffmpeg_writer(proc_m, "matte")
+
+    # Clean alpha cutout PNG
+    cut_p = tmp_path / "cutout.png"
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([100, 40, 220, 165], radius=16, fill=(230, 90, 30, 255))
+    im.save(cut_p)
+
+    # Text overlay RGBA PNG for depth sandwich
+    txt_p = tmp_path / "text_ov.png"
+    ti = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(ti).rectangle([40, 60, 280, 120], fill=(250, 250, 250, 255))
+    ti.save(txt_p)
+
+    r_whip = te.render_directional_whip_blur(clip_a, clip_b, tmp_path / "whip.mp4", dur_s=0.35, fps=fps, size=(w, h))
+    r_mask = te.render_angled_mask_wipe(clip_a, clip_b, tmp_path / "mask.mp4", dur_s=0.35, fps=fps, size=(w, h))
+    r_occ = te.render_occlusion_wipe(clip_a, clip_b, matte_p, tmp_path / "occ.mp4", dur_s=0.35, fps=fps, size=(w, h))
+    r_slide = te.render_cutout_slide_in(clip_a, clip_b, cut_p, tmp_path / "slide.mp4", dur_s=0.35, mode="popup_overshoot", fps=fps, size=(w, h))
+    r_flash = te.render_flash_cutout_strobe(clip_a, clip_b, cut_p, tmp_path / "flash.mp4", dur_s=0.35, fps=fps, size=(w, h))
+    r_depth = te.render_depth_text_sandwich(clip_a, matte_p, txt_p, tmp_path / "depth.mp4", dur_s=0.5, fps=fps, size=(w, h))
+
+    ffprobe = str(ROOT / "bin" / "ffprobe.exe")
+    for res in (r_whip, r_mask, r_occ, r_slide, r_flash, r_depth):
+        p = Path(res["out_mp4"])
+        assert p.exists() and p.stat().st_size > 1000
+        out = subprocess.check_output(
+            [ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt,time_base", "-of", "csv=p=0", str(p)],
+            text=True,
+        ).strip()
+        assert "yuv420p" in out and "1/15360" in out, out
+
+    # Video stillness detector: moving clip passes, frozen static clip fails
+    static_vid = _make_vid(tmp_path / "static.mp4", (244, 239, 230), moving=False)
+    st_bad = craft_gate.audit_video_stillness(static_vid, sample_step_s=0.2, max_dead_static_pct=15.0)
+    assert st_bad["ok"] is False and st_bad["metrics"]["dead_static_pct"] >= 90.0, st_bad
+
+    st_ok = craft_gate.audit_video_stillness(clip_a, sample_step_s=0.2, max_dead_static_pct=15.0)
+    assert st_ok["ok"] is True, st_ok
+
+
+def test_v12_craft_gate_anti_bootstrap_and_overflow(tmp_path):
+    """Verify craft_gate catches Bootstrap cards, meta-jargon, and SVG box text overflow."""
+    import sys
+    from playwright.sync_api import sync_playwright
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import craft_gate
+    import safe_zones
+
+    bad_html = tmp_path / "bad_stage.html"
+    bad_html.write_text(
+        """<!doctype html><html><body style="margin:0;width:1280px;height:720px;background:transparent;">
+        <div id="webCard" style="position:absolute;left:120px;top:120px;background:rgba(24,24,27,0.9);border-radius:12px;padding:24px;color:#fff;">
+          SILENCE POCKET 0.45s + beat_sheet.py
+        </div>
+        <svg width="400" height="160" style="position:absolute;left:120px;top:300px;">
+          <g id="nodeClip"><rect x="0" y="0" width="120" height="60" fill="#111"></rect>
+          <text x="16" y="36" fill="#fff" font-size="24">Level 3A HUD Anchor Overflow</text></g>
+        </svg>
+        <script>window.__seek = function(){};</script></body></html>""",
+        encoding="utf-8",
+    )
+
+    clean_html = tmp_path / "clean_stage.html"
+    clean_html.write_text(
+        """<!doctype html><html><body style="margin:0;width:1280px;height:720px;background:transparent;">
+        <div id="title" style="position:absolute;left:140px;top:240px;font-size:64px;font-weight:900;color:#fff;text-shadow:0 8px 24px #000;">
+          SATU PELURU
+        </div>
+        <script>window.__seek = function(t){ document.getElementById('title').style.transform = 'translateY(' + (t*12) + 'px)'; };</script></body></html>""",
+        encoding="utf-8",
+    )
+
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(
+            channel="chrome",
+            headless=True,
+            args=["--use-gl=angle", "--use-angle=d3d11", "--enable-webgl", "--ignore-gpu-blocklist"],
+        )
+        pg = br.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+        pg.goto(bad_html.resolve().as_uri(), wait_until="load")
+        bad_res = craft_gate.audit_dom_editorial_craft(pg, [0.5], allow_web_cards=False, allow_technical_jargon=False)
+        codes = {v["code"] for v in bad_res["violations"]}
+        assert bad_res["ok"] is False
+        assert "BOOTSTRAP_WEB_CARD" in codes
+        assert "META_PIPELINE_JARGON" in codes
+        assert "TEXT_CLIP_OVERFLOW" in codes
+
+        pg.goto(clean_html.resolve().as_uri(), wait_until="load")
+        ok_res = safe_zones.audit_html_stage_complete(
+            pg,
+            [0.0, 1.0],
+            width=1280,
+            height=720,
+            platform="youtube_16x9",
+            selectors=["#title"],
+            allow_web_cards=False,
+            allow_technical_jargon=False,
+            require_motion=True,
+        )
+        assert ok_res["ok"] is True, ok_res
+        br.close()
+
+
+def test_v12_audio_beat_grid_anti_repetition_and_harmonic_clash(tmp_path):
+    """Verify beat-grid snapper, non-repeating local SFX rotation, and harmonic BGM clash guard."""
+    import sys
+
+    import numpy as np
+    import soundfile as sf
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import acoustic_audit
+    import sound_engine
+
+    # Synthetic 120 BPM click-track (beats every 0.50s)
+    sr = 22050
+    y = np.zeros(sr * 6, dtype=np.float32)
+    for b in np.arange(0.0, 5.8, 0.5):
+        idx = int(b * sr)
+        t_p = np.arange(int(0.04 * sr)) / sr
+        y[idx : idx + len(t_p)] += (np.sin(2 * np.pi * 110 * t_p) * np.exp(-t_p * 55)).astype(np.float32)
+    click_wav = tmp_path / "clicks_120bpm.wav"
+    sf.write(str(click_wav), y, sr)
+
+    grid = sound_engine.extract_beat_grid(click_wav)
+    assert len(grid["beat_times"]) >= 6, grid
+    snap = sound_engine.snap_time_to_beat(grid["beat_times"][2] + 0.08, grid["beat_times"], max_shift_s=0.18)
+    assert snap["snapped"] is True and abs(snap["snapped_s"] - grid["beat_times"][2]) < 0.01
+
+    aligned = acoustic_audit.audit_beat_grid_alignment(click_wav, grid["beat_times"][1:5])
+    assert aligned["ok"] is True, aligned
+    offbeat = acoustic_audit.audit_beat_grid_alignment(click_wav, [t + 0.22 for t in grid["beat_times"][1:5]])
+    assert offbeat["ok"] is False, offbeat
+
+    # Auto layered transitions must rotate varied local SFX without repeating back-to-back
+    eng = sound_engine.SoundEngine5Stem(10.0, profile="gaming-montage")
+    p1 = eng.add_layered_transition(t_s=2.0)
+    p2 = eng.add_layered_transition(t_s=5.0)
+    p3 = eng.add_layered_transition(t_s=8.0)
+    assert len({p1["mid_body"], p2["mid_body"], p3["mid_body"]}) >= 2, (p1, p2, p3)
+    div_ok = acoustic_audit.audit_sfx_diversity(eng.events_log)
+    assert div_ok["ok"] is True, div_ok
+
+    # Harmonic clash guard detects overlapping tracks without silence pocket/dip
+    eng._music_spans.append({"t0": 0.0, "t1": 6.0, "source": "song_a.mp3", "key": "F#", "kind": "music_bed"})
+    eng._music_spans.append({"t0": 2.0, "t1": 4.5, "source": "song_b.mp3", "key": "C", "kind": "musical_sting"})
+    clashes = eng.check_harmonic_clashes()
+    assert len(clashes) == 1
+    div_clash = acoustic_audit.audit_sfx_diversity(eng.events_log, harmonic_clashes=clashes)
+    assert div_clash["ok"] is False
+
+    # Adding a -28 dB music dip clears the clash cleanly
+    eng.add_music_dip(1.9, 4.6, db=-28.0)
+    assert len(eng.check_harmonic_clashes()) == 0
+
+
+def test_v12_beat_sheet_and_broll_anti_ppt_gates():
+    """Verify beat_sheet and broll_planner reject PPT bloat, meta-jargon, SFX spam, and stock-photo memes."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import beat_sheet
+    import broll_planner
+
+    bad_sheet = {
+        "title": "Failed PPT Test",
+        "profile": "gaming-montage",
+        "sound_palette": "gaming-montage",
+        "beats": [
+            {
+                "id": f"b{i}",
+                "t_start": float(i * 4.0),
+                "t_end": float(i * 4.0 + (3.2 if i % 2 == 0 else 4.8)),
+                "shot_type": "tactile_diagram" if i < 3 else "a_roll",
+                "visual_subject": "Orbiting boxes on empty green grid" if i == 0 else "Gameplay clip real footage",
+                "narrative_purpose": "Demonstrate anti-PPT gate catches bloat.",
+                "on_screen_copy": "SAM 2.1 + beat_sheet.py SILENCE POCKET" if i == 1 else "Clean copy",
+                "transition_in": "whip_pan" if i == 2 else "cut",
+                "transition_engine": "hard_cut" if i == 2 else "whip_blur",
+                "audio_intent": {"strategy": "sfx"},
+            }
+            for i in range(4)
+        ],
+        "silence_pockets": [{"t0": 6.0, "t1": 6.4}],
+        "sound_cues": [
+            {
+                "id": f"h{k}",
+                "t_s": float(2.0 + k * 3.0),
+                "bus": "transitions",
+                "intensity": "hero",
+                "visual_cause": "Repeated cut transition",
+                "layers": [
+                    {"asset": "ge/whoosh-2", "spectrum_role": "mid_body"},
+                    {"asset": "se/impact__kenney-impact-impactsoft-heavy-000", "spectrum_role": "sub_low"},
+                ],
+            }
+            for k in range(3)
+        ],
+    }
+    res = beat_sheet.validate_beat_sheet(bad_sheet)
+    joined = "\n".join(res["errors"])
+    assert res["ok"] is False
+    assert "meta-jargon" in joined.lower()
+    assert "orbiting boxes" in joined.lower()
+    assert "transition parity" in joined.lower()
+    assert "anti-ppt slide ratio" in joined.lower()
+    assert "sfx repetition slop" in joined.lower()
+
+    bad_broll = broll_planner.build_broll_spotting_plan(
+        title="Bad Stock Meme Test",
+        profile="gaming-comedic",
+        total_video_duration_s=60.0,
+        mute_watch_story_arc="Comedic gaming clips with authentic reactions.",
+        slots=[
+            {
+                "id": "s1",
+                "t_start": 5.0,
+                "t_end": 8.0,
+                "a_roll_line": "Whiff moment",
+                "broll_type": "reaction_breather",
+                "visual_description": "Victorian woman shocked stock photo",
+                "narrative_purpose": "Reaction gag on whiff moment.",
+                "source_tier": "free_stock_fetcher",
+                "audio_bridge": "hard_beat",
+                "option_2_alternative": "Snap zoom on crosshair fail",
+            },
+            {
+                "id": "s2",
+                "t_start": 20.0,
+                "t_end": 30.0,
+                "a_roll_line": "Clutch round",
+                "broll_type": "ambient_atmospheric",
+                "visual_description": "Static clouds JPEG panning",
+                "narrative_purpose": "Mood breather between clips.",
+                "source_tier": "free_stock_fetcher",
+                "media_kind": "static_photo",
+                "audio_bridge": "j_cut",
+                "option_2_alternative": "Hold native gameplay frame",
+            },
+        ],
+    )
+    baud = bad_broll["audit"]
+    bjoined = "\n".join(baud["errors"])
+    assert baud["ok"] is False
+    assert "GENERIC_STOCK_AS_MEME" in bjoined
+    assert "STATIC_PHOTO_BROLL_OVERUSE" in bjoined
+
+    # Gaming profile with 0 external stock B-roll passes cleanly without sparse penalty
+    zero_broll = broll_planner.build_broll_spotting_plan(
+        title="Pure Gameplay No External Stock",
+        profile="gaming-montage",
+        total_video_duration_s=60.0,
+        mute_watch_story_arc="Full edge-to-edge 60fps Apex and Valorant gameplay flow.",
+        slots=[],
+    )
+    zaud = zero_broll["audit"]
+    assert zaud["ok"] is True and "BROLL_RATIO_SPARSE" not in zaud["warning_codes"], zaud
+
+    # Verify v12 guide, animation plans, and synced motion_primitives exist
+    assert (ROOT / "references" / "v12_empirical_overhaul" / "EMPIRICAL_AUDIT_V12_GUIDE.md").exists()
+    assert (ROOT / "animation-plans" / "README.md").exists()
+    root_mp = (ROOT / "studio_kit" / "motion_primitives.js").read_text(encoding="utf-8")
+    assert "milyhyaPopScale" in root_mp and "emilOut" in root_mp
+    for mdir in (ROOT / "studio_kit" / "motifs").iterdir():
+        if mdir.is_dir():
+            assert (mdir / "motion_primitives.js").read_text(encoding="utf-8") == root_mp
+
+
+def test_v13_audio_dedup_and_indo_meme_index(tmp_path):
+    """Verify dual SHA-256 + temporal acoustic dedup, indo_meme_2026 indexing, and zero missing keys on music tracks."""
+    import sys
+
+    import numpy as np
+    import soundfile as sf
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import audio_dedup
+
+    sr = 22050
+    t = np.linspace(0.0, 1.2, int(sr * 1.2), endpoint=False)
+    sig_a = (0.4 * np.sin(2 * np.pi * 440.0 * t) * np.exp(-1.5 * t)).astype(np.float32)
+    # Chirp sweeping steeply for clear temporal difference
+    sig_b = (0.4 * np.sin(2 * np.pi * (220.0 + 900.0 * t) * t) * (t / 1.2)).astype(np.float32)
+
+    lib_dir = tmp_path / "lib"
+    stg_dir = tmp_path / "stg"
+    dst_dir = tmp_path / "dest"
+    lib_dir.mkdir()
+    stg_dir.mkdir()
+
+    sf.write(str(lib_dir / "ref_a.wav"), sig_a, sr)
+    sf.write(str(stg_dir / "exact_dup.wav"), sig_a, sr)
+    # Slightly gain-scaled & noise-dithered re-render -> should still trigger acoustic duplicate!
+    sf.write(str(stg_dir / "acoustic_dup.wav"), (sig_a * 0.72).astype(np.float32), sr)
+    sf.write(str(stg_dir / "unique_b.wav"), sig_b, sr)
+
+    rep = audio_dedup.dedup_staging_folder(stg_dir, lib_dir, dst_dir, remove_staging_files=False)
+    assert rep["kept_count"] == 1, rep
+    assert rep["skipped_exact_count"] == 1, rep
+    assert rep["skipped_acoustic_count"] == 1, rep
+    assert (dst_dir / "unique-b.wav").exists()
+
+    idx = json.loads((ROOT / "studio_kit" / "sound_palette_index.json").read_text(encoding="utf-8"))
+    assert idx["total_assets"] >= 400
+    missing_keys = [
+        a["id"] for a in idx["assets"]
+        if a.get("category") in ("music_bed", "meme_music") and not a.get("musical_key")
+    ]
+    assert missing_keys == [], f"Music entries missing musical_key: {missing_keys}"
+    indo_tagged = [a for a in idx["assets"] if "indo-meme" in a.get("tags", [])]
+    assert len(indo_tagged) >= 35, f"Expected >=35 indo-meme assets, got {len(indo_tagged)}"
+
+
+def test_v13_visual_overlay_library():
+    """Verify D:\\Clip\\Edit\\Visuals overlays + index + filter chain generation across all 5 blend modes."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import visual_overlays
+
+    idx_path = ROOT / "studio_kit" / "visual_overlay_index.json"
+    assert idx_path.exists(), "Missing studio_kit/visual_overlay_index.json"
+    data = json.loads(idx_path.read_text(encoding="utf-8"))
+    assert data["total_overlays"] >= 8, data
+    for mode in ("softlight", "screen", "chroma_green", "alpha", "opaque_bumper"):
+        assert data["by_blend_mode"].get(mode, 0) >= 1, f"Missing blend_mode={mode} in visual_overlay_index.json"
+
+    for q, exp_str in (
+        ("film_grain", "softlight"),
+        ("light_leak", "screen"),
+        ("ishowspeed", "colorkey="),
+        ("speedlines_radial_alpha", "colorchannelmixer=aa="),
+        ("tv_rusak", "overlay=x=0:y=0"),
+    ):
+        hits = visual_overlays.search_overlays(q, limit=1)
+        assert hits, f"Expected overlay hit for '{q}'"
+        flt = visual_overlays.build_overlay_ffmpeg_filter(hits[0], base_label="base", ov_input_idx=1, out_label="vout", dur_s=1.2)
+        assert exp_str in flt, flt
+
+    assert (ROOT / "studio_kit" / "renders" / "visual_overlays_proof_sheet.jpg").exists()
+
+
+def test_v13_sound_engine_fixes_and_onsets(tmp_path):
+    """Verify auto_duck_music_db forwarding, meme_music clash guard, detect_action_onsets, and beat_sheet overlap check."""
+    import sys
+
+    import numpy as np
+    import soundfile as sf
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import beat_sheet
+    import sound_engine
+
+    # 1. detect_action_onsets locates high-energy transients chronologically
+    sr = 22050
+    y = np.zeros(sr * 3, dtype=np.float32)
+    for t_hit in (0.60, 1.85):
+        i0 = int(t_hit * sr)
+        tp = np.arange(int(0.06 * sr)) / sr
+        y[i0 : i0 + len(tp)] += (0.85 * np.sin(2 * np.pi * 150 * tp) * np.exp(-tp * 38)).astype(np.float32)
+    hit_wav = tmp_path / "hits.wav"
+    sf.write(str(hit_wav), y, sr)
+    onsets = sound_engine.detect_action_onsets(hit_wav, top_k=4)
+    assert len(onsets) >= 2, onsets
+    assert any(abs(o["t_s"] - 0.60) < 0.08 for o in onsets), onsets
+    assert any(abs(o["t_s"] - 1.85) < 0.08 for o in onsets), onsets
+
+    # 2. apply_beat_sheet_cues forwards auto_duck_music_db & tracks meme_music against active BGM
+    meme_music_assets = sound_engine.SoundEngine5Stem(4.0).search_assets(category="meme_music", limit=3)
+    assert meme_music_assets, "Need at least one meme_music asset indexed"
+    mm = meme_music_assets[0]
+    p_mm = sound_engine.SoundEngine5Stem._asset_path(mm)
+    if mm["duration_s"] >= 0.8 and p_mm.exists():
+        eng = sound_engine.SoundEngine5Stem(5.0, profile="gaming-comedic")
+        eng.add_music_bed(None, gain_db=-18.0, root_hz=110.0, bpm=110.0)
+        eng.apply_beat_sheet_cues({
+            "sound_cues": [{
+                "id": "duck_test",
+                "t_s": 1.2,
+                "bus": "foley",
+                "visual_cause": "Punchline meme song cut in with auto ducking.",
+                "auto_duck_music_db": -26.0,
+                "layers": [{"asset": mm["id"], "spectrum_role": "full_spectrum"}],
+            }]
+        })
+        assert any(dp["db"] <= -24.0 for dp in eng.music_dips), eng.music_dips
+        assert eng.check_harmonic_clashes() == []
+
+    # 3. Indo-meme preference & library usage report
+    eng2 = sound_engine.SoundEngine5Stem(6.0, profile="gaming-comedic")
+    pick = eng2.pick_varied_asset("", prefer_indo_meme=True)
+    assert "indo-meme" in pick.get("tags", []) or "indo_meme_2026" in str(pick.get("library_path", "")).lower(), pick
+    eng2.add_asset_cue(pick["id"], t_s=1.0, bus="foley", gain_db=-10.0, max_dur_s=0.8)
+    rep = eng2.get_library_usage_report()
+    assert rep["indo_meme_hits"] == 1 and rep["library_pool_size"] >= 400, rep
+
+    # 4. beat_sheet.py catches music_plan segment conflicts and missing audio_clips when validate_paths=True
+    bad_mp = {
+        "title": "Music Overlap Test",
+        "profile": "gaming-comedic",
+        "sound_palette": "comedic-dry",
+        "beats": [
+            {
+                "id": "b1", "t_start": 0.0, "t_end": 2.0, "shot_type": "a_roll",
+                "visual_subject": "Gameplay clip one real footage",
+                "narrative_purpose": "Show gameplay opening beat clearly.",
+                "audio_intent": {"strategy": "bgm"},
+            },
+            {
+                "id": "b2", "t_start": 2.0, "t_end": 5.5, "shot_type": "a_roll",
+                "visual_subject": "Gameplay clip two real footage",
+                "narrative_purpose": "Continue action beat cleanly.",
+                "audio_intent": {"strategy": "bgm"},
+            },
+            {
+                "id": "b3", "t_start": 5.5, "t_end": 9.0, "shot_type": "a_roll",
+                "visual_subject": "Gameplay clip three real footage",
+                "narrative_purpose": "Resolve sequence with outro motion.",
+                "audio_intent": {"strategy": "bgm"},
+            },
+        ],
+        "silence_pockets": [{"t0": 6.0, "t1": 6.4}],
+        "sound_cues": [],
+        "music_plan": {
+            "enabled": True,
+            "segments": [
+                {"start_s": 0.0, "end_s": 4.0, "track_path": "a.mp3"},
+                {"start_s": 2.0, "end_s": 7.0, "track_path": "b.mp3"},
+            ],
+        },
+        "audio_clips": [{"src": "nonexistent_missing_audio_999.mp4", "t_s": 0.0, "dur_s": 1.0}],
+    }
+    bres = beat_sheet.validate_beat_sheet(bad_mp, validate_paths=True)
+    btxt = "\n".join(bres["errors"]).lower()
+    assert "music plan overlap conflict" in btxt
+    assert "missing source file" in btxt
+
+
+def test_v13_zero_drift_transitions_and_inframe_fx(tmp_path):
+    """Verify exact 0ms frame conservation across real video transitions and all 4 inframe_fx modes."""
+    import sys
+
+    import cv2
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import inframe_fx
+    import transition_engine as te
+
+    w, h, fps = 320, 180, 30
+
+    def _make_clip(p: Path, color: tuple[int, int, int], n_frames: int) -> Path:
+        proc = te._open_ffmpeg_writer(p, w, h, fps)
+        try:
+            for i in range(n_frames):
+                fr = np.full((h, w, 3), color, dtype=np.uint8)
+                cv2.rectangle(fr, (20 + i * 3, 40), (70 + i * 3, 120), (245, 220, 80), -1)
+                proc.stdin.write(fr.tobytes())
+        finally:
+            te._close_ffmpeg_writer(proc, p.name)
+        return p
+
+    c1 = _make_clip(tmp_path / "c1.mp4", (30, 50, 120), 45)
+    c2 = _make_clip(tmp_path / "c2.mp4", (40, 120, 60), 45)
+    c3 = _make_clip(tmp_path / "c3.mp4", (110, 40, 90), 45)
+
+    # All 4 in-frame FX preserve geometry & frame count
+    for cfg in (
+        {"kind": "snap_zoom_shake", "hit_s": 0.2, "zoom_peak": 1.25, "fx_dur_s": 0.4},
+        {"kind": "comedic_freeze_bw", "freeze_at_s": 0.4, "hold_s": 0.7},
+        {"kind": "triggered_rage", "start_s": 0.1, "fx_dur_s": 0.6, "intensity": 0.6},
+        {"kind": "handheld_drift", "amp_px": 5.0},
+    ):
+        fx_out = tmp_path / f"fx_{cfg['kind']}.mp4"
+        res_fx = inframe_fx.apply_inframe_fx(c1, fx_out, cfg, fps=fps, size=(w, h))
+        assert fx_out.exists() and res_fx["frames"] == 45
+
+    asm = te.assemble_timeline_with_transitions(
+        segments=[{"mp4": c1, "dur_s": 1.5}, {"mp4": c2, "dur_s": 1.5}, {"mp4": c3, "dur_s": 1.5}],
+        transitions=[
+            {"after_index": 0, "engine": "whip_blur", "dur_s": 0.3, "direction": "left"},
+            {"after_index": 1, "engine": "angled_mask", "dur_s": 0.4, "angle_deg": 24.0},
+        ],
+        out_mp4=tmp_path / "assembled.mp4",
+        size=(w, h),
+        fps=fps,
+    )
+    assert asm["expected_frames"] == 135
+    assert asm["drift_frames"] <= 1, asm
+    assert asm["transitions_rendered"] == 2
+
+
+def test_v13_hud_safe_zones_boxless_stage_and_review_viewer(tmp_path):
+    """Verify gaming HUD safe zones, negative-space finder, boxless JS wiring, review_viewer motion, and composer animatic."""
+    import sys
+
+    import numpy as np
+    from playwright.sync_api import sync_playwright
+
+    sys.path.insert(0, str(ROOT / "studio_kit"))
+    import narrative_composer
+    import safe_zones
+
+    # 1. Gaming HUD danger zones catch crosshair & minimap collisions
+    bad_crosshair = safe_zones.check_rect_against_platform(
+        {"x": 880, "y": 480, "width": 180, "height": 120}, 1920, 1080, platform="valorant_16x9",
+    )
+    assert bad_crosshair["safe"] is False
+    assert any(v["zone"] == "crosshair_center" for v in bad_crosshair["violations"])
+
+    bad_minimap = safe_zones.check_rect_against_platform(
+        {"x": 120, "y": 90, "width": 220, "height": 110}, 1920, 1080, platform="apex_16x9",
+    )
+    assert bad_minimap["safe"] is False
+    assert any(v["zone"] == "minimap_top_left" for v in bad_minimap["violations"])
+
+    # find_clean_negative_space places caption in clean HUD-free region
+    frame = np.full((360, 640, 3), 24, dtype=np.uint8)
+    pocket = safe_zones.find_clean_negative_space(frame, platform="valorant_16x9")
+    assert 0.0 <= pocket["x_pct"] <= 90.0 and pocket["penalty_score"] < 100.0, pocket
+
+    # 2. Live Playwright verify tactile_scene_kit.html boxless default, milyhyaPopScale, trackedCallouts, & seek state
+    kit_url = (ROOT / "studio_kit" / "tactile_scene_kit.html").resolve().as_uri()
+    test_plan = {
+        "aspect": "16x9",
+        "speakerCaptions": [
+            {
+                "t0": 0.1,
+                "t1": 1.6,
+                "speakerGlow": "rgba(217, 119, 6, 0.55)",
+                "words": [{"w": "GAS", "t0": 0.1}, {"w": "TERUS", "t0": 0.4}],
+            }
+        ],
+        "trackedCallouts": [
+            {
+                "t0": 0.5,
+                "t1": 2.0,
+                "label": "CLUTCH SHOT",
+                "keyframes": [{"t": 0.5, "v": [68, 36]}, {"t": 1.8, "v": [74, 34]}],
+            }
+        ],
+    }
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(
+            channel="chrome", headless=True,
+            args=["--use-gl=angle", "--use-angle=d3d11", "--enable-webgl", "--ignore-gpu-blocklist"],
+        )
+        pg = br.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+        pg.goto(kit_url, wait_until="load")
+        pg.evaluate("() => document.fonts.ready")
+        pg.evaluate("(p) => window.__setPlan(p)", test_plan)
+        st_empty = pg.evaluate("() => window.__seek(0.0)")
+        st_active = pg.evaluate("() => window.__seek(0.6)")
+        has_boxless = pg.evaluate("() => document.getElementById('speaker-pill').classList.contains('is-boxless')")
+        has_tracked = pg.evaluate("() => document.querySelectorAll('#layer-tracked-callouts .tracked-callout').length")
+        stage_aud = safe_zones.audit_html_stage_complete(
+            pg, [0.6, 1.2], width=1280, height=720, platform="youtube_16x9",
+            selectors=["#speaker-pill", "#tracked-callout-0"],
+        )
+        br.close()
+
+    assert st_empty["empty"] is True
+    assert st_active["empty"] is False and st_active["sig"] != "EMPTY"
+    assert has_boxless is True
+    assert has_tracked == 1
+    assert stage_aud["ok"] is True, stage_aud
+
+    # 3. review_viewer.html Plan 001 physical motion & reduced-motion rules
+    rv_html = (ROOT / "studio_kit" / "review_viewer.html").read_text(encoding="utf-8")
+    assert "cubic-bezier(0.23, 1, 0.32, 1)" in rv_html
+    assert "scale(0.97)" in rv_html
+    assert "@media (hover: hover) and (pointer: fine)" in rv_html
+    assert "@media (prefers-reduced-motion: reduce)" in rv_html
+
+    # 4. End-to-end narrative_composer --preview-animatic with dirty-frame caching, inframe_fx & real whip_blur
+    anim_sheet = {
+        "title": "Animatic Wiring Smoke Test",
+        "profile": "gaming-montage",
+        "sound_palette": "gaming-montage",
+        "audio_audit_profile": "narrative_voice_film",
+        "color_grade": {"preset": "neutral_rec709"},
+        "duration_s": 6.6,
+        "music_plan": {
+            "enabled": True,
+            "gain_db": -26.0,
+            "bpm": 120.0,
+            "dips": [
+                {"t0": 0.0, "t1": 1.3, "db": -16.0, "fade_ms": 60.0},
+            ],
+        },
+        "silence_pockets": [
+            {"t0": 3.2, "t1": 5.2, "duck_music_db": -52.0, "duck_ambience_db": -20.0},
+        ],
+        "beats": [
+            {
+                "id": "ab1", "t_start": 0.0, "t_end": 1.4, "shot_type": "a_roll",
+                "visual_subject": "Night skyline establishing clip",
+                "narrative_purpose": "Establish opening tempo over real clip.",
+                "clip_source": ".agents/skills/ffmpeg-skill/demos/footage/real_city.mp4",
+                "clip_in_s": 0.4,
+                "inframe_fx": {"kind": "handheld_drift", "amp_px": 4.0},
+                "audio_intent": {"strategy": "bgm"},
+            },
+            {
+                "id": "ab2", "t_start": 1.4, "t_end": 4.4, "shot_type": "a_roll",
+                "visual_subject": "Rain street clip with whip blur and 35mm grain",
+                "narrative_purpose": "Verify real transition and inframe zoom wiring.",
+                "clip_source": ".agents/skills/ffmpeg-skill/demos/footage/veo_rain.mp4",
+                "clip_in_s": 0.5,
+                "transition_in": "whip_pan",
+                "transition_engine": "whip_blur",
+                "transition_dur_s": 0.25,
+                "inframe_fx": {"kind": "snap_zoom_shake", "hit_s": 0.15, "zoom_peak": 1.2, "fx_dur_s": 0.35},
+                "visual_overlay": {"query": "film_grain", "opacity": 0.45},
+                "audio_intent": {"strategy": "transitions"},
+            },
+            {
+                "id": "ab3", "t_start": 4.4, "t_end": 6.6, "shot_type": "a_roll",
+                "visual_subject": "Harbor twilight closing motion clip",
+                "narrative_purpose": "Resolve cleanly onto real footage.",
+                "clip_source": ".agents/skills/ffmpeg-skill/demos/footage/real_sea.mp4",
+                "clip_in_s": 0.8,
+                "transition_in": "mask_wipe",
+                "transition_engine": "angled_mask",
+                "transition_dur_s": 0.25,
+                "audio_intent": {"strategy": "bgm"},
+            },
+        ],
+        "audio_clips": [
+            {"src": ".agents/skills/ffmpeg-skill/demos/footage/veo_pause_en.mp4", "src_start_s": 0.02, "dur_s": 1.24, "t_s": 1.4, "bus": "voice", "target_rms_db": -16.0, "hp_hz": 135.0, "fade_ms": 14.0},
+        ],
+        "sound_cues": [
+            {
+                "id": "c_room", "t_s": 0.0, "bus": "ambience", "palette": "universal-room",
+                "contrast_rule": "room_tone_bed",
+                "layers": [{"asset": "se/ambience__fs-426767-apartment-room-tone-wav", "spectrum_role": "room_bed"}],
+            },
+            {
+                "id": "c_whip", "t_s": 1.4, "bus": "transitions", "intensity": "hero", "gain_db": -1.0,
+                "visual_cause": "Camera whips left into rain street.",
+                "layers": [
+                    {"asset": "auto", "spectrum_role": "mid_body"},
+                    {"asset": "auto", "spectrum_role": "high_air"},
+                ],
+            },
+            {
+                "id": "c_keys", "t_s": 2.0, "bus": "foley", "gain_db": -2.0,
+                "visual_cause": "Crisp mechanical clicks mark UI pop-in.",
+                "layers": [{"asset": "se/typing__fs-447909-keyboard-typing", "spectrum_role": "high_air", "max_dur_s": 1.1}],
+            },
+            {
+                "id": "c_cut2", "t_s": 5.3, "bus": "transitions", "intensity": "hero", "gain_db": -1.0,
+                "visual_cause": "Mask wipe reveals twilight harbor after silent contrast.",
+                "layers": [
+                    {"asset": "auto", "spectrum_role": "mid_body"},
+                    {"asset": "auto", "spectrum_role": "high_air"},
+                ],
+            },
+        ],
+        "overlays": {
+            "speaker_captions": [
+                {"t0": 0.2, "t1": 1.4, "words": [{"w": "SATU", "t0": 0.2}, {"w": "BARIS", "t0": 0.5}]}
+            ]
+        },
+    }
+    bs_path = tmp_path / "animatic_sheet.json"
+    bs_path.write_text(json.dumps(anim_sheet, indent=2), encoding="utf-8")
+    res = narrative_composer.run_pipeline(
+        bs_path, ["16x9"], out_dir=tmp_path / "anim_out", enable_checkpoint=False, preview_animatic=True,
+    )
+    d16 = res["deliverables"]["16x9"]
+    assert Path(d16["mp4"]).exists()
+    assert d16["resolution"] == "640x360" and d16["fps"] == 15
+    assert d16["audit_ok"] is True, d16
+    assert d16["overlay_cache"]["frames_cached"] > 0, d16["overlay_cache"]
 

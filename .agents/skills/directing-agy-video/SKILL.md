@@ -13,7 +13,7 @@ description: >-
 - **Mode A (Video Production / Editing):** Whenever the user asks to edit raw footage, build a short/reel, produce a long-form explainer or cinematic essay, add captions/motion graphics, or mix sound/color.
 - **Mode B (Reference Study / Insight Ingestion):** Whenever the user shares reference links (YouTube, Shorts, Reels, breakdowns) and asks to learn their pacing, transitions, typography, grading, or sound design for future edits.
 
-For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LUTs, 354+ indexed SFX assets (unified at `D:\Clip\Edit\Sound` + workspace packs), offline `gsap` (`3.15.1` + free plugins), curated GSAP/Emil motion skills, and v1-v6 study guides, read [references/studio-catalog.md](./references/studio-catalog.md).
+For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LUTs, 404+ indexed SFX assets (unified at `D:\Clip\Edit\Sound` incl. deduplicated `indo_meme_2026` + workspace packs), local visual overlays (`D:\Clip\Edit\Visuals` via `visual_overlays.py`), `inframe_fx.py`, offline `gsap` (`3.15.1` + free plugins), curated GSAP/Emil motion skills, and v1-v12 study guides, read [references/studio-catalog.md](./references/studio-catalog.md).
 
 ## Anti-Conflict Skill Hierarchy (UI, Motion & Video)
 - **Design & UI Extraction (`antislop` + `antislop-pixel` v4.0.1, global):** Use ONLY when reconstructing real app/SaaS UI from screenshots, screen recordings, or live URLs, or extracting `design.md` brand tokens before animation. Never run `antislop-ui` simultaneously as a competing art director over a locked client reference.
@@ -22,47 +22,55 @@ For the full file index of `studio_kit/` modules, 6 starter Motifs, 5 `.cube` LU
 
 ---
 
-## Mode A: End-to-End Video Production Runbook
+## Mode A: End-to-End Video Production Runbook (Studio v12: Cinema-First, Zero-PPT)
 
-Execute steps strictly in order. Do not skip directly to pixel rendering.
+Execute every pre-edit phase strictly in order BEFORE rendering frame 1. Never jump straight to HTML cards, never let automated validators substitute for human taste, and never ship a video that looks like a Bootstrap deck.
 
-1. **Mandatory Creative Brief Q&A Gate (STOP & Align Before Editing):**
-   - Before cutting footage, drafting a beat sheet, or rendering any new video, ALWAYS run a concise interactive Q&A (use `ask_question` or a crisp numbered checklist; skip any point the user already answered, and only bypass if the user explicitly says to skip/go straight ahead):
-     1. **Who (Audience / Owner):** Who is this video for (personal channel, gaming community, brand/client, internal team) and what viewer expectation should it match?
-     2. **What (Core Story / Goal):** What is the main arc, message, or payoff (comedic clip, clutch montage, explainer, cinematic essay, promo)?
-     3. **Where (Platform & Aspect):** Where will it be posted (`universal_vertical` Shorts/TikTok/Reels, `yt_shorts`, `tiktok`, `ig_reels`, `youtube_16x9`, or dual aspect) so `safe_zones.py` locks the exact UI danger zones?
-     4. **Style, Pacing & Audio Taste:** What editing style, reference creator/vibe, tempo (tight cut-and-play vs breathing cinema), and music/SFX source does the user want (specific song/link, native game audio, or CC0 instrumental)?
-     5. **Motion & Rotoscope Intensity + B-Roll Plan:** Confirm which motion/roto level the user wants for this edit (`balanced_5_pattern` default, `hero_hook_only` 1x roto max, or `minimal_no_roto` clean type only) and whether B-roll inserts are needed (requiring Two-Column AV Spotting ACC).
-     6. **Recurring Assets & Brand Elements:** Are there logos, watermarks, brand colors/fonts, recurring intro/outro stings, extra B-roll/HUD elements, or a preferred subtitle language (Indonesian, English, mixed)?
-     7. **Deliverable & Destination:** Direct rendered MP4, editable WeftCut timeline, or both, plus target output folder/filename?
-   - Wait for the user's answers before moving to Step 2.
-2. **Route Editorial Context (`studio_kit/context_router.py`), B-Roll Spotting Gate (`broll_planner.py`), & Optional UI Extraction (`antislop-pixel`):**
-   - Match the brief to one primary profile (`cinematic-essay`, `podcast-collage-short`, `creator-editorial`, `kinetic-reel-typography`, `narrative-film`, `mograph-pro`, `gaming-montage`, `gaming-comedic`, `talking-head-reel`).
-   - Load `.agents/skills/managing-video-brand/SKILL.md` and `DESIGN.md` to lock `ENERGY / RHYTHM / MOTION` dials and font/palette tokens. If a brand kit (`studio_kit/brands/<name>.json`) or `{{variable}}` placeholders exist, resolve them strictly via `studio_kit/brand_vars.py` BEFORE validating `beat_sheet.py` (fail fast if any `{{var}}` is missing; keep any enabled watermark inside `safe_zones.py`).
-   - **Mandatory Pre-Edit B-Roll Confirmation Gate:** Whenever B-roll is planned, generate a Two-Column AV Spotting Plan via `studio_kit/broll_planner.py` (`build_broll_spotting_plan` + `render_spotting_markdown`), enforcing source priority `user_raw_footage` -> `local_diagram_ui` -> `free_stock_fetcher` (`stock_fetcher.py`) -> `veo_frame_filler_last_resort`, genre ratio bounds, `>=1.5s` hold, J/L-cut bridges, and ready `option_2_alternative` per slot. STOP and obtain explicit user ACC (`approve_broll_plan`) before slicing or downloading B-roll assets.
-   - **Zero-Bloat Rough-Cut & DOM-for-Video (`studio_kit/takes_dom.py`):** For multi-take talking heads or dialogue-heavy footage, run `takes_dom.py` first (`analyze_take` -> `build_takes_packed_md` -> on-demand `render_timeline_view` -> `render_rough_cut` with `30ms` audio micro-fades) using local `faster-whisper` (`int8`) + `librosa` before designing overlays.
-   - If the video recreates a real app/website UI from screenshots, screen recordings, or a live URL (SaaS demo / OneTake / HyperFrames explainer), run global `antislop-pixel` (`v4.0.1`) first to extract accurate `design.md` tokens or UI markup before animating.
-3. **Author & Validate Beat Sheet (`studio_kit/beat_sheet.py`):**
-   - Draft declarative `beat_sheet.json` with `motion_intensity`, rotating `placement_pattern` (`depth_sandwich` capped at 2x per 30s default, `negative_space_anchor`, `face_clearing_split`, `object_beat_callout`, `breather_minimal`), explicit `narrative_source` (`video_context`, `scene_geometry`, `song_beat_sfx`, `vocal_emphasis`, `eye_trace_handoff`) for every rotoscope/cutout beat, plus `visual_subject`, `narrative_purpose`, `broll_justification`, `motion_vector`, `transition_in`, `target_platform`, `emphasis_words`/`typography_mode`, `silence_pockets`, and `sound_cues` with explicit `visual_cause` or `contrast_rule`.
-   - Validate via `validate_beat_sheet(...)`. Resolve all hard errors (including `broll_confirmation_required`) and inspect context warnings (Depth-Sandwich overuse, placement monotony, unmotivated roto, B-roll streak/strobe, Flow-of-Motion clash, Transition Restraint `>55%`, flat text streak, or `>60%` highlight overuse).
-   - Before major edits or renders, capture a recoverable full-media checkpoint via `studio_kit/checkpoint_manager.py` under `projects/<name>/checkpoints/`.
-4. **Audio-First 5-Stem Mix (`studio_kit/sound_engine.py`):**
-   - Select real BGM matching context/request (or let clean native game/dialogue audio breathe); NEVER synthesize fake BGM from raw `np.sin` or white-noise loops.
-   - Auto-detect musical key (`detect_musical_key`) before placing tonal hits (`add_tonal_sfx`), and strictly avoid tonal/drone overuse that causes buzzing ear fatigue (limit tonal accents to 1-2 brief climax beats). For comedic gaming beats, pick restrained, context-matched accents from `studio_kit/sfx/meme_pack/` (`meme/*`) and `add_filter_sweep` (LPF muffle) instead of clichéd spam.
-   - Anchor scenes with filtered `ambience` room-tone bedrock, layer transitions across Sub/Mid/Air (`50-240 ms` pre-lap), carve speech frequencies under voice, use `Great Hall` reverb tails (`T60 = 2.6s`) instead of abrupt music chops, and honor `silence_pockets`.
-5. **Clean-Plate Color Grade & Spatial Narrative Typography (`color_grade.py`, `tactile_scene_kit.html`, `safe_zones.py`):**
-   - Grade raw footage FIRST via `color_grade.py` (`HSV Ch-2 Density` `.cube` LUT + planar `gbrp` halation when fitting) BEFORE compositing crisp text/UI overlays.
-   - Apply **Spatial Typography Topology** rather than parking every line at one static bottom Y coordinate: vary anchors across upper-left (`@wirilett`), directional spatial shifts (`camera_2d_canvas` `-83ms` pre-beat lead), chest-safe `narrative_cluster`, `explainer_visual_diagram`, or raw cropped HUD callouts to mirror emotional pacing.
-   - Run live Playwright `safe_zones.audit_html_safe_zones(...)` (`0` collisions required).
-6. **Assemble & Render:**
-   - Render via `studio_kit/narrative_composer.py`, `WeftCut MCP` (`driving-weftcut`), `OneTake`, or `HyperFrames` using Windows Chrome GPU flags (`--use-gl=angle --use-angle=d3d11 --enable-webgl --ignore-gpu-blocklist`) on drive `D:`.
-   - Prefer `$0` local separation FIRST via `studio_kit/rotoscope_engine.py` (commercial-safe GPU stack in `tools/roto_venv`: `RVM MobileNetV3` FP16 for single humans `<150 MiB VRAM` and `SAM 2.1 Hiera Tiny` `float16` + CPU offload + Guided Filter for arbitrary objects/products `<800 MiB VRAM`) so Depth Sandwich typography, occlusion wipes, and standard `the_set` background swaps spend **0 Google Flow credits**. Run `rotoscope_engine.audit_matte_video(...)` to inspect `GHOSTED_MATTE`, `CRAMPED_NEGATIVE_SPACE`, `TEMPORAL_FLICKER`, and optional text box occlusion (keeping stylistic `<=30%` overlap readable). For pinned callouts on moving props without heavy matting, run `studio_kit/motion_tracker.py` (`track_point_or_bbox` -> `keyframe_rig.js`).
-   - Reserve `studio_kit/veo_bridge.py` + Chrome `--autoConnect` Google Flow Veo 3.1 strictly as a **Micro Frame-Filler** (`extend_handle` `0.5-1.5s` First-Frame continuation, or anchored `inbetween_filler` / `motion_vector_bridge` `0.35-1.0s` slice) rather than full cross-world transition generation. ALWAYS run `check_filler_eligibility` and `validate_filler_prompt` before requesting Flow credit approval; if cross-world mismatch occurs, switch to **Opsi 2** local `slide_ramp_engine.py` `$0`. When stitching downloaded Veo MP4s, inspect `detect_internal_hard_cuts` and `seam_audit_sheet.jpg`.
-7. **Dual Verification, Detail Report (+ Opsi 2), Frame Review & Storage Warning Before Handoff:**
-   - Run `studio_kit/acoustic_audit.py` under the matching loudness/spectral profile, plus `rotoscope_engine.audit_matte_video` when mattes were used.
-   - Generate contact sheet + `audio_arc` and visually inspect EVERY proof sheet via `read_file` to catch contrast issues, framing crops, or motion glitches before replying. When iterative visual revisions are needed, launch `studio_kit/review_viewer.py` (`selection.json`) so the user can box/pin exact frames and feed `motion_tracker.py` or `rotoscope_engine.py sam2`.
-   - Report transparent post-work details in your handoff (exact rotoscope/occlusion metrics, B-roll ratio/slots, any soft warnings triggered) AND proactively present ready **Opsi 2** alternatives if the user wants to adjust any risky placement or occlusion.
-   - Check `checkpoint_manager.get_finalization_warning(project_dir)`: if heavy full-media checkpoints (`media_store/`) exist on drive `D:`, explicitly notify the user in the final handoff and ask whether editorial is locked enough to run `checkpoint_manager.py compact` (switching to lightweight JSON-only Option 1).
+### Phase 0: Creative Brief, Cultural Context & Reference Anchor Q&A (STOP & Align)
+1. **Mandatory Creative Brief Q&A (skip already-answered points; wait for user ACC):**
+   - **Audience & Cultural Register:** Who watches this (Indo gaming squad, creator editorial, client promo, cinematic short)? Lock authentic meme/humor culture (e.g., MILYHYA/Windah Indo stings, clean cutouts, snap-zooms; NEVER Western stock portraits in Polaroid frames).
+   - **Core Story & Emotional Arc:** What is the real narrative/hook/payoff? ("Show, don't tell": zero meta-labels describing editing tools on screen unless the user explicitly asked for a software tutorial.)
+   - **Platform & Aspect (`safe_zones.py`):** `universal_vertical` (`9:16`), `youtube_16x9`, or dual aspect.
+   - **Reference Vibe & Pacing:** Map directly to one primary profile in `studio_kit/context_router.py` and name 1-3 exact anchors from our 45 studied YouTube references (e.g., Gaku Lange `EWqrpI1IAyI`/`kmnYxvGxLVE`, Herman Huang `FZS0olGLPIw`/`tzfzkTAQsnE`, Luda `NFm2Xjx61Q8`, Daniel Do `ZcmcHeWWAuI`/`hRjZf_sg9GQ`, PeeJ ENT `G-DHQAzulyU`, MILYHYA/Windah).
+   - **Music, Audio & SFX Direction:** Confirm exact song/BGM genre (picked FIRST before cutting!), dialogue/comms language, and whether local SFX from `D:\Clip\Edit\Sound\03..07` (404+ indexed assets incl. `06_Memes_Comedy_Gaming\indo_meme_2026`) should drive transitions/comedy.
+   - **Motion, Rotoscope & B-Roll Boundaries:** Confirm `motion_intensity` (`balanced_5_pattern`, `hero_hook_only`, `minimal_no_roto`) and whether external B-roll is genuinely needed (`0%` stock B-roll is encouraged whenever raw footage carries the full story).
+   - **Brand Kit & Deliverable:** Brand JSON (`studio_kit/brands/*.json`), watermark on/off, output path.
+
+### Phase 1: Footage & Local Asset Recon (See Every Frame Before Writing Any Beat)
+2. **Inspect Raw Footage & Lock Exact Action Timestamps:**
+   - Generate dense contact sheets (`prep/sheets/`) of ALL user raw clips and inspect them via `read_file` to log exact high-energy moments, dead air, camera motion vectors (`pan_left`, `push_in`, `static_reset`), and privacy-sensitive frames.
+   - For dialogue/talking-head clips, run `studio_kit/takes_dom.py` (`analyze_take` CPU `int8` -> `takes_packed.md` -> `render_rough_cut` with `30ms` fades) BEFORE designing any visuals.
+   - Audit available local SFX in `D:\Clip\Edit\Sound\03..07` via `sound_engine.search_assets(...)` and local visual overlays in `D:\Clip\Edit\Visuals` (`visual_overlays.search_overlays(...)`) so every planned scene rotates diverse local assets; use `sound_engine.detect_action_onsets(...)` on raw gameplay clips to pinpoint exact kill/scream peaks.
+
+### Phase 2: Music-First & Beat-Grid Lock (`sound_engine.py`)
+3. **Select Music Track(s) FIRST & Extract Real Beat Grid:**
+   - Follow Kristian Ruvino (`MlaidhI2034`) & Gaku Lange (`RAWhQycgvNY`): select real music tracks FIRST (never synthesize fake BGM), run `sound_engine.detect_musical_key(...)` AND `sound_engine.extract_beat_grid(...)` (`librosa.beat.beat_track`) for every track segment.
+   - Snap all planned scene cuts, speed-ramp peaks, and hero impacts via `sound_engine.snap_time_to_beat(...)` (target mean error `<= 40 ms`, hard gate `<= 65 ms`). Never use lazy hand-typed integer timestamps (`15.0, 70.0, 135.0`).
+   - Map intentional `silence_pockets` (`0.35-0.65s`) and `music_dips` (`-28 dB`) around every comedic punchline or musical meme sting so two songs NEVER overlap in competing keys (`check_harmonic_clashes()` must return `0`).
+
+### Phase 3: Zero-PPT Storyboard, Context-Matched B-Roll & Transition Blueprint
+4. **Enforce Footage-First & Match-Cut B-Roll Gate (`broll_planner.py`):**
+   - **Zero-PPT Rule:** Real footage is the default canvas. Tactile craft paper / cutting mat is ONLY allowed inside explicit tutorial/explainer breakdowns. Entertainment, gaming, montage, and showcase edits stay `>= 80%` real footage (`non_footage_ratio <= 0.15-0.25` per profile).
+   - If B-roll is used, draft Two-Column AV Spotting Plan via `broll_planner.py` classifying each slot (`primary_literal`, `secondary_metaphor`, `wallpaper_grounded`, `atmospheric_opening`) with a concrete `scene_match_link` (one of Herman Huang's 6 Match-Cut Bridges: Graphic, Action, Sound, Color, Idea, Direction). Hard bans: zero generic Openverse/Wikimedia portraits as memes (`GENERIC_STOCK_AS_MEME`), zero static JPEGs >4.0s or >10% total (`STATIC_PHOTO_BROLL_OVERUSE`). Obtain user ACC before slicing/fetching.
+5. **Declare & Verify Real Transitions + Active Roto (`beat_sheet.py`):**
+   - Every stylized `transition_in` MUST specify its real `transition_engine` (`occlusion_wipe`, `cutout_slide`, `popup_overshoot`, `flash_cutout`, `whip_blur`, `angled_mask`, `slide_ramp`, `barrel_roll`, `depth_sandwich`, `veo_micro_filler`). Hard-cut audio lies are forbidden.
+   - Every rotoscope matte (`rotoscope_engine.py`: RVM FP16 for humans, SAM 2.1 Tiny FP16 for objects) MUST be actively composited via `transition_engine.render_depth_text_sandwich` or `render_occlusion_wipe` with `evaluate_matte_quality` passing, NEVER pasted as a static before/after slide!
+   - Validate `beat_sheet.json` via `beat_sheet.validate_beat_sheet(...)` (`0` errors: anti-PPT ratio, zero meta-jargon, `unique_sfx_ratio >= 45%`, no 3x consecutive hero SFX spam, Flow-of-Motion & Transition Restraint, `shot_cv >= 0.20`). Save pre-render checkpoint via `checkpoint_manager.py`.
+
+### Phase 4: 5-Stem Local-SFX Audio Mix & Clean-Plate Visual Assembly
+6. **Build 5-Stem Mix First (`sound_engine.py` + `acoustic_audit.py`):**
+   - Mix `voice`, `ambience` room tone, tactile `foley`, 3-layer `transitions` (using `pick_varied_asset()` / `"auto"` rotation across `D:\Clip\Edit\Sound\03..07`, zero 3-file starter recycling!), and `music` (9-band voice carving, J/L-cut bridges, Great Hall `T60=2.6s` tails, LPF perspective sweeps, `auto_duck_music_db` under stings).
+   - Run `audit_beat_grid_alignment` + `audit_sfx_diversity` (`0` harmonic clashes, `unique_ratio >= 0.45`) BEFORE rendering heavy video frames.
+7. **Clean-Plate Grade, Real Transitions & Anti-Bootstrap DOM Audit (`color_grade.py`, `transition_engine.py`, `craft_gate.py`):**
+   - Grade raw footage FIRST via `color_grade.py` BEFORE compositing box-less overlays (`is-boxless`, `narrative_cluster`, `camera_2d_canvas` `-83ms` pre-shift, `milyhyaPopScale`, `trackedCallouts` via `keyframe_rig.js`, or `D:\Clip\Edit\Visuals\` overlays via `visual_overlays.py`). For quick pacing checks, run `narrative_composer.py --preview-animatic` (`360p 15fps`) first.
+   - Run live Playwright `safe_zones.audit_html_stage_complete(...)` across ALL overlay stages (`0` safe-zone collisions incl. `valorant_16x9`/`apex_16x9` + `find_clean_negative_space`, `0` `BOOTSTRAP_WEB_CARD`, `0` `TEXT_CLIP_OVERFLOW`, `0` `META_PIPELINE_JARGON`).
+   - Stitch clips via `studio_kit/transition_engine.py` (`assemble_timeline_with_transitions` `0 ms` drift) & `inframe_fx.py` (`snap_zoom_shake`, `comedic_freeze_bw`, `triggered_rage`, `handheld_drift`), keeping Veo 3.1 (`veo_bridge.py`) strictly as `<=1.0s` anchored Micro Frame-Filler.
+
+### Phase 5: Post-Render Empirical Audit & Full-Res 1080p "5-Second Viewer Kill Test"
+8. **Dual Objective + Human-Taste Verification Before Handoff:**
+   - Run `acoustic_audit.py` (loudness, LRA, spectral balance, silence pockets), `audit_beat_grid_alignment`, `audit_sfx_diversity`, AND `craft_gate.audit_video_stillness` (`dead_static_pct <= 15%`, `near_static_pct <= 35%`).
+   - Inspect BOTH overview contact sheets AND **at least 6 full-resolution `1920x1080` (or `1080x1920`) frames** via `read_file` at key moments (hook, transition midpoint, typography climax, comedic reaction, B-roll cut, outro). Apply the **5-Second Viewer Kill Test**: *"If I were a real viewer on YouTube/TikTok, would I close this in the first 5 seconds? Does ANY frame look like a Bootstrap web page, PPT slide, or disconnected stock photo?"* If yes, fix it BEFORE handoff.
+   - Present transparent verified metrics, launch-ready `review_viewer.py` command, ready **Opsi 2** alternatives, and `checkpoint_manager.get_finalization_warning(...)` storage status.
 
 ---
 

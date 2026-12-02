@@ -123,6 +123,7 @@ def audit_broll_plan(plan: dict[str, Any]) -> dict[str, Any]:
 
     ordered_slots = sorted(slots, key=lambda s: float(s.get("t_start", 0.0)))
     total_broll_s = 0.0
+    static_photo_broll_s = 0.0
     used_types: set[str] = set()
     used_sources: set[str] = set()
     consecutive_streak = 0
@@ -157,6 +158,24 @@ def audit_broll_plan(plan: dict[str, Any]) -> dict[str, Any]:
                 errors.append(
                     f"Slot '{sid}' uses 'veo_frame_filler_last_resort' without concrete 'veo_anchor_note' proving same-subject/space anchor."
                 )
+            if tier == "free_stock_fetcher":
+                if btype == "reaction_breather" or bool(slot.get("is_meme_reaction", False)):
+                    errors.append(
+                        f"GENERIC_STOCK_AS_MEME on '{sid}': never fetch generic Openverse/Wikimedia stock portraits as comedic memes. Use user_raw_footage snap-zoom/freeze-frame or approved local alpha cutout."
+                    )
+                media_kind = str(slot.get("media_kind", "")).strip().lower()
+                if media_kind == "static_photo":
+                    static_photo_broll_s += dur
+                    if dur > 4.0 and profile not in ("podcast-collage-short", "cinematic-doc"):
+                        errors.append(
+                            f"STATIC_PHOTO_BROLL_OVERUSE on '{sid}': static stock photo holds {dur:.1f}s (> 4.0s cap). Use real motion video clips or shorten to <=4s."
+                        )
+                match_link = str(slot.get("scene_match_link", "")).strip()
+                if len(match_link) < 8:
+                    _warn(
+                        "MISSING_SCENE_MATCH_LINK",
+                        f"Slot '{sid}' uses free_stock_fetcher without concrete 'scene_match_link' tying color/motion/subject to adjacent A-roll.",
+                    )
 
         for field in ("a_roll_line", "visual_description"):
             beat_sheet._check_clean_copy(str(slot.get(field, "")), f"{sid}.{field}", errors, warnings)
@@ -201,16 +220,22 @@ def audit_broll_plan(plan: dict[str, Any]) -> dict[str, Any]:
         )
 
     broll_ratio = round(total_broll_s / max(1e-6, total_dur), 3)
+    static_photo_ratio = round(static_photo_broll_s / max(1e-6, total_dur), 3)
+    if static_photo_ratio > 0.10 and profile not in ("podcast-collage-short", "cinematic-doc"):
+        errors.append(
+            f"STATIC_PHOTO_BROLL_OVERUSE: static stock photos occupy {static_photo_ratio:.1%} (> 10% cap). Zero B-roll is better than padded Ken Burns JPEGs."
+        )
     min_ratio, max_ratio = GENRE_BROLL_RATIOS.get(profile, (0.20, 0.60))
+    no_ext_ok = bool(plan.get("no_external_stock_preferred", False)) or profile in ("gaming-montage", "gaming-comedic")
     if broll_ratio > max_ratio:
         _warn(
             "BROLL_RATIO_OVERUSE",
             f"B-roll ratio {broll_ratio:.1%} exceeds '{profile}' ceiling {max_ratio:.0%}; protect A-roll human anchor.",
         )
-    elif len(ordered_slots) > 0 and broll_ratio < min_ratio:
+    elif len(ordered_slots) > 0 and broll_ratio < min_ratio and not no_ext_ok:
         _warn(
             "BROLL_RATIO_SPARSE",
-            f"B-roll ratio {broll_ratio:.1%} is below '{profile}' floor {min_ratio:.0%}; consider adding purposeful inserts.",
+            f"B-roll ratio {broll_ratio:.1%} is below '{profile}' floor {min_ratio:.0%}; only add B-roll if genuinely relevant (never pad with generic stock).",
         )
 
     gate = plan.get("approval_gate") or {}

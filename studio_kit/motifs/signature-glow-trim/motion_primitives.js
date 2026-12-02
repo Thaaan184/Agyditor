@@ -86,6 +86,9 @@
    */
   var CURVE_TUPLES = {
     appleOut: [0.16, 1.0, 0.3, 1.0],
+    emilOut: [0.23, 1.0, 0.32, 1.0],
+    emilInOut: [0.77, 0.0, 0.175, 1.0],
+    drawerIos: [0.32, 0.72, 0.0, 1.0],
     ghostEcho: [0.38, 0.0, 0.0, 1.0],
     fusionEase85: [0.85, 0.0, 0.15, 1.0],
     smoothMask: [0.7, 0.0, 0.3, 1.0],
@@ -95,6 +98,9 @@
 
   var CURVES = {
     appleOut: cubicBezier(0.16, 1.0, 0.3, 1.0),
+    emilOut: cubicBezier(0.23, 1.0, 0.32, 1.0),
+    emilInOut: cubicBezier(0.77, 0.0, 0.175, 1.0),
+    drawerIos: cubicBezier(0.32, 0.72, 0.0, 1.0),
     ghostEcho: cubicBezier(0.38, 0.0, 0.0, 1.0),
     fusionEase85: cubicBezier(0.85, 0.0, 0.15, 1.0),
     smoothMask: cubicBezier(0.7, 0.0, 0.3, 1.0),
@@ -636,6 +642,34 @@
     };
   }
 
+  /**
+   * MILYHYA / Indonesian Gaming Comms Pop-In (5-10 frame eased pop, never scale(0), + optional scream micro-shake).
+   */
+  function milyhyaPopScale(t, t0, opts) {
+    var o = opts || {};
+    var durS = o.durationS !== undefined ? o.durationS : 0.15;
+    var startScale = o.startScale !== undefined ? o.startScale : 0.86;
+    var peakScale = o.peakScale !== undefined ? o.peakScale : 1.07;
+    var shakePx = o.shakePx !== undefined ? o.shakePx : 0.0;
+    var dt = t - t0;
+    if (dt <= 0) {
+      return { opacity: 0, scale: startScale, shakeX: 0, shakeY: 0 };
+    }
+    var u = clamp01(dt / Math.max(0.05, durS));
+    var ease = CURVES.emilOut(u);
+    var sc = u < 0.65
+      ? lerp(startScale, peakScale, CURVES.emilOut(u / 0.65))
+      : lerp(peakScale, 1.0, CURVES.emilOut((u - 0.65) / 0.35));
+    var sx = shakePx > 0 ? Math.sin(dt * 78.0) * shakePx : 0;
+    var sy = shakePx > 0 ? Math.cos(dt * 94.0) * shakePx * 0.7 : 0;
+    return {
+      opacity: clamp01(ease * 1.3),
+      scale: sc,
+      shakeX: sx,
+      shakeY: sy
+    };
+  }
+
   return {
     clamp01: clamp01,
     lerp: lerp,
@@ -664,6 +698,7 @@
     camera2DTypographyState: camera2DTypographyState,
     narrativeClusterWord: narrativeClusterWord,
     goldenTypeScale: goldenTypeScale,
-    slideSpeedRampState: slideSpeedRampState
+    slideSpeedRampState: slideSpeedRampState,
+    milyhyaPopScale: milyhyaPopScale
   };
 }));

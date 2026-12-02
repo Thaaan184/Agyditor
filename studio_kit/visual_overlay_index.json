@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "visual_library_dir": "D:/Clip/Edit/Visuals",
+  "total_overlays": 10,
+  "by_category": {
+    "anime_fx": 2,
+    "bumpers": 1,
+    "greenscreen_memes": 4,
+    "textures": 1,
+    "transitions": 2
+  },
+  "by_blend_mode": {
+    "chroma_green": 5,
+    "alpha": 1,
+    "opaque_bumper": 1,
+    "softlight": 1,
+    "screen": 2
+  },
+  "overlays": [
+    {
+      "id": "vis/anime_fx/anime-speed-lines-60fps-gs",
+      "category": "anime_fx",
+      "blend_mode": "chroma_green",
+      "abs_path": "D:/Clip/Edit/Visuals/anime_fx/anime_speed_lines_60fps_gs.mp4",
+      "rel_path": "anime_fx/anime_speed_lines_60fps_gs.mp4",
+      "tags": [
+        "anime_fx",
+        "chroma_green",
+        "anime",
+        "speed_lines"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 5.108,
+      "fps": 59.94,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/anime_fx/anime-speedlines-radial-alpha",
+      "category": "anime_fx",
+      "blend_mode": "alpha",
+      "abs_path": "D:/Clip/Edit/Visuals/anime_fx/anime_speedlines_radial_alpha.mov",
+      "rel_path": "anime_fx/anime_speedlines_radial_alpha.mov",
+      "tags": [
+        "anime_fx",
+        "alpha",
+        "anime",
+        "speedlines"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 2.0,
+      "fps": 30.0,
+      "has_alpha": true,
+      "kind": "video"
+    },
+    {
+      "id": "vis/bumpers/tv-rusak-please-stand-by",
+      "category": "bumpers",
+      "blend_mode": "opaque_bumper",
+      "abs_path": "D:/Clip/Edit/Visuals/bumpers/tv_rusak_please_stand_by.mp4",
+      "rel_path": "bumpers/tv_rusak_please_stand_by.mp4",
+      "tags": [
+        "bumpers",
+        "opaque_bumper",
+        "tv"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 2.5,
+      "fps": 30.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/greenscreen_memes/explosion-meme-gs",
+      "category": "greenscreen_memes",
+      "blend_mode": "chroma_green",
+      "abs_path": "D:/Clip/Edit/Visuals/greenscreen_memes/explosion_meme_gs.mp4",
+      "rel_path": "greenscreen_memes/explosion_meme_gs.mp4",
+      "tags": [
+        "greenscreen_memes",
+        "chroma_green",
+        "explosion",
+        "meme"
+      ],
+      "width": 1280,
+      "height": 720,
+      "duration_s": 5.991,
+      "fps": 23.98,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/greenscreen_memes/green-screen-meme-nangis",
+      "category": "greenscreen_memes",
+      "blend_mode": "chroma_green",
+      "abs_path": "D:/Clip/Edit/Visuals/greenscreen_memes/green_screen_meme_nangis.mp4",
+      "rel_path": "greenscreen_memes/green_screen_meme_nangis.mp4",
+      "tags": [
+        "greenscreen_memes",
+        "chroma_green",
+        "nangis",
+        "meme"
+      ],
+      "width": 1280,
+      "height": 720,
+      "duration_s": 4.69,
+      "fps": 30.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/greenscreen_memes/ishowspeed-shocking-gs",
+      "category": "greenscreen_memes",
+      "blend_mode": "chroma_green",
+      "abs_path": "D:/Clip/Edit/Visuals/greenscreen_memes/ishowspeed_shocking_gs.mp4",
+      "rel_path": "greenscreen_memes/ishowspeed_shocking_gs.mp4",
+      "tags": [
+        "greenscreen_memes",
+        "chroma_green",
+        "shocking",
+        "ishowspeed"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "duration_s": 12.051,
+      "fps": 60.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/greenscreen_memes/to-be-continued-jojo-gs",
+      "category": "greenscreen_memes",
+      "blend_mode": "chroma_green",
+      "abs_path": "D:/Clip/Edit/Visuals/greenscreen_memes/to_be_continued_jojo_gs.mp4",
+      "rel_path": "greenscreen_memes/to_be_continued_jojo_gs.mp4",
+      "tags": [
+        "greenscreen_memes",
+        "chroma_green",
+        "jojo"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.047,
+      "fps": 30.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/textures/film-grain-35mm-loop",
+      "category": "textures",
+      "blend_mode": "softlight",
+      "abs_path": "D:/Clip/Edit/Visuals/textures/film_grain_35mm_loop.mp4",
+      "rel_path": "textures/film_grain_35mm_loop.mp4",
+      "tags": [
+        "textures",
+        "softlight",
+        "grain",
+        "35mm"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 4.0,
+      "fps": 30.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/transitions/film-burn-transition-bs",
+      "category": "transitions",
+      "blend_mode": "screen",
+      "abs_path": "D:/Clip/Edit/Visuals/transitions/film_burn_transition_bs.mp4",
+      "rel_path": "transitions/film_burn_transition_bs.mp4",
+      "tags": [
+        "transitions",
+        "screen",
+        "burn"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 5.55,
+      "fps": 25.0,
+      "has_alpha": false,
+      "kind": "video"
+    },
+    {
+      "id": "vis/transitions/light-leak-warm-burn",
+      "category": "transitions",
+      "blend_mode": "screen",
+      "abs_path": "D:/Clip/Edit/Visuals/transitions/light_leak_warm_burn.mp4",
+      "rel_path": "transitions/light_leak_warm_burn.mp4",
+      "tags": [
+        "transitions",
+        "screen",
+        "light",
+        "leak",
+        "burn"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 1.5,
+      "fps": 30.0,
+      "has_alpha": false,
+      "kind": "video"
+    }
+  ]
+}

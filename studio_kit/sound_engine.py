@@ -139,6 +139,61 @@ def detect_musical_key(audio_or_path: np.ndarray | str | pathlib.Path, *, max_s:
     return {"key": best_key, "mode": best_mode, "confidence": round(best_score, 3)}
 
 
+def extract_beat_grid(
+    audio_or_path: np.ndarray | str | pathlib.Path,
+    *,
+    offset_s: float = 0.0,
+    dur_s: float | None = None,
+) -> dict[str, Any]:
+    """Extract real tempo (BPM) and beat timestamps from any music track via librosa."""
+    if isinstance(audio_or_path, (str, pathlib.Path)):
+        y, sr = librosa.load(str(audio_or_path), sr=22050, mono=True, offset=max(0.0, offset_s), duration=dur_s)
+    else:
+        arr = np.asarray(audio_or_path, dtype=np.float64)
+        mono = arr.mean(axis=1) if arr.ndim == 2 else arr
+        i0 = max(0, int(round(offset_s * SR)))
+        i1 = len(mono) if dur_s is None else min(len(mono), i0 + int(round(dur_s * SR)))
+        slc = mono[i0:i1]
+        y = librosa.resample(slc.astype(np.float32), orig_sr=SR, target_sr=22050) if len(slc) > 64 else np.zeros(0, dtype=np.float32)
+        sr = 22050
+
+    if len(y) < sr // 2 or float(np.max(np.abs(y))) < 1e-5:
+        return {"bpm": 0.0, "beat_times": []}
+
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
+    bpm = float(np.asarray(tempo).reshape(-1)[0]) if np.size(tempo) else 0.0
+    times = [round(float(t) + float(offset_s), 4) for t in librosa.frames_to_time(beats, sr=sr)]
+    return {"bpm": round(bpm, 2), "beat_times": times}
+
+
+def snap_time_to_beat(
+    t_s: float,
+    beat_times: list[float],
+    *,
+    max_shift_s: float = 0.18,
+) -> dict[str, Any]:
+    """Snap a cut or impact cue to the nearest musical beat within max_shift_s."""
+    if not beat_times:
+        return {"original_s": round(float(t_s), 4), "snapped_s": round(float(t_s), 4), "shift_ms": 0.0, "snapped": False}
+    arr = np.asarray(beat_times, dtype=np.float64)
+    idx = int(np.argmin(np.abs(arr - float(t_s))))
+    nearest = float(arr[idx])
+    diff = nearest - float(t_s)
+    if abs(diff) <= max_shift_s:
+        return {
+            "original_s": round(float(t_s), 4),
+            "snapped_s": round(nearest, 4),
+            "shift_ms": round(diff * 1000.0, 1),
+            "snapped": True,
+        }
+    return {
+        "original_s": round(float(t_s), 4),
+        "snapped_s": round(float(t_s), 4),
+        "shift_ms": round(diff * 1000.0, 1),
+        "snapped": False,
+    }
+
+
 def extract_waveform_bars(arr: np.ndarray, t0: float, t1: float, bars: int = 44) -> list[float]:
     """Compute normalized peak-RMS envelope bars over [t0, t1] directly from a live stereo array."""
     i0 = max(0, int(round(t0 * SR)))
@@ -369,6 +424,126 @@ class SoundEngine5Stem:
         self.filter_sweeps: list[dict[str, Any]] = []
         self.active_music_key: str = "C"
         self.events_log: list[dict[str, Any]] = []
+        self._recent_assets: list[str] = []
+        self._music_spans: list[dict[str, Any]] = []
+        self.harmonic_clashes: list[dict[str, Any]] = []
+
+    def pick_varied_asset(
+        self,
+        category_or_query: str = "",
+        *,
+        category: str | None = None,
+        spectrum_role: str | None = None,
+        tags: list[str] | None = None,
+        prefer_local_library: bool = True,
+        prefer_indo_meme: bool = False,
+        exclude_ids: set[str] | None = None,
+        cooldown_n: int = 5,
+    ) -> dict[str, Any]:
+        """Select a context-matched SFX without repeating recent picks, prioritizing local D:\\Clip\\Edit\\Sound packs."""
+        candidates = self.search_assets(
+            query=category_or_query,
+            category=category,
+            spectrum_role=spectrum_role,
+            limit=96,
+        )
+        if not candidates and spectrum_role:
+            candidates = self.search_assets(query=category_or_query, category=category, limit=96)
+        if not candidates:
+            candidates = self.search_assets(query="", category=category, limit=96)
+        if not candidates:
+            raise KeyError(f"No SFX assets available for query='{category_or_query}', category='{category}'")
+
+        if exclude_ids:
+            filtered = [c for c in candidates if c.get("id") not in exclude_ids]
+            if filtered:
+                candidates = filtered
+
+        want_tags = {t.strip().lower() for t in (tags or []) if str(t).strip()}
+        recent = set(self._recent_assets[-max(1, cooldown_n) :])
+
+        def _rank(a: dict[str, Any]) -> tuple[int, int, int, int, int]:
+            a_tags = {str(t).lower() for t in a.get("tags", [])}
+            lib_low = str(a.get("library_path", "")).lower()
+            not_recent = 1 if a.get("id") not in recent else 0
+            tag_hits = len(want_tags & a_tags) if want_tags else 0
+            indo_boost = 1 if (prefer_indo_meme and ("indo-meme" in a_tags or "indo_meme_2026" in lib_low)) else 0
+            has_local_lib = 1 if (prefer_local_library and a.get("library_path")) else 0
+            not_used_ever = 1 if a.get("id") not in self._recent_assets else 0
+            return (not_recent, indo_boost, tag_hits, has_local_lib, not_used_ever)
+
+        ranked = sorted(candidates, key=_rank, reverse=True)
+        chosen = ranked[0]
+        self._recent_assets.append(str(chosen["id"]))
+        return chosen
+
+    def get_library_usage_report(self) -> dict[str, Any]:
+        """Summarize unique local SFX utilization across D:\\Clip\\Edit\\Sound folders."""
+        sfx_events = [
+            e for e in self.events_log
+            if e.get("bus") in ("foley", "transitions") and e.get("asset") and not str(e["asset"]).startswith("src:")
+        ]
+        used_ids = [str(e["asset"]) for e in sfx_events]
+        unique_ids = sorted(set(used_ids))
+        folders_touched: set[str] = set()
+        indo_meme_hits = 0
+        for aid in used_ids:
+            meta = self._by_id.get(aid, {})
+            lib_p = str(meta.get("library_path", "")).replace("\\", "/")
+            if "/0" in lib_p:
+                for seg in lib_p.split("/"):
+                    if re.match(r"^0[1-7]_", seg):
+                        folders_touched.add(seg)
+            if "indo-meme" in [str(t).lower() for t in meta.get("tags", [])] or "indo_meme_2026" in lib_p.lower():
+                indo_meme_hits += 1
+        return {
+            "total_sfx_cues": len(used_ids),
+            "unique_sfx_used": len(unique_ids),
+            "unique_ratio": round(len(unique_ids) / max(1, len(used_ids)), 3),
+            "folders_touched": sorted(folders_touched),
+            "indo_meme_hits": indo_meme_hits,
+            "library_pool_size": len(self.index.get("assets", [])),
+        }
+
+    def _is_in_silence_pocket(self, t0: float, t1: float) -> bool:
+        for pk in self.silence_pockets:
+            if float(pk["t0"]) <= t0 + 0.08 and float(pk["t1"]) >= min(t1, t0 + 0.30):
+                return True
+        return False
+
+    def _is_in_music_dip(self, t0: float, t1: float, min_db: float = -18.0) -> bool:
+        for dp in self.music_dips:
+            if float(dp["t0"]) <= t0 + 0.08 and float(dp["t1"]) >= min(t1, t0 + 0.30) and float(dp["db"]) <= min_db:
+                return True
+        return False
+
+    def check_harmonic_clashes(self) -> list[dict[str, Any]]:
+        """Detect overlapping music beds or melodic stings that play simultaneously in competing keys."""
+        clashes: list[dict[str, Any]] = []
+        spans = sorted(self._music_spans, key=lambda s: float(s["t0"]))
+        for i in range(len(spans)):
+            a = spans[i]
+            for j in range(i + 1, len(spans)):
+                b = spans[j]
+                ov_t0 = max(float(a["t0"]), float(b["t0"]))
+                ov_t1 = min(float(a["t1"]), float(b["t1"]))
+                if ov_t1 - ov_t0 <= 0.25:
+                    continue
+                if a.get("source") == b.get("source"):
+                    continue
+                if self._is_in_silence_pocket(ov_t0, ov_t1) or self._is_in_music_dip(ov_t0, ov_t1, min_db=-20.0):
+                    continue
+                clashes.append({
+                    "t0": round(ov_t0, 3),
+                    "t1": round(ov_t1, 3),
+                    "overlap_s": round(ov_t1 - ov_t0, 3),
+                    "track_a": a.get("source"),
+                    "key_a": a.get("key"),
+                    "track_b": b.get("source"),
+                    "key_b": b.get("key"),
+                })
+        self.harmonic_clashes = clashes
+        return clashes
 
     @staticmethod
     def _asset_path(meta: dict[str, Any]) -> pathlib.Path:
@@ -565,8 +740,14 @@ class SoundEngine5Stem:
         lp_hz: float | None = None,
         max_dur_s: float | None = None,
         reverse: bool = False,
+        auto_duck_music_db: float | None = None,
     ) -> None:
-        p, meta = self._resolve_asset(asset_query, spectrum_role=spectrum_role)
+        if asset_query == "auto":
+            chosen = self.pick_varied_asset(bus, spectrum_role=spectrum_role)
+            p, meta = self._asset_path(chosen), chosen
+        else:
+            p, meta = self._resolve_asset(asset_query, spectrum_role=spectrum_role)
+        self._recent_assets.append(str(meta.get("id", asset_query)))
         raw = self._get_audio(p).copy()
         if max_dur_s is not None:
             raw = raw[: int(max_dur_s * SR)]
@@ -582,6 +763,26 @@ class SoundEngine5Stem:
         mx = float(np.max(np.abs(st))) + 1e-9
         st = st / mx
         target_t = max(0.0, t_s - pre_lap_ms / 1000.0)
+        cue_dur_s = len(st) / float(SR)
+
+        # Detect melodic/music sting overlays so two songs never clash blindly over active BGM
+        p_lower = str(p).lower()
+        is_music_sting = (
+            ("01_music_bgm" in p_lower)
+            or ("meme_short_stings" in p_lower)
+            or (meta.get("category") in ("music", "meme_music", "music_bed"))
+        )
+        if is_music_sting and cue_dur_s >= 0.8:
+            if auto_duck_music_db is not None:
+                self.add_music_dip(max(0.0, target_t - 0.04), target_t + cue_dur_s + 0.08, db=float(auto_duck_music_db), fade_ms=45.0)
+            self._music_spans.append({
+                "t0": round(target_t, 3),
+                "t1": round(target_t + cue_dur_s, 3),
+                "source": p.name,
+                "key": detect_musical_key(st).get("key", "C"),
+                "kind": "musical_sting",
+            })
+
         target_bus = self.transitions if bus == "transitions" else self.foley
         _add_at(target_bus, st, target_t, gain_db=gain_db, fade_ms=8.0)
         _add_at(self._room_wet, st * send * (10.0 ** (gain_db / 20.0)), target_t, gain_db=0.0, fade_ms=8.0)
@@ -677,34 +878,42 @@ class SoundEngine5Stem:
         self,
         *,
         t_s: float,
-        low_asset: str | None = "se/impact__kenney-impact-impactsoft-heavy-000",
-        mid_asset: str | None = "ge/whoosh-2",
-        air_asset: str | None = "se/transition__fs-786514-swoosh-v2",
+        low_asset: str | None = "auto",
+        mid_asset: str | None = "auto",
+        air_asset: str | None = "auto",
         pre_lap_ms: float = 110.0,
         pan: float = 0.0,
         pan_to: float | None = None,
         gain_db: float = -3.0,
         send: float = 0.28,
-    ) -> None:
-        """Herman Huang Technique 1: 3-Band Audio Spectrum Cake with non-overlapping EQs."""
+    ) -> dict[str, str]:
+        """Herman Huang Technique 1: 3-Band Audio Spectrum Cake with non-repeating local SFX rotation."""
+        picked: dict[str, str] = {}
         if low_asset:
+            la = self.pick_varied_asset("impact sub boom hit", spectrum_role="sub_low")["id"] if low_asset == "auto" else low_asset
+            picked["sub_low"] = la
             self.add_asset_cue(
-                low_asset, t_s=t_s, bus="transitions", gain_db=gain_db - 2.5,
+                la, t_s=t_s, bus="transitions", gain_db=gain_db - 2.5,
                 pre_lap_ms=pre_lap_ms * 0.25, pan=0.0, send=send * 0.5,
                 spectrum_role="sub_low", hp_hz=32.0, lp_hz=155.0, max_dur_s=0.9,
             )
         if mid_asset:
+            ma = self.pick_varied_asset("whoosh swoosh riser transition", spectrum_role="mid_body")["id"] if mid_asset == "auto" else mid_asset
+            picked["mid_body"] = ma
             self.add_asset_cue(
-                mid_asset, t_s=t_s, bus="transitions", gain_db=gain_db - 1.5,
+                ma, t_s=t_s, bus="transitions", gain_db=gain_db - 1.5,
                 pre_lap_ms=pre_lap_ms, pan=pan, pan_to=pan_to, send=send,
                 spectrum_role="mid_body", hp_hz=260.0, lp_hz=2800.0, max_dur_s=1.1,
             )
         if air_asset:
+            aa = self.pick_varied_asset("swoosh air whip swipe shimmer", spectrum_role="high_air")["id"] if air_asset == "auto" else air_asset
+            picked["high_air"] = aa
             self.add_asset_cue(
-                air_asset, t_s=t_s, bus="transitions", gain_db=gain_db - 2.0,
+                aa, t_s=t_s, bus="transitions", gain_db=gain_db - 2.0,
                 pre_lap_ms=pre_lap_ms * 0.7, pan=pan, pan_to=pan_to, send=send * 1.1,
                 spectrum_role="high_air", hp_hz=2600.0, lp_hz=15500.0, max_dur_s=0.85,
             )
+        return picked
 
     def add_music_bed(
         self,
@@ -739,11 +948,19 @@ class SoundEngine5Stem:
         src = src * (10.0 ** (gain_db / 20.0) / src_rms)
 
         segs = segments or [{"start_s": 0.0, "end_s": self.dur_s, "src_offset_s": 0.0}]
+        src_label = pathlib.Path(track_path).name if track_path else "offline_underscore"
         for seg in segs:
             t0 = float(seg["start_s"])
             t1 = float(seg["end_s"])
             if t1 <= t0:
                 continue
+            self._music_spans.append({
+                "t0": round(t0, 3),
+                "t1": round(t1, 3),
+                "source": src_label,
+                "key": key_info["key"],
+                "kind": "music_bed",
+            })
             need_n = int((t1 - t0) * SR)
             off = int(float(seg.get("src_offset_s", 0.0)) * SR)
             tiled = np.tile(src, ((off + need_n) // len(src) + 2, 1))
@@ -996,6 +1213,7 @@ class SoundEngine5Stem:
                         lp_hz=lay.get("lp_hz", cue.get("lp_hz")),
                         max_dur_s=lay.get("max_dur_s", cue.get("max_dur_s")),
                         reverse=bool(lay.get("reverse", False)),
+                        auto_duck_music_db=lay.get("auto_duck_music_db", cue.get("auto_duck_music_db")),
                     )
 
         for tc in sheet.get("tonal_cues", []):
@@ -1121,6 +1339,7 @@ class SoundEngine5Stem:
         if raw_wav.exists():
             raw_wav.unlink()
 
+        clashes = self.check_harmonic_clashes()
         plan = {
             "master_wav": str(master_wav),
             "duration_s": self.dur_s,
@@ -1128,6 +1347,8 @@ class SoundEngine5Stem:
             "lufs_i": final_lufs,
             "peak_dbfs": final_peak,
             "silence_pockets": self.silence_pockets,
+            "harmonic_clashes": clashes,
+            "library_usage": self.get_library_usage_report(),
             "stems": stems_paths,
             "weftcut_role_mapping": {
                 "stem_voice.wav": "dialogue",
@@ -1141,3 +1362,74 @@ class SoundEngine5Stem:
         plan_path = out_p / "weftcut_stem_plan.json"
         plan_path.write_text(json.dumps(plan, indent=2), encoding="utf-8")
         return plan
+
+
+def detect_action_onsets(
+    media_path: str | pathlib.Path,
+    *,
+    start_s: float = 0.0,
+    dur_s: float | None = None,
+    min_gap_s: float = 0.25,
+    top_k: int = 12,
+) -> list[dict[str, Any]]:
+    """Detect transient audio peaks (gunshots, kills, screams) in gameplay/video audio for frame-tight FX."""
+    src_p = pathlib.Path(media_path)
+    if not src_p.is_absolute():
+        src_p = ROOT / src_p
+    if not src_p.exists():
+        raise FileNotFoundError(f"Media not found for onset detection: {src_p}")
+
+    tmp_dir = ROOT / "studio_kit" / "_tmp_audio"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_wav: pathlib.Path | None = None
+    try:
+        if src_p.suffix.lower() in (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi"):
+            with tempfile.NamedTemporaryFile(suffix=".wav", dir=str(tmp_dir), delete=False) as tf:
+                tmp_wav = pathlib.Path(tf.name)
+            cmd = [FFMPEG, "-y", "-v", "error"]
+            if start_s > 0.0:
+                cmd.extend(["-ss", f"{start_s:.4f}"])
+            if dur_s is not None:
+                cmd.extend(["-t", f"{dur_s:.4f}"])
+            cmd.extend(["-i", str(src_p), "-vn", "-ac", "1", "-ar", "22050", str(tmp_wav)])
+            subprocess.run(cmd, check=True, capture_output=True, text=True)
+            y, sr = librosa.load(str(tmp_wav), sr=22050, mono=True)
+        else:
+            y, sr = librosa.load(str(src_p), sr=22050, mono=True, offset=max(0.0, start_s), duration=dur_s)
+    finally:
+        if tmp_wav is not None:
+            tmp_wav.unlink(missing_ok=True)
+
+    if len(y) < sr // 8 or float(np.max(np.abs(y))) < 1e-6:
+        return []
+
+    hop = 512
+    o_env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop)
+    wait_frames = max(1, int(round(min_gap_s * sr / hop)))
+    onset_frames = librosa.onset.onset_detect(
+        onset_envelope=o_env, sr=sr, hop_length=hop, wait=wait_frames, pre_max=2, post_max=2
+    )
+    if len(onset_frames) == 0:
+        return []
+
+    max_env = float(np.max(o_env)) or 1.0
+    win = max(128, int(0.06 * sr))
+    candidates: list[dict[str, Any]] = []
+    for f_idx in onset_frames:
+        t_local = float(librosa.frames_to_time(int(f_idx), sr=sr, hop_length=hop))
+        s_idx = min(len(y) - 1, max(0, int(round(t_local * sr))))
+        seg = y[max(0, s_idx - win // 4) : min(len(y), s_idx + win)]
+        rms = float(np.sqrt(np.mean(seg * seg))) if len(seg) else 1e-7
+        rms_db = round(20.0 * math.log10(max(rms, 1e-7)), 2)
+        strength = round(float(o_env[min(len(o_env) - 1, int(f_idx))] / max_env), 3)
+        candidates.append({
+            "t_s": round(t_local + float(start_s), 3),
+            "strength": strength,
+            "rms_db": rms_db,
+        })
+
+    # Rank strongest peaks, keep top_k, then return chronologically
+    candidates.sort(key=lambda c: (c["strength"], c["rms_db"]), reverse=True)
+    picked = candidates[: max(1, int(top_k))]
+    picked.sort(key=lambda c: c["t_s"])
+    return picked

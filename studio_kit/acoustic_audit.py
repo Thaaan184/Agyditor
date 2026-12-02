@@ -239,6 +239,121 @@ def evaluate_acoustic_gate(
     return {"ok": len(failures) == 0, "profile": profile, "failures": failures, "warnings": warnings, "metrics": clean}
 
 
+def audit_beat_grid_alignment(
+    music_or_media_path: str | pathlib.Path,
+    cut_times: list[float],
+    *,
+    max_mean_err_ms: float = 65.0,
+    offbeat_thresh_ms: float = 60.0,
+    max_offbeat_ratio: float = 0.40,
+) -> dict[str, Any]:
+    """Measure cut-to-beat synchronization against librosa beat_track on music stem or final audio."""
+    y, sr = librosa.load(str(music_or_media_path), sr=22050, mono=True)
+    if len(y) < sr // 2 or not cut_times:
+        return {"ok": True, "failures": [], "metrics": {"cut_count": len(cut_times), "bpm": 0.0}}
+
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
+    bpm = float(np.asarray(tempo).reshape(-1)[0]) if np.size(tempo) else 0.0
+    beat_times = librosa.frames_to_time(beats, sr=sr)
+    if len(beat_times) == 0:
+        return {"ok": True, "failures": [], "metrics": {"cut_count": len(cut_times), "bpm": round(bpm, 2)}}
+
+    rows = []
+    errs = []
+    for ct in cut_times:
+        nearest = float(beat_times[int(np.argmin(np.abs(beat_times - float(ct))))])
+        err_ms = round(abs(float(ct) - nearest) * 1000.0, 1)
+        errs.append(err_ms)
+        rows.append({"cut_s": round(float(ct), 3), "nearest_beat_s": round(nearest, 3), "err_ms": err_ms})
+
+    mean_err = round(float(np.mean(errs)), 1)
+    offbeat_cnt = sum(1 for e in errs if e > offbeat_thresh_ms)
+    offbeat_ratio = round(offbeat_cnt / max(1, len(errs)), 3)
+
+    failures: list[str] = []
+    if mean_err > max_mean_err_ms:
+        failures.append(f"Mean cut-to-beat error {mean_err} ms exceeds cap {max_mean_err_ms} ms; snap cuts to beat grid.")
+    if offbeat_ratio > max_offbeat_ratio:
+        failures.append(
+            f"Off-beat cut ratio {offbeat_cnt}/{len(errs)} ({offbeat_ratio:.0%}) exceeds cap {max_offbeat_ratio:.0%} (>{offbeat_thresh_ms} ms)."
+        )
+    return {
+        "ok": len(failures) == 0,
+        "failures": failures,
+        "metrics": {
+            "bpm": round(bpm, 2),
+            "cut_count": len(errs),
+            "mean_err_ms": mean_err,
+            "offbeat_count": offbeat_cnt,
+            "offbeat_ratio": offbeat_ratio,
+            "cuts": rows,
+        },
+    }
+
+
+def audit_sfx_diversity(
+    events_log: list[dict[str, Any]],
+    *,
+    harmonic_clashes: list[dict[str, Any]] | None = None,
+    min_unique_ratio: float = 0.45,
+    max_consecutive_same: int = 2,
+) -> dict[str, Any]:
+    """Reject recycled starter SFX spam and simultaneous harmonic music clashes."""
+    sfx_ids = [
+        str(e["asset"])
+        for e in events_log
+        if e.get("bus") in ("foley", "transitions") and e.get("asset") and not str(e.get("asset", "")).startswith("src:")
+    ]
+    failures: list[str] = []
+    warnings: list[str] = []
+
+    if harmonic_clashes:
+        for cl in harmonic_clashes:
+            failures.append(
+                f"Harmonic BGM clash [{cl['t0']}s..{cl['t1']}s]: '{cl['track_a']}' ({cl.get('key_a')}) overlaps '{cl['track_b']}' ({cl.get('key_b')}) without silence/duck pocket."
+            )
+
+    total = len(sfx_ids)
+    unique = len(set(sfx_ids))
+    ratio = round(unique / max(1, total), 3)
+
+    max_streak = 0
+    cur_streak = 0
+    prev = ""
+    worst_id = ""
+    for aid in sfx_ids:
+        if aid == prev:
+            cur_streak += 1
+        else:
+            cur_streak = 1
+            prev = aid
+        if cur_streak > max_streak:
+            max_streak = cur_streak
+            worst_id = aid
+
+    if total >= 6 and ratio < min_unique_ratio:
+        failures.append(
+            f"SFX repetition slop: only {unique}/{total} unique SFX ({ratio:.0%} < {min_unique_ratio:.0%}); use pick_varied_asset() across D:\\Clip\\Edit\\Sound."
+        )
+    if max_streak > max_consecutive_same:
+        warnings.append(
+            f"Consecutive SFX reuse: '{worst_id}' repeated {max_streak}x in a row (> {max_consecutive_same}); rotate local SFX library assets."
+        )
+
+    return {
+        "ok": len(failures) == 0,
+        "failures": failures,
+        "warnings": warnings,
+        "metrics": {
+            "total_sfx_hits": total,
+            "unique_sfx_assets": unique,
+            "unique_ratio": ratio,
+            "max_consecutive_same": max_streak,
+            "harmonic_clashes_count": len(harmonic_clashes or []),
+        },
+    }
+
+
 def render_audio_arc_png(
     metrics: dict[str, Any],
     out_png: str | pathlib.Path,

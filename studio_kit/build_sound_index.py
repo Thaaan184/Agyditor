@@ -50,12 +50,77 @@ def _detect_key_and_bpm(audio_path: pathlib.Path) -> dict[str, Any]:
             if corr > best_score:
                 best_score, best_key, best_mode = corr, _PITCH_NAMES[shift], mode_name
     out: dict[str, Any] = {"musical_key": best_key, "musical_mode": best_mode}
-    if len(y) >= sr * 8:
+    if len(y) >= int(sr * 2.5):
         tempo, _ = librosa.beat.beat_track(y=y, sr=sr)
         bpm_val = float(np.asarray(tempo).reshape(-1)[0]) if np.size(tempo) else 0.0
         if 40.0 <= bpm_val <= 220.0:
             out["bpm"] = round(bpm_val, 1)
     return out
+
+
+def _infer_indo_meme_tags(stem: str, sub_dir: str = "") -> list[str]:
+    """Infer semantic Indonesian and gaming-comedy tags from filename keywords."""
+    low = f"{sub_dir} {stem}".lower()
+    tags: list[str] = []
+    if "indo_meme" in low or "indo-meme" in low or "indo" in low:
+        tags.extend(["indo-meme", "viral-indo"])
+    kw_map = (
+        ("komeng", ("komeng", "indo-meme", "reaction", "tired")),
+        ("capek", ("komeng", "indo-meme", "tired", "roast")),
+        ("cihuy", ("cihuy", "indo-meme", "hype", "celebrate")),
+        ("prikitiw", ("prikitiw", "indo-meme", "roast", "tease")),
+        ("yntkts", ("yntkts", "indo-meme", "confused", "reaction")),
+        ("ndak-tahu", ("yntkts", "indo-meme", "confused")),
+        ("nyocot", ("nyocot", "indo-meme", "roast", "banter")),
+        ("takot", ("takot", "indo-meme", "scared", "tease")),
+        ("ngakak", ("ngakak", "ketawa", "indo-meme", "laughter")),
+        ("laugh", ("ketawa", "laughter", "funny")),
+        ("cat-laugh", ("cat-laugh", "ketawa", "laughter")),
+        ("kobo", ("kobo", "vtuber", "indo-meme")),
+        ("zeta", ("zeta", "vtuber", "indo-meme")),
+        ("vestia", ("zeta", "vtuber", "indo-meme")),
+        ("ff", ("ff", "free-fire", "indo-meme", "gaming")),
+        ("ini-saatnya", ("ff", "indo-meme", "hype")),
+        ("jokowi", ("jokowi", "indo-meme", "reaction")),
+        ("lawan", ("indo-meme", "hype", "defiant")),
+        ("akansayalawan", ("indo-meme", "hype", "defiant")),
+        ("prabowo", ("prabowo", "indo-meme", "reaction")),
+        ("antek", ("prabowo", "indo-meme", "roast")),
+        ("respect", ("respect", "indo-meme", "roast", "reaction")),
+        ("aduh-gantengnya", ("indo-meme", "reaction", "viral-indo")),
+        ("ayo-pukul", ("indo-meme", "banter", "gaming")),
+        ("dari-mana-duit", ("indo-meme", "confused", "roast")),
+        ("ireng", ("indo-meme", "roast")),
+        ("iwak", ("indo-meme", "viral-indo")),
+        ("babi", ("indo-meme", "roast", "banter")),
+        ("blonde", ("indo-meme", "viral-indo")),
+        ("chuaks", ("chuaks", "indo-meme", "roast")),
+        ("acumalaka", ("acumalaka", "indo-meme", "ketawa")),
+        ("warkop", ("warkop", "indo-meme")),
+        ("kerja-bagus", ("kerja-bagus", "indo-meme", "hype")),
+        ("low-honor", ("low-honor", "rdr2", "gagal", "fail")),
+        ("metal-gear", ("metal-gear", "kaget", "shocked", "alert")),
+        ("alert", ("kaget", "shocked", "alert")),
+        ("shocked", ("kaget", "shocked", "reaction")),
+        ("kaget", ("kaget", "shocked")),
+        ("tuco", ("tuco", "roast", "get-out")),
+        ("chicken", ("chicken", "scream", "kaget")),
+        ("fart", ("fail", "gagal", "comedy")),
+        ("error", ("error", "gagal", "glitch")),
+        ("faaah", ("fail", "gagal", "reaction")),
+        ("gah-dayum", ("shocked", "kaget", "reaction")),
+        ("enrique", ("meme", "music", "stinger")),
+    )
+    for kw, mapped in kw_map:
+        if kw in low:
+            for tg in mapped:
+                if tg not in tags:
+                    tags.append(tg)
+    deduped: list[str] = []
+    for tg in tags:
+        if tg not in deduped:
+            deduped.append(tg)
+    return deduped
 
 
 def _build_library_lookup() -> tuple[dict[tuple[int, int], pathlib.Path], dict[str, pathlib.Path]]:
@@ -319,6 +384,10 @@ def build_index() -> dict[str, Any]:
             if cat in ("transition", "impact") or "valorant" in low or "hitmarker" in low:
                 profs.append("gaming-montage")
 
+            extra_meme: dict[str, Any] = {}
+            if cat == "meme_music":
+                extra_meme.update(_detect_key_and_bpm(p))
+
             assets.append({
                 "id": f"meme/{slug}",
                 "pack": "creator-meme-pack",
@@ -329,6 +398,7 @@ def build_index() -> dict[str, Any]:
                 "attribution": "Reregy (R2v8AcMg7j8) / SUFIS (XFEjqrIwgIg)",
                 "tags": tags,
                 "profiles": profs,
+                **extra_meme,
                 **feats,
             })
 
@@ -450,6 +520,9 @@ def build_index() -> dict[str, Any]:
                 elif "meme" in sub_dir.lower():
                     cat = "meme_music"
                     profs = ["comedic-dry", "gaming-comedic"]
+            elif top_dir == "06_Memes_Comedy_Gaming":
+                if "indo_meme" in sub_dir.lower():
+                    profs = ["comedic-dry", "gaming-comedic", "indo-gaming"]
 
             slug = re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-") or "audio"
             sub_slug = re.sub(r"[^a-z0-9]+", "-", sub_dir.lower()).strip("-")
@@ -459,8 +532,14 @@ def build_index() -> dict[str, Any]:
             seen_local_ids.add(cand_id)
 
             extra: dict[str, Any] = {}
-            if top_dir == "01_Music_BGM":
+            if top_dir == "01_Music_BGM" or cat in ("music_bed", "meme_music"):
                 extra.update(_detect_key_and_bpm(p))
+
+            tags = [t for t in (top_dir.lower(), sub_dir.lower(), cat) if t]
+            if top_dir == "06_Memes_Comedy_Gaming":
+                for itg in _infer_indo_meme_tags(p.stem, sub_dir):
+                    if itg not in tags:
+                        tags.append(itg)
 
             abs_str = str(p).replace("\\", "/")
             assets.append({
@@ -473,7 +552,7 @@ def build_index() -> dict[str, Any]:
                 "length_tag": "short" if feats["duration_s"] < 1.5 else ("medium" if feats["duration_s"] < 8.0 else "long"),
                 "license": "Local User Sound Library",
                 "attribution": f"Local Drop-In ({top_dir})",
-                "tags": [t for t in (top_dir.lower(), sub_dir.lower(), cat) if t],
+                "tags": tags,
                 "profiles": profs,
                 **extra,
                 **feats,

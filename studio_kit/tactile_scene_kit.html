@@ -187,7 +187,7 @@ html, body {
   width: 5px;
   height: 28px;
   background: #FDE68A;
-  box-shadow: 0 0 14px rgba(253, 230, 138, 0.65);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* Tactile Paper Prompt Cards */
@@ -201,12 +201,11 @@ html, body {
 }
 .paper-frame {
   max-width: 78vw;
-  border-left: 7px solid var(--ink);
-  padding: 12px 0 12px 36px;
+  padding: 12px 0;
 }
 .is-portrait .paper-frame {
   max-width: 82vw;
-  padding: 10px 0 10px 26px;
+  padding: 10px 0;
 }
 .paper-kicker {
   font-family: "JetBrains Mono", monospace;
@@ -264,8 +263,22 @@ html, body {
   font-size: clamp(20px, 3.6vw, 34px);
   padding: 12px 18px;
 }
+.speaker-pill.is-boxless {
+  background: transparent;
+  box-shadow: none;
+  padding: 4px 10px;
+  border-radius: 0;
+  color: #FAF7F0;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 4px rgba(10, 10, 14, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), 0 4px 14px var(--speaker-glow, rgba(0, 0, 0, 0.55));
+}
 .speaker-pill .dim { color: rgba(24, 24, 27, 0.42); }
 .speaker-pill .lit { color: #18181B; }
+.speaker-pill.is-boxless .dim { color: rgba(250, 247, 240, 0.48); }
+.speaker-pill.is-boxless .lit { color: #FAF7F0; }
 
 /* Honest A/B Corner Tag */
 .ab-corner {
@@ -703,7 +716,7 @@ html, body {
   font-family: "Instrument Serif", serif;
   font-style: italic;
   font-weight: 400;
-  text-shadow: 0 0 28px rgba(245, 158, 11, 0.45);
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.78);
 }
 
 /* Engine 3: aayusucks (BWRdNeNkph4) Long-Form Visual Narrative Explainers (8pt grid) */
@@ -824,6 +837,35 @@ html, body {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* Tracked Keyframe-Rig Callouts (Box-Less Typography + Anchored Pointer) */
+.tracked-callout {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  background: transparent;
+  color: #FAF7F0;
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px, 1.8vw, 28px);
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 3px rgba(10, 10, 14, 0.90);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tracked-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid #FAF7F0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
 </style>
 </head>
 <body>
@@ -836,7 +878,7 @@ html, body {
   </div>
 
   <!-- Green Cutting Mat + Craft Cards (100% populated from plan.cuttingMat) -->
-  <div class="layer cutting-mat" id="layer-mat">
+  <div class="layer cutting-mat" id="layer-mat" data-craft-exempt="tutorial_diagram">
     <div class="mat-ruler" id="mat-ruler"></div>
     <div class="mat-heading" id="mat-heading"></div>
     <div class="clip-row" id="mat-clip-row"></div>
@@ -846,7 +888,7 @@ html, body {
   </div>
 
   <!-- Tactile Craft Paper Prompt Cards -->
-  <div class="layer paper-card-scene" id="layer-card">
+  <div class="layer paper-card-scene" id="layer-card" data-craft-exempt="tutorial_diagram">
     <div class="paper-frame" id="paper-frame">
       <div class="paper-kicker" id="card-kicker"></div>
       <div class="paper-headline" id="card-headline"></div>
@@ -854,7 +896,7 @@ html, body {
   </div>
 
   <!-- Honest A/B or Status Corner Tag -->
-  <div class="layer" id="layer-ab-tag" style="z-index: 15;">
+  <div class="layer" id="layer-ab-tag" style="z-index: 15;" data-craft-exempt="tutorial_diagram">
     <div class="ab-corner" id="ab-corner">
       <div class="ab-dot" id="ab-dot"></div>
       <span id="ab-text"></span>
@@ -862,7 +904,7 @@ html, body {
   </div>
 
   <!-- Live NLE Stereo Waveform Pill -->
-  <div class="layer" id="layer-wave-badge">
+  <div class="layer" id="layer-wave-badge" data-craft-exempt="tutorial_diagram">
     <div class="nle-badge-anchor" id="wave-anchor">
       <div class="nle-wave-pill" id="wave-pill"></div>
       <div class="nle-label" id="wave-label"></div>
@@ -870,7 +912,7 @@ html, body {
   </div>
 
   <!-- Genuine NLE Music Volume Dip Overlay -->
-  <div class="layer" id="layer-nle-dip">
+  <div class="layer" id="layer-nle-dip" data-craft-exempt="tutorial_diagram">
     <div class="nle-strip-anchor">
       <div class="nle-track-box" id="nle-track-box">
         <div class="nle-track-head">
@@ -883,7 +925,7 @@ html, body {
   </div>
 
   <!-- Closing Ivory Resolution -->
-  <div class="layer" id="layer-closing">
+  <div class="layer" id="layer-closing" data-craft-exempt="tutorial_diagram">
     <div class="closing-wrap">
       <div class="closing-title" id="closing-title"></div>
     </div>
@@ -899,7 +941,7 @@ html, body {
   </div>
 
   <!-- marksoy Mixed-Media Collage Cards -->
-  <div class="layer collage-scene" id="layer-collage-card">
+  <div class="layer collage-scene" id="layer-collage-card" data-craft-exempt="collage">
     <div class="collage-word-main" id="collage-word-main"></div>
   </div>
 
@@ -913,7 +955,7 @@ html, body {
   </div>
 
   <!-- Gaku Lange Social Commentary Bubble -->
-  <div class="layer" id="layer-social-bubble">
+  <div class="layer" id="layer-social-bubble" data-craft-exempt="social_bubble">
     <div class="social-anchor" id="social-anchor"></div>
   </div>
 
@@ -934,6 +976,9 @@ html, body {
     <div class="exp-box" id="explainer-content-box"></div>
   </div>
 
+  <!-- Tracked Spatial Callouts (keyframe_rig.js) -->
+  <div class="layer" id="layer-tracked-callouts" style="z-index: 16;"></div>
+
   <!-- Brand Kit Safe-Zone Watermark -->
   <div class="layer" id="layer-brand-watermark" style="z-index: 18;">
     <div class="brand-wm-anchor" id="brand-watermark"></div>
@@ -943,6 +988,8 @@ html, body {
   <div class="layer" id="layer-debug-safezone"></div>
 </div>
 
+<script src="./motion_primitives.js"></script>
+<script src="./keyframe_rig.js"></script>
 <script>
 window.__OVERLAY_PLAN = window.__OVERLAY_PLAN || {
   aspect: "16x9",
@@ -1039,17 +1086,37 @@ window.__seek = function(t) {
     "layer-wave-badge", "layer-nle-dip", "layer-closing",
     "layer-luda-letterbox", "layer-collage-card", "layer-maciek-caption", "layer-social-bubble",
     "layer-narrative-cluster", "layer-camera-2d", "layer-explainer-diagram",
-    "layer-brand-watermark", "layer-debug-safezone"
+    "layer-tracked-callouts", "layer-brand-watermark", "layer-debug-safezone"
   ];
-  ids.forEach((id) => { document.getElementById(id).style.opacity = "0"; });
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.opacity = "0";
+  });
 
-  // 1. Dynamic Word-Timed Speaker Captions
+  // 1. Dynamic Word-Timed Speaker Captions (box-less MILYHYA default + curve spring)
   const spk = (plan.speakerCaptions || []).find((c) => t >= c.t0 && t < c.t1);
   if (spk) {
     document.getElementById("layer-speaker").style.opacity = "1";
     const pill = document.getElementById("speaker-pill");
-    const enter = easeOutExpo(clamp01((t - spk.t0) / 0.22));
-    pill.style.transform = `translateY(${(1 - enter) * 18}px)`;
+    const isBoxless = spk.boxless !== false;
+    pill.classList.toggle("is-boxless", isBoxless);
+    if (isBoxless) {
+      pill.style.setProperty("--speaker-glow", spk.speakerGlow || "rgba(245, 158, 11, 0.55)");
+    } else {
+      pill.style.removeProperty("--speaker-glow");
+    }
+    const dt = Math.max(0, t - spk.t0);
+    const u = clamp01(dt / 0.22);
+    const enter = (window.AGYMotion && window.AGYMotion.CURVES && window.AGYMotion.CURVES.emilOut)
+      ? window.AGYMotion.CURVES.emilOut(u)
+      : easeOutExpo(u);
+    const popObj = (window.AGYMotion && window.AGYMotion.milyhyaPopScale)
+      ? window.AGYMotion.milyhyaPopScale(t, spk.t0, { durationS: 0.18, shakePx: spk.shakePx || 0 })
+      : { scale: 1.0, shakeX: 0.0, shakeY: 0.0 };
+    const popSc = Number(popObj && popObj.scale != null ? popObj.scale : 1.0);
+    const sx = Number(popObj && popObj.shakeX != null ? popObj.shakeX : 0.0);
+    const sy = Number(popObj && popObj.shakeY != null ? popObj.shakeY : 0.0);
+    pill.style.transform = `translate(${sx.toFixed(1)}px, ${(((1 - enter) * 18) + sy).toFixed(2)}px) scale(${popSc.toFixed(3)})`;
     pill.innerHTML = (spk.words || []).map((item) => {
       const lit = t >= item.t0;
       return `<span class="${lit ? "lit" : "dim"}">${item.w}</span>`;
@@ -1318,7 +1385,29 @@ window.__seek = function(t) {
     }
   }
 
-  // 15. Safe-Zone Locked Brand Watermark
+  // 15. Tracked Keyframe-Rig Spatial Callouts
+  const activeCallouts = (plan.trackedCallouts || []).filter((c) => t >= c.t0 && t < c.t1);
+  const tcLyr = document.getElementById("layer-tracked-callouts");
+  if (activeCallouts.length && tcLyr) {
+    tcLyr.style.opacity = "1";
+    tcLyr.innerHTML = activeCallouts.map((tc, ci) => {
+      const kfs = tc.keyframes || [{ t: tc.t0, v: [tc.xPct != null ? tc.xPct : 50, tc.yPct != null ? tc.yPct : 35] }];
+      const dur = Math.max(0.1, tc.t1 - tc.t0);
+      const xy = (window.AGYRig && window.AGYRig.evalTrack) ? window.AGYRig.evalTrack(kfs, t, tc.t1) : kfs[0].v;
+      const xp = Array.isArray(xy) ? xy[0] : 50;
+      const yp = Array.isArray(xy) ? xy[1] : 35;
+      const popObj = (window.AGYMotion && window.AGYMotion.milyhyaPopScale)
+        ? window.AGYMotion.milyhyaPopScale(t, tc.t0, { durationS: 0.16 })
+        : { scale: 1.0 };
+      const sc = Number(popObj && popObj.scale != null ? popObj.scale : 1.0);
+      const accent = tc.color ? `style="color:${tc.color};"` : "";
+      return `<div class="tracked-callout" id="tracked-callout-${ci}" data-craft-exempt="1" style="left:${Number(xp).toFixed(2)}%;top:${Number(yp).toFixed(2)}%;transform:translate(-50%,-100%) scale(${sc.toFixed(3)});"><span class="tracked-dot"></span><span ${accent}>${tc.label || ""}</span></div>`;
+    }).join("");
+  } else if (tcLyr) {
+    tcLyr.innerHTML = "";
+  }
+
+  // 16. Safe-Zone Locked Brand Watermark
   const wm = plan.watermark;
   if (wm && wm.enabled && wm.text) {
     const wmLyr = document.getElementById("layer-brand-watermark");
@@ -1331,7 +1420,7 @@ window.__seek = function(t) {
     wmEl.style.fontSize = `${wm.font_size_px != null ? wm.font_size_px : 22}px`;
   }
 
-  // 16. Optional Debug Safe-Zone HUD Overlay
+  // 17. Optional Debug Safe-Zone HUD Overlay
   if (plan.debugSafeZone) {
     const dbg = document.getElementById("layer-debug-safezone");
     dbg.style.opacity = "1";
@@ -1348,6 +1437,27 @@ window.__seek = function(t) {
         <div class="debug-sz-safe" style="left:6%;top:8%;width:88%;height:80.5%;"></div>`;
     }
   }
+
+  // Deterministic visible DOM signature for Playwright dirty-frame screenshot caching
+  const parts = [];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const op = parseFloat(el.style.opacity || "0");
+    if (op <= 0.005) continue;
+    const childStyles = Array.from(el.querySelectorAll("[style],[class]"))
+      .slice(0, 64)
+      .map((n) => (n.id || "") + ":" + (n.className || "") + ":" + (n.getAttribute("style") || ""))
+      .join(",");
+    parts.push(`${id}=${op.toFixed(3)}|${el.className}|${el.innerHTML}|${childStyles}`);
+  }
+  const sigRaw = parts.join("##");
+  let h = 2166136261;
+  for (let i = 0; i < sigRaw.length; i++) {
+    h ^= sigRaw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return { empty: parts.length === 0, sig: parts.length === 0 ? "EMPTY" : `${parts.length}:${(h >>> 0).toString(16)}` };
 };
 </script>
 </body>

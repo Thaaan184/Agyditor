@@ -15,12 +15,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,12 +33,18 @@ if str(ROOT / "studio_kit") not in sys.path:
 import acoustic_audit  # noqa: E402
 import beat_sheet  # noqa: E402
 import brand_vars  # noqa: E402
+import broll_planner  # noqa: E402
 import checkpoint_manager  # noqa: E402
 import color_grade  # noqa: E402
+import craft_gate  # noqa: E402
+import inframe_fx  # noqa: E402
 import safe_zones  # noqa: E402
 import sound_engine  # noqa: E402
+import transition_engine  # noqa: E402
+import visual_overlays  # noqa: E402
 
 FFMPEG = str(ROOT / "bin" / "ffmpeg.exe")
+FFPROBE = str(ROOT / "bin" / "ffprobe.exe")
 HTML_STAGE = ROOT / "studio_kit" / "tactile_scene_kit.html"
 
 ASPECT_PRESETS: dict[str, tuple[int, int, str]] = {
@@ -129,10 +138,24 @@ def build_overlay_plan(sheet: dict[str, Any], eng: sound_engine.SoundEngine5Stem
         "narrativeClusters": ov.get("narrative_clusters", []),
         "camera2dCanvas": ov.get("camera_2d_canvas"),
         "explainerDiagrams": ov.get("explainer_diagrams", []),
+        "trackedCallouts": ov.get("tracked_callouts", []),
         "brandTheme": ov.get("brand_theme"),
         "watermark": ov.get("watermark"),
         "debugSafeZone": bool(sheet.get("debug_safe_zone", False)),
     }
+
+
+def _has_audio_stream(media_path: str | pathlib.Path) -> bool:
+    p = pathlib.Path(media_path)
+    if not p.is_absolute():
+        p = ROOT / p
+    if not p.exists():
+        return False
+    res = subprocess.run(
+        [FFPROBE, "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_type", "-of", "default=nw=1:nk=1", str(p)],
+        capture_output=True, text=True,
+    )
+    return res.returncode == 0 and bool((res.stdout or "").strip())
 
 
 def build_narrative_audio(sheet: dict[str, Any], out_audio_dir: pathlib.Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -167,7 +190,7 @@ def build_narrative_audio(sheet: dict[str, Any], out_audio_dir: pathlib.Path) ->
     # 2. Declarative sound_cues, key-matched tonal_cues, filter_sweeps & silence_pockets
     eng.apply_beat_sheet_cues(sheet)
 
-    # 3. Declarative real-footage / dialogue audio clips
+    # 3. Declarative real-footage / dialogue audio clips + optional per-beat J-cut / L-cut bridges
     for ac in sheet.get("audio_clips", []):
         eng.add_source_clip_audio(
             ac["src"],
@@ -184,6 +207,34 @@ def build_narrative_audio(sheet: dict[str, Any], out_audio_dir: pathlib.Path) ->
             send=float(ac.get("send", 0.14)),
         )
 
+    for beat in sheet.get("beats", []):
+        if not beat.get("clip_source"):
+            continue
+        j_s = max(0.0, float(beat.get("j_cut_s", 0.0)))
+        l_s = max(0.0, float(beat.get("l_cut_s", 0.0)))
+        if not (beat.get("include_source_audio") or j_s > 0.0 or l_s > 0.0):
+            continue
+        if not _has_audio_stream(beat["clip_source"]):
+            continue
+        b0 = float(beat["t_start"])
+        b1 = float(beat["t_end"])
+        clip_in = float(beat.get("clip_in_s", 0.0))
+        lead = min(j_s, b0, clip_in)
+        span_d = (b1 - b0) + lead + l_s
+        if span_d <= 0.05:
+            continue
+        eng.add_source_clip_audio(
+            beat["clip_source"],
+            src_start_s=max(0.0, clip_in - lead),
+            dur_s=span_d,
+            t_s=max(0.0, b0 - lead),
+            bus=str(beat.get("source_audio_bus", "ambience")),
+            target_rms_db=float(beat.get("source_audio_rms_db", -22.0)),
+            pre_lap_ms=0.0,
+            hp_hz=float(beat.get("source_audio_hp_hz", 110.0)),
+            fade_ms=65.0,
+        )
+
     plan = eng.render_mix(
         out_audio_dir,
         target_lufs=float(mp.get("target_lufs", -16.0)),
@@ -192,6 +243,15 @@ def build_narrative_audio(sheet: dict[str, Any], out_audio_dir: pathlib.Path) ->
     )
     overlay_data = build_overlay_plan(sheet, eng, out_audio_dir)
     return plan, overlay_data
+
+
+def _link_or_copy(src: pathlib.Path, dst: pathlib.Path) -> None:
+    if dst.exists():
+        dst.unlink()
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copyfile(src, dst)
 
 
 def _render_overlay_pngs(
@@ -204,13 +264,23 @@ def _render_overlay_pngs(
     overlay_plan: dict[str, Any],
     platform: str | None = None,
     enforce_safe_zones: bool = True,
+    allow_web_cards: bool = False,
+    allow_technical_jargon: bool = False,
 ) -> dict[str, Any]:
     if overlay_dir.exists():
         shutil.rmtree(overlay_dir)
     overlay_dir.mkdir(parents=True, exist_ok=True)
-    n_frames = int(round(dur_s * fps))
+    n_frames = max(1, int(round(dur_s * fps)))
     url = HTML_STAGE.as_uri()
-    sz_report: dict[str, Any] = {"ok": True, "violations": []}
+    sz_report: dict[str, Any] = {"ok": True}
+
+    blank_png = overlay_dir / "_blank.png"
+    Image.new("RGBA", (width, height), (0, 0, 0, 0)).save(blank_png)
+
+    taken = 0
+    cached = 0
+    prev_sig: str | None = None
+    prev_path: pathlib.Path | None = None
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True, args=CHROME_GPU_ARGS)
@@ -226,20 +296,285 @@ def _render_overlay_pngs(
         )
         page.evaluate("(p) => window.__setPlan(p)", overlay_plan)
 
-        # Pre-render Platform UI Safe-Zone DOM bounding-box audit across timeline checkpoints
+        # Pre-render Platform Safe-Zone + Anti-Bootstrap Craft DOM Gate across timeline checkpoints
         plat = platform or ("universal_vertical" if height > width else "youtube_16x9")
         sample_ts = [round((k + 0.5) * dur_s / 14.0, 2) for k in range(14)]
-        sz_report = safe_zones.audit_html_safe_zones(page, sample_ts, width=width, height=height, platform=plat)
+        sz_report = safe_zones.audit_html_stage_complete(
+            page,
+            sample_ts,
+            width=width,
+            height=height,
+            platform=plat,
+            allow_web_cards=allow_web_cards,
+            allow_technical_jargon=allow_technical_jargon,
+        )
         if enforce_safe_zones and not sz_report["ok"]:
             browser.close()
-            raise RuntimeError(f"Platform safe-zone violation ({plat}): {sz_report['violations'][:3]}")
+            raise RuntimeError(f"HTML stage gate failed ({plat}): {json.dumps(sz_report)[:600]}")
 
         for fi in range(n_frames):
             t = fi / float(fps)
-            page.evaluate("(tt) => window.__seek(tt)", t)
-            page.screenshot(path=str(overlay_dir / f"ov_{fi:05d}.png"), omit_background=True, type="png")
+            state = page.evaluate("(tt) => window.__seek(tt)", t)
+            frame_p = overlay_dir / f"ov_{fi:05d}.png"
+            if isinstance(state, dict) and state.get("empty"):
+                _link_or_copy(blank_png, frame_p)
+                cached += 1
+            elif isinstance(state, dict) and state.get("sig") and state["sig"] == prev_sig and prev_path is not None:
+                _link_or_copy(prev_path, frame_p)
+                cached += 1
+            else:
+                page.screenshot(path=str(frame_p), omit_background=True, type="png")
+                taken += 1
+                if isinstance(state, dict) and state.get("sig"):
+                    prev_sig = str(state["sig"])
+                    prev_path = frame_p
         browser.close()
-    return sz_report
+
+    return {
+        "audit": sz_report,
+        "total_frames": n_frames,
+        "screenshots_taken": taken,
+        "frames_cached": cached,
+    }
+
+
+def _needs_advanced_assembly(sheet: dict[str, Any]) -> bool:
+    for beat in sheet.get("beats", []):
+        tr_eng = str(beat.get("transition_engine", "")).strip().lower()
+        if tr_eng and tr_eng not in ("hard_cut", "none"):
+            return True
+        if beat.get("inframe_fx") or beat.get("visual_overlay") or beat.get("color_grade") or beat.get("match_exposure"):
+            return True
+        if beat.get("shot_type") == "depth_sandwich" or (beat.get("matte_clip") and beat.get("depth_text_rgba")):
+            return True
+    return False
+
+
+def _measure_mean_luma(video_path: pathlib.Path) -> float:
+    import cv2
+    import numpy as np
+
+    cap = cv2.VideoCapture(str(video_path))
+    n_fr = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, n_fr // 2))
+    ok, frame = cap.read()
+    cap.release()
+    if not ok or frame is None:
+        return 115.0
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    return float(np.mean(gray))
+
+
+def _render_single_beat_clip(
+    beat: dict[str, Any],
+    *,
+    out_mp4: pathlib.Path,
+    width: int,
+    height: int,
+    fps: int,
+    global_grade: dict[str, Any] | str | None = None,
+    ref_luma: float | None = None,
+    preview_animatic: bool = False,
+) -> pathlib.Path:
+    """Render a single beat to normalized mp4 with per-beat grade, depth sandwich, inframe_fx, and visual_overlay."""
+    t0, t1 = float(beat["t_start"]), float(beat["t_end"])
+    bdur = max(0.1, t1 - t0)
+    tmp_dir = out_mp4.parent / f"_b_{beat.get('id', 'seg')}"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    crf = "26" if preview_animatic else "16"
+    preset = "ultrafast" if preview_animatic else "fast"
+
+    raw_clip = tmp_dir / "raw.mp4"
+    if beat.get("shot_type") == "match_cut_split" and beat.get("split_left") and beat.get("split_right"):
+        n_fr = max(1, int(round(bdur * fps)))
+        left_cfg, right_cfg = beat["split_left"], beat["split_right"]
+        half_w = width // 2
+        flt = (
+            f"[0:v]fps={fps},scale={half_w}:{height}:force_original_aspect_ratio=increase,crop={half_w}:{height},setsar=1,trim=end_frame={n_fr},setpts=PTS-STARTPTS[l];"
+            f"[1:v]fps={fps},scale={width - half_w}:{height}:force_original_aspect_ratio=increase,crop={width - half_w}:{height},setsar=1,trim=end_frame={n_fr},setpts=PTS-STARTPTS[r];"
+            f"[l][r]hstack=inputs=2,scale=out_range=tv,format=yuv420p[vout]"
+        )
+        subprocess.run(
+            [
+                FFMPEG, "-y", "-v", "error",
+                "-ss", f"{float(left_cfg.get('in_s', 0.0)):.3f}", "-t", f"{bdur + 0.35:.3f}", "-i", str(ROOT / left_cfg["src"]),
+                "-ss", f"{float(right_cfg.get('in_s', 0.0)):.3f}", "-t", f"{bdur + 0.35:.3f}", "-i", str(ROOT / right_cfg["src"]),
+                "-filter_complex", flt, "-map", "[vout]", "-an",
+                "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-video_track_timescale", "15360", str(raw_clip),
+            ],
+            check=True,
+        )
+    elif beat.get("matte_clip") and beat.get("depth_text_rgba"):
+        transition_engine.render_depth_text_sandwich(
+            str(ROOT / beat["clip_source"]),
+            str(ROOT / beat["matte_clip"]) if not pathlib.Path(beat["matte_clip"]).is_absolute() else beat["matte_clip"],
+            str(ROOT / beat["depth_text_rgba"]) if not pathlib.Path(beat["depth_text_rgba"]).is_absolute() else beat["depth_text_rgba"],
+            raw_clip,
+            dur_s=bdur,
+            base_start_s=float(beat.get("clip_in_s", 0.0)),
+            matte_start_s=float(beat.get("matte_in_s", 0.0)),
+            fps=fps,
+            size=(width, height),
+        )
+    elif "clip_segments" in beat or "clip_source" in beat:
+        sub_segs = beat.get("clip_segments") or [{
+            "src": beat["clip_source"],
+            "in_s": float(beat.get("clip_in_s", 0.0)),
+            "dur_s": bdur,
+            "zoom_start": float(beat.get("zoom_start", beat.get("zoom", 1.0))),
+            "zoom_end": beat.get("zoom_end"),
+            "crop_x": float(beat.get("crop_x", 0.5)),
+            "speed": float(beat.get("speed", 1.0)),
+        }]
+        s_in: list[str] = []
+        s_fl: list[str] = []
+        s_refs: list[str] = []
+        for si, cs in enumerate(sub_segs):
+            sd = float(cs["dur_s"])
+            n_fr = max(1, int(round(sd * fps)))
+            spd = max(0.25, min(4.0, float(cs.get("speed", 1.0))))
+            z0 = float(cs.get("zoom_start", cs.get("zoom", 1.0)))
+            z1 = float(cs.get("zoom_end", z0) if cs.get("zoom_end") is not None else z0)
+            cx = float(cs.get("crop_x", 0.5))
+            s_in.extend(["-ss", f"{float(cs['in_s']):.3f}", "-t", f"{sd * spd + 0.35:.3f}", "-i", str(ROOT / cs["src"])])
+            ch = [f"[{si}:v]"]
+            if abs(spd - 1.0) > 1e-3:
+                ch.append(f"setpts=PTS/{spd:.4f},")
+            ch.append(f"fps={fps},")
+            if width < height:
+                ch.append(f"crop=trunc(ih*9/16/2)*2:ih:(iw-ow)*{cx:.3f}:0,")
+            if abs(z1 - z0) > 1e-3 and n_fr > 2:
+                max_z = max(z0, z1, 1.06)
+                zw, zh = int(round(width * max_z)), int(round(height * max_z))
+                ch.append(f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={zw}:{zh}:(iw-{zw})/2:(ih-{zh})/2,")
+                dz = z1 - z0
+                ch.append(f"zoompan=z='{z0:.4f}+({dz:.4f})*(in/{max(1, n_fr - 1)})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps},")
+            else:
+                zw, zh = int(round(width * z0)), int(round(height * z0))
+                ch.append(f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={width}:{height}:(iw-{width})/2:(ih-{height})/2,")
+            ch.append(f"setsar=1,trim=end_frame={n_fr},setpts=PTS-STARTPTS,format=yuv420p[sv{si}]")
+            s_fl.append("".join(ch))
+            s_refs.append(f"[sv{si}]")
+        concat_s = f"{''.join(s_refs)}concat=n={len(sub_segs)}:v=1:a=0,scale=out_range=tv,format=yuv420p[vout]" if len(sub_segs) > 1 else f"{s_refs[0]}scale=out_range=tv,format=yuv420p[vout]"
+        subprocess.run(
+            [
+                FFMPEG, "-y", "-v", "error", *s_in,
+                "-filter_complex", ";".join(s_fl + [concat_s]), "-map", "[vout]", "-an",
+                "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-video_track_timescale", "15360", str(raw_clip),
+            ],
+            check=True,
+        )
+    else:
+        n_fr = max(1, int(round(bdur * fps)))
+        matte_hex = str(beat.get("matte_color", "#F4EFE6"))
+        subprocess.run(
+            [
+                FFMPEG, "-y", "-v", "error",
+                "-f", "lavfi", "-i", f"color=c={matte_hex}:s={width}x{height}:r={fps}",
+                "-vf", f"trim=end_frame={n_fr},setpts=PTS-STARTPTS,scale=out_range=tv,format=yuv420p",
+                "-an", "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-video_track_timescale", "15360", str(raw_clip),
+            ],
+            check=True,
+        )
+
+    cur_clip = raw_clip
+
+    # Optional per-beat color grade + exposure shot-matching (only on video/split footage, never solid mattes)
+    beat_grade = beat.get("color_grade") if beat.get("color_grade") is not None else global_grade
+    if isinstance(beat_grade, str):
+        beat_grade = {"preset": beat_grade}
+    has_footage = ("clip_source" in beat or "clip_segments" in beat or beat.get("shot_type") == "match_cut_split")
+    grade_filters: list[str] = []
+    if has_footage and beat.get("match_exposure") and ref_luma is not None:
+        cur_lum = _measure_mean_luma(cur_clip)
+        delta_b = max(-0.12, min(0.12, (ref_luma - cur_lum) / 255.0 * 0.65))
+        if abs(delta_b) > 0.015:
+            grade_filters.append(f"[0:v]eq=brightness={delta_b:.3f}[eq_in]")
+    if has_footage and isinstance(beat_grade, dict) and beat_grade.get("preset") and beat_grade["preset"] != "neutral_rec709":
+        in_lbl = "eq_in" if grade_filters else "0:v"
+        if in_lbl == "0:v":
+            grade_filters.append("[0:v]null[eq_in]")
+            in_lbl = "eq_in"
+        grade_filters.append(
+            color_grade.build_ffmpeg_grade_chain(
+                str(beat_grade["preset"]),
+                in_label=in_lbl,
+                out_label="v_gr",
+                enable_halation=beat_grade.get("halation"),
+                enable_vignette=beat_grade.get("vignette"),
+            )
+        )
+    elif grade_filters:
+        grade_filters.append("[eq_in]null[v_gr]")
+
+    if grade_filters:
+        graded_p = tmp_dir / "graded.mp4"
+        subprocess.run(
+            [
+                FFMPEG, "-y", "-v", "error", "-i", str(cur_clip),
+                "-filter_complex", ";".join(grade_filters), "-map", "[v_gr]", "-an",
+                "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-video_track_timescale", "15360", str(graded_p),
+            ],
+            check=True,
+        )
+        cur_clip = graded_p
+
+    # Optional in-frame comedic / action FX (snap_zoom_shake, comedic_freeze_bw, triggered_rage, handheld_drift)
+    if beat.get("inframe_fx"):
+        fx_p = tmp_dir / "fx.mp4"
+        inframe_fx.apply_inframe_fx(cur_clip, fx_p, beat["inframe_fx"], fps=fps, size=(width, height))
+        cur_clip = fx_p
+
+    # Optional local visual overlay from D:\Clip\Edit\Visuals
+    vo_cfg = beat.get("visual_overlay")
+    if vo_cfg:
+        if isinstance(vo_cfg, str):
+            vo_cfg = {"query": vo_cfg}
+        hits = visual_overlays.search_overlays(str(vo_cfg.get("query", "")), limit=1)
+        if hits:
+            ov_meta = hits[0]
+            ov_path = pathlib.Path(ov_meta["abs_path"])
+            if ov_path.exists():
+                ov_out = tmp_dir / "vo.mp4"
+                flt = visual_overlays.build_overlay_ffmpeg_filter(
+                    ov_meta,
+                    base_label="0:v",
+                    ov_input_idx=1,
+                    out_label="v_ov",
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    opacity=float(vo_cfg.get("opacity", 0.82)),
+                    t_start=float(vo_cfg.get("t_offset_s", 0.0)),
+                    dur_s=float(vo_cfg.get("dur_s", bdur)),
+                    scale_frac=float(vo_cfg.get("scale_frac", 1.0)),
+                )
+                ov_cmd = [FFMPEG, "-y", "-v", "error", "-i", str(cur_clip)]
+                if ov_path.suffix.lower() in {".png", ".webp"}:
+                    ov_cmd.extend(["-loop", "1", "-t", f"{bdur:.3f}", "-i", str(ov_path)])
+                else:
+                    ov_cmd.extend(["-stream_loop", "-1", "-t", f"{bdur:.3f}", "-i", str(ov_path)])
+                ov_cmd.extend([
+                    "-filter_complex", flt, "-map", "[v_ov]", "-an",
+                    "-t", f"{bdur:.3f}",
+                    "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p",
+                    "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                    "-video_track_timescale", "15360", str(ov_out),
+                ])
+                subprocess.run(ov_cmd, check=True)
+                cur_clip = ov_out
+
+    shutil.copy2(str(cur_clip), str(out_mp4))
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+    return out_mp4
 
 
 def _assemble_aspect_video(
@@ -250,8 +585,91 @@ def _assemble_aspect_video(
     overlay_dir: pathlib.Path,
     out_mp4: pathlib.Path,
     fps: int = 30,
+    width: int | None = None,
+    height: int | None = None,
+    preview_animatic: bool = False,
 ) -> pathlib.Path:
-    width, height, _ = ASPECT_PRESETS[aspect_key]
+    def_w, def_h, _ = ASPECT_PRESETS[aspect_key]
+    width = width or def_w
+    height = height or def_h
+    preset_enc = "ultrafast" if preview_animatic else "medium"
+    crf_enc = "26" if preview_animatic else "17"
+
+    if _needs_advanced_assembly(sheet):
+        adv_dir = out_mp4.parent / f"_adv_{aspect_key}"
+        if adv_dir.exists():
+            shutil.rmtree(adv_dir)
+        adv_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            beats = sheet["beats"]
+            seg_items: list[dict[str, Any]] = []
+            tr_items: list[dict[str, Any]] = []
+            ref_luma: float | None = None
+            global_grade = sheet.get("color_grade")
+
+            for bi, beat in enumerate(beats):
+                bdur = max(0.1, float(beat["t_end"]) - float(beat["t_start"]))
+                seg_mp4 = adv_dir / f"beat_{bi:03d}.mp4"
+                _render_single_beat_clip(
+                    beat,
+                    out_mp4=seg_mp4,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    global_grade=global_grade,
+                    ref_luma=ref_luma,
+                    preview_animatic=preview_animatic,
+                )
+                if ref_luma is None and ("clip_source" in beat or "clip_segments" in beat):
+                    ref_luma = _measure_mean_luma(seg_mp4)
+                seg_items.append({"mp4": seg_mp4, "dur_s": bdur})
+
+                if bi > 0:
+                    eng_name = str(beat.get("transition_engine", "")).strip().lower()
+                    if not eng_name and str(beat.get("transition_in", "")).strip().lower() in ("fade", "dissolve"):
+                        eng_name = "dissolve"
+                    if eng_name and eng_name not in ("hard_cut", "none"):
+                        tr_items.append({
+                            "after_index": bi - 1,
+                            "engine": eng_name,
+                            "dur_s": float(beat.get("transition_dur_s", 0.36)),
+                            "direction": str(beat.get("transition_direction", "left")),
+                            "angle_deg": float(beat.get("transition_angle_deg", 22.0)),
+                            "matte_clip": beat.get("transition_matte_clip"),
+                            "cutout_rgba_path": beat.get("transition_cutout_rgba"),
+                        })
+
+            base_mp4 = adv_dir / "base_timeline.mp4"
+            transition_engine.assemble_timeline_with_transitions(
+                seg_items, tr_items, base_mp4, size=(width, height), fps=fps, work_dir=adv_dir / "tr_work",
+            )
+
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            filt = (
+                f"[0:v]settb=1/{fps},setpts=N/({fps}*TB)[base];"
+                f"[1:v]format=rgba,settb=1/{fps},setpts=N/({fps}*TB)[ov];"
+                f"[base][ov]overlay=0:0:eof_action=pass:format=auto,scale=out_range=tv,format=yuv420p[vout]"
+            )
+            subprocess.run(
+                [
+                    FFMPEG, "-y", "-v", "error",
+                    "-i", str(base_mp4),
+                    "-framerate", str(fps), "-i", str(overlay_dir / "ov_%05d.png"),
+                    "-i", str(master_wav),
+                    "-filter_complex", filt,
+                    "-map", "[vout]", "-map", "2:a",
+                    "-c:v", "libx264", "-preset", preset_enc, "-crf", crf_enc, "-pix_fmt", "yuv420p",
+                    "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-t", f"{float(sheet['duration_s']):.3f}",
+                    str(out_mp4),
+                ],
+                check=True,
+            )
+            return out_mp4
+        finally:
+            shutil.rmtree(adv_dir, ignore_errors=True)
+
     inputs: list[str] = []
     f_lines: list[str] = []
     seg_refs: list[str] = []
@@ -404,7 +822,8 @@ def _assemble_aspect_video(
         "-filter_complex", filt,
         "-map", "[vout]",
         "-map", f"{au_idx}:a",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", preset_enc, "-crf", crf_enc, "-pix_fmt", "yuv420p",
+        "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-t", f"{float(sheet['duration_s']):.3f}",
         str(out_mp4),
@@ -436,6 +855,7 @@ def run_pipeline(
     enable_checkpoint: bool = True,
     checkpoint_mode: str = "full",
     checkpoint_dir: pathlib.Path | None = None,
+    preview_animatic: bool = False,
 ) -> dict[str, Any]:
     raw_sheet = json.loads(beat_sheet_path.read_text(encoding="utf-8"))
     resolved_brand_ref = brand_kit or raw_sheet.get("brand_kit")
@@ -462,13 +882,17 @@ def run_pipeline(
     else:
         sheet = raw_sheet
 
-    sheet_check = beat_sheet.validate_beat_sheet(sheet)
+    sheet_check = beat_sheet.validate_beat_sheet(sheet, validate_paths=True)
     if not sheet_check["ok"]:
         raise RuntimeError(f"Beat-sheet validation failed: {sheet_check['errors']}")
+    if sheet.get("broll_plan"):
+        broll_aud = broll_planner.audit_broll_plan(sheet["broll_plan"])
+        if not broll_aud["ok"]:
+            raise RuntimeError(f"B-roll plan audit failed: {broll_aud['errors']}")
     if debug_safe_zone:
         sheet["debug_safe_zone"] = True
     dur_s = float(sheet["duration_s"])
-    fps = 30
+    fps = 15 if preview_animatic else int(sheet.get("fps", 30))
 
     cp_info: dict[str, Any] | None = None
     cp_root = checkpoint_dir or out_dir
@@ -500,17 +924,20 @@ def run_pipeline(
     for asp in aspects:
         if asp not in ASPECT_PRESETS:
             raise ValueError(f"Unsupported aspect '{asp}'. Use one of {list(ASPECT_PRESETS)}")
-        w, h, stem_name = ASPECT_PRESETS[asp]
+        full_w, full_h, stem_name = ASPECT_PRESETS[asp]
+        w, h = (640, 360) if (preview_animatic and asp == "16x9") else ((360, 640) if preview_animatic else (full_w, full_h))
         out_prefix = str(sheet.get("output_prefix", "")).strip()
         final_stem = f"{out_prefix}_{asp}" if out_prefix else stem_name
+        if preview_animatic:
+            final_stem = f"{final_stem}_animatic"
         ov_dir = out_dir / f"_ov_{asp}"
         ov_plan = dict(overlay_base)
         ov_plan["aspect"] = asp
+        plat_key = "universal_vertical" if asp == "9x16" else str(sheet.get("target_platform") or "youtube_16x9")
+        if asp == "16x9" and plat_key == "universal_vertical":
+            plat_key = "youtube_16x9"
         if ov_plan.get("watermark") and ov_plan["watermark"].get("enabled"):
             wm_cfg = dict(ov_plan["watermark"])
-            plat_key = "universal_vertical" if asp == "9x16" else str(sheet.get("target_platform") or "youtube_16x9")
-            if asp == "16x9" and plat_key == "universal_vertical":
-                plat_key = "youtube_16x9"
             wm_rect = brand_vars.compute_safe_watermark_rect(
                 plat_key,
                 w,
@@ -525,10 +952,30 @@ def run_pipeline(
                 "platform": wm_rect["platform"],
             })
             ov_plan["watermark"] = wm_cfg
-        _render_overlay_pngs(ov_dir, width=w, height=h, fps=fps, dur_s=dur_s, overlay_plan=ov_plan)
+        ov_info = _render_overlay_pngs(
+            ov_dir,
+            width=w,
+            height=h,
+            fps=fps,
+            dur_s=dur_s,
+            overlay_plan=ov_plan,
+            platform=plat_key,
+            allow_web_cards=bool(sheet.get("allow_web_cards", False)),
+            allow_technical_jargon=bool(sheet.get("allow_technical_jargon", False)),
+        )
 
         mp4_path = out_dir / f"{final_stem}.mp4"
-        _assemble_aspect_video(sheet, aspect_key=asp, master_wav=master_wav, overlay_dir=ov_dir, out_mp4=mp4_path, fps=fps)
+        _assemble_aspect_video(
+            sheet,
+            aspect_key=asp,
+            master_wav=master_wav,
+            overlay_dir=ov_dir,
+            out_mp4=mp4_path,
+            fps=fps,
+            width=w,
+            height=h,
+            preview_animatic=preview_animatic,
+        )
         shutil.rmtree(ov_dir, ignore_errors=True)
 
         arc_png = out_dir / f"{final_stem}_audio_arc.png"
@@ -540,8 +987,32 @@ def run_pipeline(
             has_bgm=bool(sheet.get("music_plan", {}).get("enabled", True)),
             check_cuts=True,
         )
-        if not audit["ok"]:
+        if not preview_animatic and not audit["ok"]:
             raise RuntimeError(f"Acoustic audit failed for {mp4_path}: {audit['failures']}")
+
+        stillness_res = craft_gate.audit_video_stillness(
+            mp4_path,
+            max_dead_static_pct=float(sheet.get("max_dead_static_pct", 15.0)),
+            max_near_static_pct=float(sheet.get("max_near_static_pct", 35.0)),
+        )
+        if not preview_animatic and sheet.get("enforce_stillness", True) and not stillness_res["ok"]:
+            raise RuntimeError(f"Visual stillness gate failed for {mp4_path}: {stillness_res['failures']}")
+
+        sfx_div_res = acoustic_audit.audit_sfx_diversity(
+            mix_plan.get("events", []),
+            harmonic_clashes=mix_plan.get("harmonic_clashes"),
+        )
+        if not preview_animatic and not sfx_div_res["ok"]:
+            raise RuntimeError(f"SFX diversity/clash gate failed for {mp4_path}: {sfx_div_res['failures']}")
+
+        stem_mus = audio_dir / "stems" / "stem_music.wav"
+        cut_ts = [float(b["t_start"]) for b in sheet["beats"] if float(b.get("t_start", 0.0)) > 0.05]
+        beat_grid_res = acoustic_audit.audit_beat_grid_alignment(
+            stem_mus if stem_mus.exists() else mp4_path,
+            cut_ts,
+        )
+        if not preview_animatic and sheet.get("enforce_beat_grid", False) and not beat_grid_res["ok"]:
+            raise RuntimeError(f"Beat-grid alignment failed for {mp4_path}: {beat_grid_res['failures']}")
 
         sheet_jpg = out_dir / f"{final_stem}_sheet.jpg"
         _build_contact_sheet(mp4_path, sheet_jpg, sheet_times, cols=4, fps=fps)
@@ -549,9 +1020,18 @@ def run_pipeline(
         results["deliverables"][asp] = {
             "mp4": str(mp4_path),
             "resolution": f"{w}x{h}",
+            "fps": fps,
+            "preview_animatic": preview_animatic,
+            "overlay_cache": {
+                "screenshots_taken": ov_info["screenshots_taken"],
+                "frames_cached": ov_info["frames_cached"],
+            },
             "contact_sheet": str(sheet_jpg),
             "audio_arc": str(arc_png),
             "audit_ok": audit["ok"],
+            "stillness_audit": stillness_res["metrics"],
+            "sfx_diversity_audit": sfx_div_res["metrics"],
+            "beat_grid_audit": beat_grid_res["metrics"],
             "lufs_i": audit["metrics"]["loudness"]["lufs_i"],
             "peak_dbfs": audit["metrics"]["loudness"]["peak_dbfs"],
             "mud_pct": audit["metrics"]["band_pct"]["mud_100_350"],
@@ -575,6 +1055,7 @@ def main() -> int:
     ap.add_argument("--var", action="append", default=[], help="Override {{variable}} as key=value")
     ap.add_argument("--no-checkpoint", action="store_true", help="Disable automatic pre-render checkpoint snapshot")
     ap.add_argument("--checkpoint-mode", choices=("full", "json_only"), default="full")
+    ap.add_argument("--preview-animatic", action="store_true", help="Render fast 360p 15fps rough animatic with final audio for quick pacing checks")
     args = ap.parse_args()
 
     ov_vars: dict[str, str] = {}
@@ -592,6 +1073,7 @@ def main() -> int:
         var_overrides=ov_vars or None,
         enable_checkpoint=not args.no_checkpoint,
         checkpoint_mode=args.checkpoint_mode,
+        preview_animatic=args.preview_animatic,
     )
     print(json.dumps(res, indent=2))
     return 0

@@ -1,20 +1,22 @@
 {
   "version": 2,
   "sound_library_dir": "D:/Clip/Edit/Sound",
-  "total_assets": 354,
+  "total_assets": 405,
   "by_pack": {
     "sound-effects-cc0": 103,
     "media-use-pixabay": 19,
     "ghost-editor-cc0": 27,
     "multiply-sound-tonal": 24,
-    "creator-meme-pack": 120,
-    "anime-voicefan-kugimiya": 61
+    "creator-meme-pack": 122,
+    "anime-voicefan-kugimiya": 61,
+    "local-music-bgm": 10,
+    "local-custom-sound": 39
   },
   "by_spectrum_role": {
-    "sub_low": 67,
-    "full_spectrum": 35,
-    "mid_body": 198,
-    "high_air": 50,
+    "sub_low": 75,
+    "full_spectrum": 37,
+    "mid_body": 237,
+    "high_air": 52,
     "room_bed": 4
   },
   "palette_rules": {
@@ -5211,6 +5213,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "D",
+      "musical_mode": "minor",
+      "bpm": 184.6,
       "duration_s": 10.502,
       "peak_dbfs": 0.39,
       "rms_dbfs": -7.73,
@@ -5760,6 +5765,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "D#",
+      "musical_mode": "major",
+      "bpm": 95.7,
       "duration_s": 19.977,
       "peak_dbfs": 1.78,
       "rms_dbfs": -13.64,
@@ -6283,6 +6291,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "G",
+      "musical_mode": "minor",
+      "bpm": 95.7,
       "duration_s": 10.031,
       "peak_dbfs": -4.14,
       "rms_dbfs": -18.36,
@@ -6754,6 +6765,67 @@
       "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_memes/maju3.mp3"
     },
     {
+      "id": "meme/mario-coin-sound",
+      "pack": "creator-meme-pack",
+      "rel_path": "studio_kit/sfx/meme_pack/creator_game_memes/Mario Coin Sound - Sound Effect (HD).mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Creator Meme Pack (YouTube Fair-Use / Free Download)",
+      "attribution": "Reregy (R2v8AcMg7j8) / SUFIS (XFEjqrIwgIg)",
+      "tags": [
+        "meme",
+        "gaming-comedic"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic"
+      ],
+      "duration_s": 1.742,
+      "peak_dbfs": 0.02,
+      "rms_dbfs": -12.89,
+      "spectral_centroid_hz": 1547.2,
+      "band_pct": {
+        "sub_20_90": 0.5,
+        "mud_100_350": 0.13,
+        "voice_350_2500": 88.38,
+        "detail_2500_8000": 10.28,
+        "air_8000_18000": 0.52
+      },
+      "spectrum_role": "mid_body",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/clicks_pops_ticks/mario_coin_sound.mp3"
+    },
+    {
+      "id": "meme/minecraft-door-open-and-close",
+      "pack": "creator-meme-pack",
+      "rel_path": "studio_kit/sfx/meme_pack/creator_game_memes/Minecraft Door (Open and Close) - Sound Effect (HD).mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Creator Meme Pack (YouTube Fair-Use / Free Download)",
+      "attribution": "Reregy (R2v8AcMg7j8) / SUFIS (XFEjqrIwgIg)",
+      "tags": [
+        "meme",
+        "gaming-comedic",
+        "minecraft"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic"
+      ],
+      "duration_s": 2.067,
+      "peak_dbfs": -2.19,
+      "rms_dbfs": -25.8,
+      "spectral_centroid_hz": 2479.8,
+      "band_pct": {
+        "sub_20_90": 1.7,
+        "mud_100_350": 15.21,
+        "voice_350_2500": 43.02,
+        "detail_2500_8000": 33.49,
+        "air_8000_18000": 4.66
+      },
+      "spectrum_role": "high_air",
+      "library_path": "D:/Clip/Edit/Sound/05_UI_Foley_Tactile/typing_paper_foley/minecraft_door_open_and_close.mp3"
+    },
+    {
       "id": "meme/minecraft-eating",
       "pack": "creator-meme-pack",
       "rel_path": "studio_kit/sfx/meme_pack/creator_game_memes/Minecraft Eating - Sound Effect (HD) (320 kbps).mp3",
@@ -6954,6 +7026,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "G",
+      "musical_mode": "major",
+      "bpm": 129.2,
       "duration_s": 16.588,
       "peak_dbfs": -6.32,
       "rms_dbfs": -19.5,
@@ -7233,6 +7308,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "A",
+      "musical_mode": "major",
+      "bpm": 107.7,
       "duration_s": 12.375,
       "peak_dbfs": -1.52,
       "rms_dbfs": -18.46,
@@ -7750,6 +7828,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "D",
+      "musical_mode": "major",
+      "bpm": 112.3,
       "duration_s": 12.4,
       "peak_dbfs": -3.14,
       "rms_dbfs": -17.85,
@@ -7813,6 +7894,9 @@
         "comedic-dry",
         "gaming-comedic"
       ],
+      "musical_key": "E",
+      "musical_mode": "minor",
+      "bpm": 136.0,
       "duration_s": 16.945,
       "peak_dbfs": -15.35,
       "rms_dbfs": -29.52,
@@ -8120,6 +8204,9 @@
         "gaming-comedic",
         "gaming-montage"
       ],
+      "musical_key": "D",
+      "musical_mode": "major",
+      "bpm": 89.1,
       "duration_s": 8.1,
       "peak_dbfs": -6.62,
       "rms_dbfs": -17.74,
@@ -11081,6 +11168,1822 @@
         "voice_350_2500": 74.34,
         "detail_2500_8000": 19.93,
         "air_8000_18000": 0.7
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "music/cinematic-editorial__kevin-macleod-clean-soul",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_clean_soul.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_clean_soul.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_clean_soul.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "cinematic_editorial",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "cinematic-essay",
+        "editorial-clean"
+      ],
+      "musical_key": "G",
+      "musical_mode": "minor",
+      "bpm": 172.3,
+      "duration_s": 306.73,
+      "peak_dbfs": -10.48,
+      "rms_dbfs": -27.55,
+      "spectral_centroid_hz": 133.5,
+      "band_pct": {
+        "sub_20_90": 41.98,
+        "mud_100_350": 38.74,
+        "voice_350_2500": 0.43,
+        "detail_2500_8000": 0.01,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/cinematic-editorial__kevin-macleod-heartbreaking",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_heartbreaking.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_heartbreaking.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/cinematic_editorial/kevin_macleod_heartbreaking.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "cinematic_editorial",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "cinematic-essay",
+        "editorial-clean"
+      ],
+      "musical_key": "A",
+      "musical_mode": "minor",
+      "bpm": 78.3,
+      "duration_s": 96.048,
+      "peak_dbfs": -14.18,
+      "rms_dbfs": -38.56,
+      "spectral_centroid_hz": 959.7,
+      "band_pct": {
+        "sub_20_90": 0.54,
+        "mud_100_350": 2.42,
+        "voice_350_2500": 96.91,
+        "detail_2500_8000": 0.06,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "music/comedic-chill-lofi__kevin-macleod-sneaky-snitch",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/comedic_chill_lofi/kevin_macleod_sneaky_snitch.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/comedic_chill_lofi/kevin_macleod_sneaky_snitch.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/comedic_chill_lofi/kevin_macleod_sneaky_snitch.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "comedic_chill_lofi",
+        "music_bed"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "talking-head-reel",
+        "gaming-comedic"
+      ],
+      "musical_key": "D",
+      "musical_mode": "major",
+      "bpm": 86.1,
+      "duration_s": 136.545,
+      "peak_dbfs": -2.89,
+      "rms_dbfs": -20.38,
+      "spectral_centroid_hz": 132.3,
+      "band_pct": {
+        "sub_20_90": 61.12,
+        "mud_100_350": 18.72,
+        "voice_350_2500": 5.29,
+        "detail_2500_8000": 0.17,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/elegant-classical__kevin-macleod-gymnopedie-no-1",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/elegant_classical/kevin_macleod_gymnopedie_no_1.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/elegant_classical/kevin_macleod_gymnopedie_no_1.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/elegant_classical/kevin_macleod_gymnopedie_no_1.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "elegant_classical",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "editorial-clean",
+        "gaming-montage",
+        "comedic-dry"
+      ],
+      "musical_key": "D",
+      "musical_mode": "major",
+      "bpm": 76.0,
+      "duration_s": 187.089,
+      "peak_dbfs": -2.24,
+      "rms_dbfs": -24.7,
+      "spectral_centroid_hz": 478.5,
+      "band_pct": {
+        "sub_20_90": 1.22,
+        "mud_100_350": 34.16,
+        "voice_350_2500": 64.12,
+        "detail_2500_8000": 0.02,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "music/gaming-hype-phonk__kevin-macleod-ouroboros",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_ouroboros.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_ouroboros.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_ouroboros.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "gaming_hype_phonk",
+        "music_bed"
+      ],
+      "profiles": [
+        "gaming-montage",
+        "kinetic-street"
+      ],
+      "musical_key": "B",
+      "musical_mode": "minor",
+      "bpm": 86.1,
+      "duration_s": 161.567,
+      "peak_dbfs": 1.74,
+      "rms_dbfs": -14.22,
+      "spectral_centroid_hz": 1989.3,
+      "band_pct": {
+        "sub_20_90": 27.7,
+        "mud_100_350": 14.47,
+        "voice_350_2500": 31.88,
+        "detail_2500_8000": 15.19,
+        "air_8000_18000": 6.81
+      },
+      "spectrum_role": "full_spectrum"
+    },
+    {
+      "id": "music/gaming-hype-phonk__kevin-macleod-the-complex",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_the_complex.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_the_complex.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_the_complex.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "gaming_hype_phonk",
+        "music_bed"
+      ],
+      "profiles": [
+        "gaming-montage",
+        "kinetic-street"
+      ],
+      "musical_key": "C",
+      "musical_mode": "major",
+      "bpm": 103.4,
+      "duration_s": 269.038,
+      "peak_dbfs": 0.2,
+      "rms_dbfs": -15.57,
+      "spectral_centroid_hz": 416.2,
+      "band_pct": {
+        "sub_20_90": 32.13,
+        "mud_100_350": 40.52,
+        "voice_350_2500": 16.55,
+        "detail_2500_8000": 2.78,
+        "air_8000_18000": 0.39
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/gaming-hype-phonk__kevin-macleod-volatile-reaction",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_volatile_reaction.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_volatile_reaction.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/gaming_hype_phonk/kevin_macleod_volatile_reaction.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "gaming_hype_phonk",
+        "music_bed"
+      ],
+      "profiles": [
+        "gaming-montage",
+        "kinetic-street"
+      ],
+      "musical_key": "F#",
+      "musical_mode": "minor",
+      "bpm": 152.0,
+      "duration_s": 165.355,
+      "peak_dbfs": 0.77,
+      "rms_dbfs": -10.02,
+      "spectral_centroid_hz": 310.5,
+      "band_pct": {
+        "sub_20_90": 51.51,
+        "mud_100_350": 15.46,
+        "voice_350_2500": 30.06,
+        "detail_2500_8000": 0.77,
+        "air_8000_18000": 0.06
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/sleek-tech-lofi__kevin-macleod-cipher",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_cipher.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_cipher.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_cipher.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "sleek_tech_lofi",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "editorial-clean",
+        "gaming-montage",
+        "comedic-dry"
+      ],
+      "musical_key": "E",
+      "musical_mode": "major",
+      "bpm": 152.0,
+      "duration_s": 231.262,
+      "peak_dbfs": -3.38,
+      "rms_dbfs": -21.21,
+      "spectral_centroid_hz": 1460.3,
+      "band_pct": {
+        "sub_20_90": 74.07,
+        "mud_100_350": 9.1,
+        "voice_350_2500": 6.48,
+        "detail_2500_8000": 0.57,
+        "air_8000_18000": 0.9
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/sleek-tech-lofi__kevin-macleod-lobby-time",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_lobby_time.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_lobby_time.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_lobby_time.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "sleek_tech_lofi",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "editorial-clean",
+        "gaming-montage",
+        "comedic-dry"
+      ],
+      "musical_key": "C",
+      "musical_mode": "major",
+      "bpm": 129.2,
+      "duration_s": 193.202,
+      "peak_dbfs": -0.72,
+      "rms_dbfs": -18.52,
+      "spectral_centroid_hz": 147.3,
+      "band_pct": {
+        "sub_20_90": 39.74,
+        "mud_100_350": 41.98,
+        "voice_350_2500": 8.72,
+        "detail_2500_8000": 0.09,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "music/sleek-tech-lofi__kevin-macleod-local-forecast-elevator",
+      "pack": "local-music-bgm",
+      "rel_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_local_forecast_elevator.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_local_forecast_elevator.mp3",
+      "library_path": "D:/Clip/Edit/Sound/01_Music_BGM/sleek_tech_lofi/kevin_macleod_local_forecast_elevator.mp3",
+      "category": "music_bed",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (01_Music_BGM)",
+      "tags": [
+        "01_music_bgm",
+        "sleek_tech_lofi",
+        "music_bed"
+      ],
+      "profiles": [
+        "organic-cinema",
+        "editorial-clean",
+        "gaming-montage",
+        "comedic-dry"
+      ],
+      "musical_key": "C",
+      "musical_mode": "major",
+      "bpm": 107.7,
+      "duration_s": 189.205,
+      "peak_dbfs": -2.5,
+      "rms_dbfs": -26.25,
+      "spectral_centroid_hz": 1711.0,
+      "band_pct": {
+        "sub_20_90": 0.54,
+        "mud_100_350": 0.83,
+        "voice_350_2500": 80.17,
+        "detail_2500_8000": 18.17,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__aduh-gantengnya",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/aduh-gantengnya.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/aduh-gantengnya.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/aduh-gantengnya.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.974,
+      "peak_dbfs": -0.42,
+      "rms_dbfs": -9.46,
+      "spectral_centroid_hz": 335.4,
+      "band_pct": {
+        "sub_20_90": 0.16,
+        "mud_100_350": 72.31,
+        "voice_350_2500": 27.46,
+        "detail_2500_8000": 0.03,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "local/indo-meme-2026__ah-capek-ah-komeng",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ah-capek-ah-komeng.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ah-capek-ah-komeng.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ah-capek-ah-komeng.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "komeng",
+        "reaction",
+        "tired",
+        "roast"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 0.929,
+      "peak_dbfs": -3.43,
+      "rms_dbfs": -19.98,
+      "spectral_centroid_hz": 1037.9,
+      "band_pct": {
+        "sub_20_90": 0.78,
+        "mud_100_350": 11.33,
+        "voice_350_2500": 80.37,
+        "detail_2500_8000": 7.2,
+        "air_8000_18000": 0.02
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__akansayalawan",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/akansayalawan.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/akansayalawan.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/akansayalawan.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "hype",
+        "defiant"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 2.052,
+      "peak_dbfs": -2.02,
+      "rms_dbfs": -12.47,
+      "spectral_centroid_hz": 1412.3,
+      "band_pct": {
+        "sub_20_90": 0.04,
+        "mud_100_350": 1.68,
+        "voice_350_2500": 89.82,
+        "detail_2500_8000": 7.94,
+        "air_8000_18000": 0.5
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__angry-birds-plush-yeah-sfx",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/angry-birds-plush-yeah-sfx.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/angry-birds-plush-yeah-sfx.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/angry-birds-plush-yeah-sfx.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 5.604,
+      "peak_dbfs": 0.08,
+      "rms_dbfs": -17.5,
+      "spectral_centroid_hz": 1461.9,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.04,
+        "voice_350_2500": 84.77,
+        "detail_2500_8000": 15.04,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__ayo-pukul-aku",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ayo-pukul-aku.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ayo-pukul-aku.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ayo-pukul-aku.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "banter",
+        "gaming"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 6.864,
+      "peak_dbfs": 0.84,
+      "rms_dbfs": -14.85,
+      "spectral_centroid_hz": 1503.4,
+      "band_pct": {
+        "sub_20_90": 0.04,
+        "mud_100_350": 4.08,
+        "voice_350_2500": 84.81,
+        "detail_2500_8000": 10.86,
+        "air_8000_18000": 0.15
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__cat-laugh-meme-1",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cat-laugh-meme-1.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cat-laugh-meme-1.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cat-laugh-meme-1.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "ketawa",
+        "laughter",
+        "funny",
+        "cat-laugh"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 3.631,
+      "peak_dbfs": 1.52,
+      "rms_dbfs": -8.18,
+      "spectral_centroid_hz": 2812.8,
+      "band_pct": {
+        "sub_20_90": 0.2,
+        "mud_100_350": 0.58,
+        "voice_350_2500": 46.55,
+        "detail_2500_8000": 50.33,
+        "air_8000_18000": 2.11
+      },
+      "spectrum_role": "high_air"
+    },
+    {
+      "id": "local/indo-meme-2026__chicken-on-tree-screaming",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/chicken-on-tree-screaming.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/chicken-on-tree-screaming.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/chicken-on-tree-screaming.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "chicken",
+        "scream",
+        "kaget"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 5.736,
+      "peak_dbfs": -7.02,
+      "rms_dbfs": -17.7,
+      "spectral_centroid_hz": 1722.5,
+      "band_pct": {
+        "sub_20_90": 1.15,
+        "mud_100_350": 1.42,
+        "voice_350_2500": 84.25,
+        "detail_2500_8000": 11.98,
+        "air_8000_18000": 0.68
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__cihuy",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cihuy.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cihuy.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/cihuy.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "cihuy",
+        "hype",
+        "celebrate"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.38,
+      "peak_dbfs": -0.22,
+      "rms_dbfs": -11.01,
+      "spectral_centroid_hz": 893.7,
+      "band_pct": {
+        "sub_20_90": 2.93,
+        "mud_100_350": 2.58,
+        "voice_350_2500": 89.08,
+        "detail_2500_8000": 5.1,
+        "air_8000_18000": 0.07
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__dari-mana-duit-nya",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/dari-mana-duit-nya.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/dari-mana-duit-nya.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/dari-mana-duit-nya.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "confused",
+        "roast"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 7.895,
+      "peak_dbfs": -0.49,
+      "rms_dbfs": -12.16,
+      "spectral_centroid_hz": 829.2,
+      "band_pct": {
+        "sub_20_90": 0.48,
+        "mud_100_350": 28.31,
+        "voice_350_2500": 64.15,
+        "detail_2500_8000": 6.43,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__du-bist-gut-genug",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/du-bist-gut-genug.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/du-bist-gut-genug.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/du-bist-gut-genug.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 7.292,
+      "peak_dbfs": 0.11,
+      "rms_dbfs": -8.24,
+      "spectral_centroid_hz": 366.0,
+      "band_pct": {
+        "sub_20_90": 14.66,
+        "mud_100_350": 28.19,
+        "voice_350_2500": 56.18,
+        "detail_2500_8000": 0.07,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__enrique",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/enrique.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/enrique.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/enrique.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "meme",
+        "music",
+        "stinger"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.463,
+      "peak_dbfs": -7.55,
+      "rms_dbfs": -20.56,
+      "spectral_centroid_hz": 944.7,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.34,
+        "voice_350_2500": 98.39,
+        "detail_2500_8000": 1.26,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__error-cdoxcym",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/error-cdoxcym.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/error-cdoxcym.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/error-cdoxcym.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "error",
+        "gagal",
+        "glitch"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 0.993,
+      "peak_dbfs": -0.77,
+      "rms_dbfs": -13.39,
+      "spectral_centroid_hz": 217.1,
+      "band_pct": {
+        "sub_20_90": 30.45,
+        "mud_100_350": 46.67,
+        "voice_350_2500": 13.34,
+        "detail_2500_8000": 0.03,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "sub_low"
+    },
+    {
+      "id": "local/indo-meme-2026__faaah",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/faaah.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/faaah.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/faaah.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "fail",
+        "gagal",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.927,
+      "peak_dbfs": -2.13,
+      "rms_dbfs": -18.43,
+      "spectral_centroid_hz": 1351.6,
+      "band_pct": {
+        "sub_20_90": 0.89,
+        "mud_100_350": 1.04,
+        "voice_350_2500": 93.47,
+        "detail_2500_8000": 4.16,
+        "air_8000_18000": 0.42
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__gah-dayum",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gah-dayum.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gah-dayum.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gah-dayum.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "shocked",
+        "kaget",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.142,
+      "peak_dbfs": -5.58,
+      "rms_dbfs": -19.08,
+      "spectral_centroid_hz": 889.6,
+      "band_pct": {
+        "sub_20_90": 20.71,
+        "mud_100_350": 6.21,
+        "voice_350_2500": 66.89,
+        "detail_2500_8000": 3.18,
+        "air_8000_18000": 0.16
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__gok-gok",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gok-gok.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gok-gok.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/gok-gok.mp3",
+      "category": "meme_stinger",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 11.128,
+      "peak_dbfs": -3.83,
+      "rms_dbfs": -23.78,
+      "spectral_centroid_hz": 1188.1,
+      "band_pct": {
+        "sub_20_90": 0.03,
+        "mud_100_350": 21.3,
+        "voice_350_2500": 61.27,
+        "detail_2500_8000": 16.24,
+        "air_8000_18000": 1.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__halah-nyocot",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/halah-nyocot.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/halah-nyocot.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/halah-nyocot.mp3",
+      "category": "meme_stinger",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "nyocot",
+        "roast",
+        "banter"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 11.86,
+      "peak_dbfs": 0.41,
+      "rms_dbfs": -14.69,
+      "spectral_centroid_hz": 1376.0,
+      "band_pct": {
+        "sub_20_90": 0.2,
+        "mud_100_350": 9.41,
+        "voice_350_2500": 82.29,
+        "detail_2500_8000": 6.0,
+        "air_8000_18000": 2.0
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__hey-antek-antek-asing-prabowo",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hey-antek-antek-asing-prabowo.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hey-antek-antek-asing-prabowo.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hey-antek-antek-asing-prabowo.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "prabowo",
+        "reaction",
+        "roast"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 3.17,
+      "peak_dbfs": 6.44,
+      "rms_dbfs": -7.17,
+      "spectral_centroid_hz": 914.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 3.43,
+        "voice_350_2500": 91.88,
+        "detail_2500_8000": 4.55,
+        "air_8000_18000": 0.14
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__hidup-blondeeee",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-blondeeee.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-blondeeee.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-blondeeee.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.765,
+      "peak_dbfs": -8.43,
+      "rms_dbfs": -19.33,
+      "spectral_centroid_hz": 814.6,
+      "band_pct": {
+        "sub_20_90": 0.29,
+        "mud_100_350": 9.42,
+        "voice_350_2500": 86.09,
+        "detail_2500_8000": 3.76,
+        "air_8000_18000": 0.07
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__hidup-jokowi",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-jokowi.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-jokowi.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/hidup-jokowi.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "jokowi",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.764,
+      "peak_dbfs": -0.49,
+      "rms_dbfs": -12.37,
+      "spectral_centroid_hz": 1005.3,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 12.77,
+        "voice_350_2500": 84.13,
+        "detail_2500_8000": 2.96,
+        "air_8000_18000": 0.13
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__ih-takotnyee",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ih-takotnyee.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ih-takotnyee.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ih-takotnyee.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "takot",
+        "scared",
+        "tease"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 2.09,
+      "peak_dbfs": 0.05,
+      "rms_dbfs": -7.67,
+      "spectral_centroid_hz": 705.4,
+      "band_pct": {
+        "sub_20_90": 0.13,
+        "mud_100_350": 18.36,
+        "voice_350_2500": 80.65,
+        "detail_2500_8000": 0.86,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__ini-saatnya-ff",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ini-saatnya-ff.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ini-saatnya-ff.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ini-saatnya-ff.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "ff",
+        "free-fire",
+        "gaming",
+        "hype"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.672,
+      "peak_dbfs": -3.09,
+      "rms_dbfs": -19.65,
+      "spectral_centroid_hz": 1678.5,
+      "band_pct": {
+        "sub_20_90": 0.31,
+        "mud_100_350": 45.4,
+        "voice_350_2500": 32.99,
+        "detail_2500_8000": 17.19,
+        "air_8000_18000": 3.54
+      },
+      "spectrum_role": "full_spectrum"
+    },
+    {
+      "id": "local/indo-meme-2026__ireng",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ireng.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ireng.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ireng.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "roast"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.515,
+      "peak_dbfs": -7.18,
+      "rms_dbfs": -28.8,
+      "spectral_centroid_hz": 1693.0,
+      "band_pct": {
+        "sub_20_90": 0.04,
+        "mud_100_350": 3.74,
+        "voice_350_2500": 75.97,
+        "detail_2500_8000": 19.83,
+        "air_8000_18000": 0.35
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__iwak-tempek",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/iwak-tempek.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/iwak-tempek.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/iwak-tempek.mp3",
+      "category": "meme_stinger",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 16.881,
+      "peak_dbfs": -0.13,
+      "rms_dbfs": -14.33,
+      "spectral_centroid_hz": 1208.8,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 4.76,
+        "voice_350_2500": 88.15,
+        "detail_2500_8000": 6.74,
+        "air_8000_18000": 0.34
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__jokowi-saya-akan-lawan",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/jokowi-saya-akan-lawan.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/jokowi-saya-akan-lawan.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/jokowi-saya-akan-lawan.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "jokowi",
+        "reaction",
+        "hype",
+        "defiant"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 0.85,
+      "peak_dbfs": -4.06,
+      "rms_dbfs": -14.89,
+      "spectral_centroid_hz": 1661.1,
+      "band_pct": {
+        "sub_20_90": 0.06,
+        "mud_100_350": 1.51,
+        "voice_350_2500": 83.85,
+        "detail_2500_8000": 13.57,
+        "air_8000_18000": 0.98
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__kobo-jawa",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/kobo-jawa.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/kobo-jawa.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/kobo-jawa.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "kobo",
+        "vtuber"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 3.576,
+      "peak_dbfs": -7.78,
+      "rms_dbfs": -22.23,
+      "spectral_centroid_hz": 1577.6,
+      "band_pct": {
+        "sub_20_90": 0.06,
+        "mud_100_350": 0.15,
+        "voice_350_2500": 88.15,
+        "detail_2500_8000": 11.45,
+        "air_8000_18000": 0.17
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__long-brain-fart",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/long-brain-fart.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/long-brain-fart.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/long-brain-fart.mp3",
+      "category": "meme_stinger",
+      "length_tag": "long",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "fail",
+        "gagal",
+        "comedy"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 11.86,
+      "peak_dbfs": -0.16,
+      "rms_dbfs": -7.29,
+      "spectral_centroid_hz": 829.0,
+      "band_pct": {
+        "sub_20_90": 0.46,
+        "mud_100_350": 20.05,
+        "voice_350_2500": 75.44,
+        "detail_2500_8000": 3.59,
+        "air_8000_18000": 0.06
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__low-honor-rdr-2",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/low-honor-rdr-2.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/low-honor-rdr-2.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/low-honor-rdr-2.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "low-honor",
+        "rdr2",
+        "gagal",
+        "fail"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 5.208,
+      "peak_dbfs": -13.19,
+      "rms_dbfs": -37.0,
+      "spectral_centroid_hz": 1088.1,
+      "band_pct": {
+        "sub_20_90": 29.86,
+        "mud_100_350": 13.65,
+        "voice_350_2500": 49.79,
+        "detail_2500_8000": 5.42,
+        "air_8000_18000": 0.35
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__mamboman-bo-shi-ge-ju-matikanetannhauser",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/mamboman-bo-shi-ge-ju-matikanetannhauser.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/mamboman-bo-shi-ge-ju-matikanetannhauser.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/mamboman-bo-shi-ge-ju-matikanetannhauser.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 0.882,
+      "peak_dbfs": -7.85,
+      "rms_dbfs": -22.15,
+      "spectral_centroid_hz": 1304.9,
+      "band_pct": {
+        "sub_20_90": 7.46,
+        "mud_100_350": 3.55,
+        "voice_350_2500": 83.76,
+        "detail_2500_8000": 4.88,
+        "air_8000_18000": 0.12
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__memang-babi-kau-nih",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/memang-babi-kau-nih.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/memang-babi-kau-nih.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/memang-babi-kau-nih.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "roast",
+        "banter"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 2.013,
+      "peak_dbfs": 0.51,
+      "rms_dbfs": -18.27,
+      "spectral_centroid_hz": 1504.8,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 27.15,
+        "voice_350_2500": 52.08,
+        "detail_2500_8000": 20.73,
+        "air_8000_18000": 0.02
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__metal-gear-alert-sound-effect-xkohrez",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/metal-gear-alert-sound-effect-xkohrez.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/metal-gear-alert-sound-effect-xkohrez.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/metal-gear-alert-sound-effect-xkohrez.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "ff",
+        "free-fire",
+        "gaming",
+        "metal-gear",
+        "kaget",
+        "shocked",
+        "alert"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.934,
+      "peak_dbfs": -4.95,
+      "rms_dbfs": -24.54,
+      "spectral_centroid_hz": 1717.3,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.53,
+        "voice_350_2500": 86.82,
+        "detail_2500_8000": 10.94,
+        "air_8000_18000": 1.71
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__ngakak-laugh-annoying",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ngakak-laugh-annoying.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ngakak-laugh-annoying.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/ngakak-laugh-annoying.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "ngakak",
+        "ketawa",
+        "laughter",
+        "funny"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 6.805,
+      "peak_dbfs": -2.21,
+      "rms_dbfs": -22.66,
+      "spectral_centroid_hz": 1721.4,
+      "band_pct": {
+        "sub_20_90": 0.12,
+        "mud_100_350": 0.45,
+        "voice_350_2500": 82.01,
+        "detail_2500_8000": 17.06,
+        "air_8000_18000": 0.35
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__prikitiw",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/prikitiw.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/prikitiw.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/prikitiw.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "prikitiw",
+        "roast",
+        "tease"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 2.159,
+      "peak_dbfs": -0.68,
+      "rms_dbfs": -15.89,
+      "spectral_centroid_hz": 583.1,
+      "band_pct": {
+        "sub_20_90": 0.55,
+        "mud_100_350": 1.44,
+        "voice_350_2500": 96.27,
+        "detail_2500_8000": 1.71,
+        "air_8000_18000": 0.01
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__tip41-jokowi-kaget",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tip41-jokowi-kaget.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tip41-jokowi-kaget.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tip41-jokowi-kaget.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "jokowi",
+        "reaction",
+        "kaget",
+        "shocked"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.3,
+      "peak_dbfs": -7.1,
+      "rms_dbfs": -22.24,
+      "spectral_centroid_hz": 662.6,
+      "band_pct": {
+        "sub_20_90": 0.18,
+        "mud_100_350": 7.19,
+        "voice_350_2500": 89.33,
+        "detail_2500_8000": 2.69,
+        "air_8000_18000": 0.05
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__tmp-7901-951678082",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tmp-7901-951678082.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tmp-7901-951678082.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tmp-7901-951678082.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 0.984,
+      "peak_dbfs": -3.97,
+      "rms_dbfs": -18.21,
+      "spectral_centroid_hz": 1440.6,
+      "band_pct": {
+        "sub_20_90": 0.0,
+        "mud_100_350": 0.0,
+        "voice_350_2500": 96.12,
+        "detail_2500_8000": 3.88,
+        "air_8000_18000": 0.0
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__tuco-get-out",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tuco-get-out.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tuco-get-out.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/tuco-get-out.mp3",
+      "category": "meme_stinger",
+      "length_tag": "short",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "tuco",
+        "roast",
+        "get-out"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 1.032,
+      "peak_dbfs": -4.98,
+      "rms_dbfs": -16.84,
+      "spectral_centroid_hz": 1262.0,
+      "band_pct": {
+        "sub_20_90": 2.21,
+        "mud_100_350": 2.82,
+        "voice_350_2500": 83.88,
+        "detail_2500_8000": 10.39,
+        "air_8000_18000": 0.39
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__vestia-zeta-halo-sayang",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/vestia-zeta-halo-sayang.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/vestia-zeta-halo-sayang.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/vestia-zeta-halo-sayang.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "zeta",
+        "vtuber"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 2.904,
+      "peak_dbfs": 0.41,
+      "rms_dbfs": -14.09,
+      "spectral_centroid_hz": 1269.1,
+      "band_pct": {
+        "sub_20_90": 0.16,
+        "mud_100_350": 0.52,
+        "voice_350_2500": 93.38,
+        "detail_2500_8000": 4.84,
+        "air_8000_18000": 0.26
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__wo-itu-gak-respect-banget-wo",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/wo-itu-gak-respect-banget-wo.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/wo-itu-gak-respect-banget-wo.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/wo-itu-gak-respect-banget-wo.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "respect",
+        "roast",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 4.481,
+      "peak_dbfs": 0.08,
+      "rms_dbfs": -10.73,
+      "spectral_centroid_hz": 1066.9,
+      "band_pct": {
+        "sub_20_90": 0.01,
+        "mud_100_350": 0.16,
+        "voice_350_2500": 85.77,
+        "detail_2500_8000": 13.96,
+        "air_8000_18000": 0.03
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/indo-meme-2026__yntkts-yo-ndak-tahu-kok-tanya-saya",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/yntkts-yo-ndak-tahu-kok-tanya-saya.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/yntkts-yo-ndak-tahu-kok-tanya-saya.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/indo_meme_2026/yntkts-yo-ndak-tahu-kok-tanya-saya.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "indo_meme_2026",
+        "meme_stinger",
+        "indo-meme",
+        "viral-indo",
+        "yntkts",
+        "confused",
+        "reaction"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic",
+        "indo-gaming"
+      ],
+      "duration_s": 4.481,
+      "peak_dbfs": -0.81,
+      "rms_dbfs": -22.41,
+      "spectral_centroid_hz": 916.9,
+      "band_pct": {
+        "sub_20_90": 0.03,
+        "mud_100_350": 13.52,
+        "voice_350_2500": 80.88,
+        "detail_2500_8000": 5.51,
+        "air_8000_18000": 0.03
+      },
+      "spectrum_role": "mid_body"
+    },
+    {
+      "id": "local/reactions-fail-awkward__ishowspeed-flash-choir-nobk0e1kkwk",
+      "pack": "local-custom-sound",
+      "rel_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/ishowspeed_flash_choir_noBK0e1kKWk.mp3",
+      "abs_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/ishowspeed_flash_choir_noBK0e1kKWk.mp3",
+      "library_path": "D:/Clip/Edit/Sound/06_Memes_Comedy_Gaming/reactions_fail_awkward/ishowspeed_flash_choir_noBK0e1kKWk.mp3",
+      "category": "meme_stinger",
+      "length_tag": "medium",
+      "license": "Local User Sound Library",
+      "attribution": "Local Drop-In (06_Memes_Comedy_Gaming)",
+      "tags": [
+        "06_memes_comedy_gaming",
+        "reactions_fail_awkward",
+        "meme_stinger"
+      ],
+      "profiles": [
+        "comedic-dry",
+        "gaming-comedic"
+      ],
+      "duration_s": 6.699,
+      "peak_dbfs": -6.37,
+      "rms_dbfs": -19.64,
+      "spectral_centroid_hz": 1093.4,
+      "band_pct": {
+        "sub_20_90": 8.57,
+        "mud_100_350": 12.83,
+        "voice_350_2500": 70.67,
+        "detail_2500_8000": 7.21,
+        "air_8000_18000": 0.32
       },
       "spectrum_role": "mid_body"
     }

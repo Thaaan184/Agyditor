@@ -72,6 +72,15 @@ VALID_PLATFORMS = {
     "tiktok",
     "ig_reels",
     "youtube_16x9",
+    "valorant_16x9",
+    "apex_16x9",
+}
+
+VALID_INFRAME_FX = {
+    "snap_zoom_shake",
+    "comedic_freeze_bw",
+    "triggered_rage",
+    "handheld_drift",
 }
 
 OPPOSING_MOTION_PAIRS = {
@@ -137,9 +146,73 @@ BANNED_ABSTRACT_SLOP = (
     "glowing sphere",
     "cyberpunk grid",
     "abstract polygon",
+    "orbiting boxes",
+    "floating slabs",
+    "empty torus",
+    "untextured boxes",
+    "3d rectangles",
+    "bootstrap card",
+    "web card",
+)
+
+NON_FOOTAGE_SHOT_TYPES = {
+    "kinetic_card",
+    "tactile_diagram",
+    "ui_demo",
+    "explainer_diagram",
+    "chapter_slam",
+}
+
+MAX_NON_FOOTAGE_RATIO_BY_PROFILE: dict[str, float] = {
+    "gaming-montage": 0.15,
+    "gaming-comedic": 0.18,
+    "cinematic-essay": 0.15,
+    "cinematic-doc": 0.22,
+    "kinetic-reel-typography": 0.25,
+    "podcast-collage-short": 0.45,
+    "narrative-film": 0.32,
+    "creator-editorial": 0.32,
+    "talking-head-reel": 0.25,
+    "promo-editorial": 0.45,
+    "mograph-pro": 0.85,
+}
+
+VALID_TRANSITION_ENGINES = {
+    "hard_cut",
+    "slide_ramp",
+    "occlusion_wipe",
+    "cutout_slide",
+    "popup_overshoot",
+    "flash_cutout",
+    "whip_blur",
+    "angled_mask",
+    "barrel_roll",
+    "depth_sandwich",
+    "luma_wipe",
+    "veo_micro_filler",
+    "dissolve",
+}
+
+META_JARGON_REGEXES: tuple[tuple[str, str], ...] = (
+    ("python_script", r"\b[a-z0-9_]+\.py\b"),
+    ("json_file", r"\b[a-z0-9_]+\.json\b"),
+    ("template_placeholder", r"\{\{[^}]+\}\}"),
+    ("debug_audio_tag", r"\b(?:SILENCE\s+POCKET|MEME\s+STING|LUFS|dBFS|LRA\s+\d|SAFE\s+ZONE\s+AUDIT)\b"),
+    ("internal_engine_name", r"\b(?:SAM\s*2\.1|RVM\s+MobileNet|PYRLK|TAKES\s+DOM|VEO\s*3\.1|Three\.js|GSAP\s+DrawSVG|WeftCut\s+Motif)\b"),
 )
 
 FORBIDDEN_DASHES = ("\u2014", "\u2013")
+
+
+def _check_meta_jargon(text: str, field_name: str, errors: list[str]) -> None:
+    if not text:
+        return
+    for kind, pat in META_JARGON_REGEXES:
+        m = re.search(pat, text, flags=re.IGNORECASE)
+        if m:
+            errors.append(
+                f"Anti-PPT meta-jargon gate failed in {field_name}: internal studio term '{m.group(0)}' ({kind}) leaked into viewer-facing copy. Show the craft visually instead, or set allow_technical_jargon=true for an explicit software tutorial."
+            )
 
 
 def _check_clean_copy(text: str, field_name: str, errors: list[str], warnings: list[str] | None = None) -> None:
@@ -162,6 +235,7 @@ def validate_beat_sheet(
     *,
     strict_cv: bool = True,
     require_silence_over_s: float = 8.0,
+    validate_paths: bool = False,
 ) -> dict[str, Any]:
     """Validate story causality, visual subject concreteness, and SFX motivation."""
     errors: list[str] = []
@@ -233,11 +307,33 @@ def validate_beat_sheet(
             _check_clean_copy(just, f"{bid}.broll_justification", errors)
 
         on_screen = beat.get("on_screen_copy", "")
+        allow_jargon = bool(sheet.get("allow_technical_jargon", False))
         if isinstance(on_screen, list):
             for ci, line in enumerate(on_screen):
                 _check_clean_copy(str(line), f"{bid}.on_screen_copy[{ci}]", errors, warnings)
+                if not allow_jargon:
+                    _check_meta_jargon(str(line), f"{bid}.on_screen_copy[{ci}]", errors)
         else:
             _check_clean_copy(str(on_screen), f"{bid}.on_screen_copy", errors, warnings)
+            if not allow_jargon:
+                _check_meta_jargon(str(on_screen), f"{bid}.on_screen_copy", errors)
+
+        tr_engine = str(beat.get("transition_engine", "")).strip().lower()
+        if tr_engine and tr_engine not in VALID_TRANSITION_ENGINES:
+            errors.append(f"Beat '{bid}' has unknown transition_engine '{tr_engine}'; expected one of {sorted(VALID_TRANSITION_ENGINES)}.")
+        tr_in_val = str(beat.get("transition_in", "")).strip().lower()
+        if tr_in_val not in ("", "hard", "cut", "none") and tr_engine == "hard_cut":
+            errors.append(
+                f"Transition parity failure on '{bid}': transition_in='{tr_in_val}' cannot declare transition_engine='hard_cut' (implement via studio_kit/transition_engine.py or slide_ramp_engine.py)."
+            )
+
+        fx_cfg = beat.get("inframe_fx")
+        if fx_cfg:
+            fx_kind = str(fx_cfg.get("kind", "") if isinstance(fx_cfg, dict) else fx_cfg).strip().lower()
+            if fx_kind not in VALID_INFRAME_FX:
+                errors.append(
+                    f"Beat '{bid}' has invalid inframe_fx kind '{fx_kind}'; expected one of {sorted(VALID_INFRAME_FX)}."
+                )
 
         audio_intent = beat.get("audio_intent", {})
         if not isinstance(audio_intent, dict) or not str(audio_intent.get("strategy", "")).strip():
@@ -378,6 +474,17 @@ def validate_beat_sheet(
             plain_text_streak = 0
 
     total_dur = max((float(b.get("t_end", 0)) for b in beats), default=0.0)
+    non_footage_dur = sum(
+        durations[i] for i, b in enumerate(beats) if str(b.get("shot_type", "")) in NON_FOOTAGE_SHOT_TYPES
+    )
+    non_footage_ratio = round(non_footage_dur / max(total_dur, 1e-6), 3)
+    if not bool(sheet.get("is_explainer_deck", False)) and len(beats) >= 4:
+        max_nf = MAX_NON_FOOTAGE_RATIO_BY_PROFILE.get(str(profile), 0.32)
+        if non_footage_ratio > max_nf:
+            errors.append(
+                f"Anti-PPT slide ratio violation: non-footage card/diagram beats occupy {non_footage_ratio:.1%} ({non_footage_dur:.1f}s/{total_dur:.1f}s) > cap {max_nf:.0%} for profile '{profile}'. Replace static HTML slides with real footage + depth-sandwich/mask transitions."
+            )
+
     max_depth_allowed = 1 if motion_intensity == "hero_hook_only" else max(2, int(round(2.0 * max(total_dur, 1.0) / 30.0)))
     if depth_sandwich_count > max_depth_allowed:
         warnings.append(
@@ -400,6 +507,9 @@ def validate_beat_sheet(
         )
 
     cues = sheet.get("sound_cues", [])
+    non_amb_assets: list[str] = []
+    hero_sig_streak = 0
+    prev_hero_sig: tuple[str, ...] | None = None
     for ci, cue in enumerate(cues):
         cid = str(cue.get("id", f"cue_{ci}"))
         if cue.get("raw_sine") or cue.get("tone_hz"):
@@ -424,10 +534,73 @@ def validate_beat_sheet(
                 errors.append(
                     f"Sound coherence gate failed on '{cid}': palette '{cue_profile}' clashes with '{palette}' without an 'emotional_realism_note'."
                 )
+        cue_asset_sig: list[str] = []
         for li, lay in enumerate(layers):
             role = lay.get("spectrum_role")
             if role and role not in ("sub_low", "mid_body", "high_air", "full_spectrum", "room_bed"):
                 errors.append(f"Invalid spectrum_role '{role}' in '{cid}.layers[{li}]'.")
+            if lay.get("asset") and contrast_rule != "room_tone_bed" and cue.get("bus") != "ambience":
+                aid = str(lay["asset"])
+                non_amb_assets.append(aid)
+                cue_asset_sig.append(aid)
+
+        if intensity == "hero" and cue_asset_sig:
+            sig_t = tuple(sorted(cue_asset_sig))
+            if sig_t == prev_hero_sig and sig_t != ("auto",):
+                hero_sig_streak += 1
+            else:
+                hero_sig_streak = 1
+                prev_hero_sig = sig_t
+            if hero_sig_streak >= 3:
+                errors.append(
+                    f"SFX repetition slop around '{cid}': identical hero transition SFX stack {list(sig_t)} repeated {hero_sig_streak}x consecutively. Rotate assets across D:\\Clip\\Edit\\Sound or pass 'auto'."
+                )
+
+    unique_sfx_ratio = round(len(set(non_amb_assets)) / max(1, len(non_amb_assets)), 3) if non_amb_assets else 1.0
+    if len(non_amb_assets) >= 6 and unique_sfx_ratio < 0.45:
+        errors.append(
+            f"SFX diversity failure: only {len(set(non_amb_assets))}/{len(non_amb_assets)} unique SFX assets ({unique_sfx_ratio:.0%} < 45%). Utilize the 339 local SFX in D:\\Clip\\Edit\\Sound\\03..07."
+        )
+
+    # Music plan segment overlap check (prevents accidental double-BGM mud)
+    mp = sheet.get("music_plan") or {}
+    mp_segs = mp.get("segments") or []
+    if isinstance(mp_segs, list) and len(mp_segs) >= 2:
+        sorted_ms = sorted(mp_segs, key=lambda s: float(s.get("start_s", 0.0)))
+        for mi in range(len(sorted_ms)):
+            for mj in range(mi + 1, len(sorted_ms)):
+                sa, sb = sorted_ms[mi], sorted_ms[mj]
+                ov_0 = max(float(sa.get("start_s", 0.0)), float(sb.get("start_s", 0.0)))
+                ov_1 = min(float(sa.get("end_s", 0.0)), float(sb.get("end_s", 0.0)))
+                if ov_1 - ov_0 > 0.25:
+                    has_pocket = any(
+                        float(pk.get("t0", 0.0)) <= ov_0 + 0.08 and float(pk.get("t1", 0.0)) >= ov_1 - 0.08
+                        for pk in valid_pockets
+                    )
+                    ta = str(sa.get("track_path") or mp.get("track_path") or "default")
+                    tb = str(sb.get("track_path") or mp.get("track_path") or "default")
+                    if ta != tb and not has_pocket:
+                        errors.append(
+                            f"Music plan overlap conflict [{ov_0:.2f}s..{ov_1:.2f}s]: competing tracks '{ta}' and '{tb}' overlap without silence pocket."
+                        )
+                    else:
+                        warnings.append(
+                            f"Music plan segment overlap warning [{ov_0:.2f}s..{ov_1:.2f}s] between segments {mi} and {mj}."
+                        )
+
+    # Optional filesystem validation for audio_clips & clip sources before heavy render
+    if validate_paths:
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        for ai, ac in enumerate(sheet.get("audio_clips", [])):
+            raw_src = str(ac.get("src", "")).strip()
+            if not raw_src:
+                errors.append(f"audio_clips[{ai}] is missing 'src'.")
+                continue
+            cand = pathlib.Path(raw_src)
+            if not cand.is_absolute():
+                cand = repo_root / cand
+            if not cand.exists():
+                errors.append(f"audio_clips[{ai}] missing source file: {raw_src}")
 
     return {
         "ok": len(errors) == 0,
@@ -437,6 +610,8 @@ def validate_beat_sheet(
             "total_duration_s": round(total_dur, 3),
             "beat_count": len(beats),
             "shot_cv": round(shot_cv, 3),
+            "non_footage_ratio": non_footage_ratio,
+            "unique_sfx_ratio": unique_sfx_ratio,
             "silence_pockets_count": len(valid_pockets),
             "hero_cues_count": sum(1 for c in cues if c.get("intensity") == "hero"),
             "causal_sfx_count": sum(1 for c in cues if str(c.get("visual_cause", "")).strip()),
